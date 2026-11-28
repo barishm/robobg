@@ -41,8 +41,8 @@ const LinkPreview = ({ link }) => {
         <img
           src={link.image}
           alt=""
-          className="w-100"
-          style={{ display: 'block', height: 'auto' }}
+          className="mx-auto"
+          style={{ display: 'block', width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '350px' }}
         />
       )}
       {(domain || link.title) && (
@@ -106,7 +106,7 @@ const CollapsibleText = ({ text, children }) => {
       {(overflowing || expanded) && (
         <button
           type="button"
-          className="btn btn-link btn-sm px-0 mt-1 text-decoration-none text-body"
+          className="btn btn-link btn-sm px-0 mt-1 text-decoration-none text-body fw-bold"
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
         >
