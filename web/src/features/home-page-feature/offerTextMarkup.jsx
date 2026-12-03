@@ -160,8 +160,11 @@ const renderFormatted = (text, robots, consumables, keyPrefix) => {
   return renderNodes(parseFormatting(text), keyPrefix);
 };
 
-export const renderOfferText = (text, robots, consumables) => {
-  if (!text) return null;
+export const renderOfferText = (rawText, robots, consumables) => {
+  if (!rawText) return null;
+  // Posted offers come back with \r\n line endings (form submissions send
+  // CRLF), while the composer preview uses \n: normalize so both look the same.
+  const text = rawText.replace(/\r\n?/g, '\n');
 
   const nodes = [];
   let cursor = 0;
@@ -172,7 +175,7 @@ export const renderOfferText = (text, robots, consumables) => {
       nodes.push(...renderFormatted(text.slice(cursor, match.index), robots, consumables, `c${cursor}-`));
     }
     nodes.push(
-      <span key={`title-${match.index}`} className="d-block fw-bold fs-5 mb-1">
+      <span key={`title-${match.index}`} className="d-block fw-bold fs-5">
         {renderInline(stripFormatting(match[1]), robots, consumables, `t${match.index}-`)}
       </span>
     );

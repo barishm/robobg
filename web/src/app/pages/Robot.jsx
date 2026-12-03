@@ -40,14 +40,12 @@ const Robot = () => {
   const compare = (e) => {
     const newModel = e.target.value;
     setModel(newModel);
-    const foundItem = allModels.find((item) => item.model === newModel);
+    const foundItem = allModels?.find((item) => item.model === newModel);
 
     if (foundItem && foundItem.id !== data.id) {
-      let id = data.id;
-      let id2 = foundItem.id;
-      compareMultipleRobots([id, id2], navigate);
+      setModel("");
+      compareMultipleRobots([data.id, foundItem.id], navigate);
     }
-    setModel("");
   };
   const changeTab = (tabName) => {
     setTab(tabName);
