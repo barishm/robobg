@@ -65,6 +65,7 @@ i18next
 
                 // Spec sections
                 navigation: "Navigation",
+                navigationMapping: "Navigation & Mapping",
                 cleaningFeatures: "Cleaning Features",
                 moppingFeatures: "Mopping features",
                 battery: "Battery",
@@ -246,6 +247,7 @@ i18next
 
                 // Spec sections
                 navigation: "Навигация",
+                navigationMapping: "Навигация и картографиране",
                 cleaningFeatures: "Функции за сухо почистване",
                 moppingFeatures: "Функции за мокро почистване",
                 battery: "Батерия",

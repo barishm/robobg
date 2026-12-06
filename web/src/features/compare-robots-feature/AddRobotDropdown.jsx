@@ -37,16 +37,12 @@ const AddRobotDropdown = ({ robots, onAddRobot }) => {
 
   return (
     <div
-      style={{
-        display: 'flex',
-        maxWidth: '350px',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-      }}
-      className="mb-1 mt-5"
+      style={{ maxWidth: '500px' }}
+      className="d-flex gap-2 mx-auto mt-5 mb-3 px-3"
     >
       <input
-        className="form-control form-control-sm me-2"
+        className="form-select"
+        style={{ height: 44 }}
         value={model}
         name="Model"
         list="datalistOptions"
@@ -58,7 +54,13 @@ const AddRobotDropdown = ({ robots, onAddRobot }) => {
         }
         onChange={(e) => setModel(e.target.value)}
       />
-      <button type="button" className="btn btn-sm btn-primary" onClick={handleAdd}>
+      <button
+        type="button"
+        className="btn btn-primary d-inline-flex align-items-center gap-2 fw-semibold px-3 text-nowrap"
+        style={{ height: 44 }}
+        onClick={handleAdd}
+      >
+        <i className="fa-solid fa-plus" aria-hidden="true"></i>
         {lang === 'en' ? 'Add' : 'Добави'}
       </button>
       <datalist id="datalistOptions">
