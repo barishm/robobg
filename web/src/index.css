@@ -1,0 +1,22 @@
+/* Loaded after Bootstrap (see main.jsx), so these overrides win.
+   One corner radius for the whole site; change it here. */
+:root {
+  --site-radius: 0.75rem;
+
+  --bs-border-radius: var(--site-radius);
+  --bs-border-radius-sm: var(--site-radius);
+  --bs-border-radius-lg: var(--site-radius);
+  --bs-border-radius-xl: var(--site-radius);
+  --bs-border-radius-xxl: var(--site-radius);
+  /* --bs-border-radius-pill and rounded-circle stay round on purpose. */
+
+  --toastify-toast-bd-radius: var(--site-radius);
+}
+
+.breadcrumb {
+  --bs-breadcrumb-border-radius: var(--site-radius);
+}
+
+.btn-close {
+  border-radius: var(--site-radius);
+}

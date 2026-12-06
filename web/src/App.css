@@ -59,3 +59,373 @@
 .navbar .header-menu-toggler:focus {
   box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.35);
 }
+
+/* ===== Site header (components/Header.jsx) ===== */
+:root {
+  --site-navy: #14223a;
+  --site-navy-light: #1d2f4d;
+  --site-active: #24447a;
+  --site-line: rgba(255, 255, 255, 0.16);
+}
+
+.site-header {
+  background-color: var(--site-navy);
+  box-shadow: 0 2px 12px rgba(10, 20, 40, 0.18);
+  position: relative;
+  z-index: 1030;
+}
+
+.site-header .navbar {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  /* Bootstrap's navbar colors are dark; keep every link state white. */
+  --bs-navbar-color: rgba(255, 255, 255, 0.92);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.header-brand .brand-logo-text {
+  font-size: 1.45rem;
+}
+
+.header-brand:hover .brand-logo,
+.header-brand:focus .brand-logo {
+  color: #fff;
+}
+
+.header-divider {
+  width: 1px;
+  height: 32px;
+  background-color: var(--site-line);
+  margin: 0 1.25rem;
+  flex-shrink: 0;
+}
+
+.site-header .header-nav {
+  gap: 0.25rem;
+}
+
+@media (min-width: 992px) {
+  /* Keeps the search box off the last link even when there's no auto space left */
+  .site-header .header-nav {
+    margin-right: 1.25rem;
+  }
+}
+
+.site-header .header-nav-link {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  font-size: 1.05rem;
+  padding: 0.55rem 0.95rem !important;
+  border-radius: var(--site-radius);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-header .header-nav-link:hover,
+.site-header .header-nav-link:focus {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-header .header-nav-link.active {
+  color: #fff !important;
+  font-weight: 700;
+  background-color: var(--site-active);
+}
+
+.header-icon-btn,
+.site-header .dropdown-toggle.btn-primary {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  padding: 0.25rem 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: var(--site-radius);
+}
+
+.header-icon-btn:hover,
+.site-header .dropdown-toggle.btn-primary:hover,
+.site-header .dropdown-toggle.btn-primary:focus,
+.site-header .dropdown-toggle.btn-primary.show {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.header-flag {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Header search (components/HeaderSearch.jsx) */
+.header-search {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  flex: 1 1 260px;
+}
+
+.header-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1f2937;
+  font-size: 1.05rem;
+  pointer-events: none;
+}
+
+.header-search-input {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-radius: var(--site-radius);
+  padding: 0 1rem 0 2.75rem;
+  background-color: #fff;
+  color: #111827;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 0.15s ease;
+}
+
+.header-search-input::placeholder {
+  color: #6b7280;
+}
+
+.header-search-input:focus {
+  box-shadow: 0 0 0 3px rgba(96, 140, 220, 0.55);
+}
+
+.header-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: var(--site-radius);
+  box-shadow: 0 12px 32px rgba(10, 20, 40, 0.22);
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  padding: 0.4rem;
+  z-index: 1050;
+}
+
+.header-search-group + .header-search-group {
+  border-top: 1px solid #eef0f3;
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+}
+
+.header-search-group-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  padding: 0.4rem 0.6rem 0.25rem;
+}
+
+.header-search-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--site-radius);
+  color: #111827;
+}
+
+.header-search-item.active {
+  background-color: #eef3fb;
+}
+
+.header-search-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: var(--site-radius);
+  background-color: #f6f7f9;
+  flex-shrink: 0;
+}
+
+.header-search-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-search-item-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-search-item-subtitle {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.header-search-empty {
+  padding: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .site-header .navbar-collapse {
+    padding-top: 0.75rem;
+  }
+
+  .site-header .header-nav {
+    margin-bottom: 0.75rem;
+  }
+
+  .header-search {
+    max-width: none;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header .header-nav-link {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.6rem !important;
+  }
+
+  .header-divider {
+    margin: 0 0.75rem;
+  }
+}
+
+/* ===== Site footer (components/Footer.jsx) ===== */
+.site-footer {
+  background-color: var(--site-navy);
+  color: #fff;
+  padding-top: 3.5rem;
+  margin-top: 3rem;
+}
+
+.footer-brand .brand-logo-text {
+  font-size: 2.1rem;
+}
+
+.footer-tagline {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 1.25rem 0 1.5rem;
+  max-width: 360px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.footer-social {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--site-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.4rem;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.footer-social:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.footer-social.youtube { background-color: #e5322d; }
+.footer-social.facebook { background-color: #1877f2; }
+.footer-social.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.footer-social.tiktok { background-color: #0b0b0f; }
+
+.footer-heading {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  color: #fff;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-size: 1.02rem;
+  padding: 0.45rem 0.6rem;
+  margin-left: -0.6rem;
+  border-radius: var(--site-radius);
+  transition: background-color 0.15s ease;
+}
+
+a.footer-link:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.footer-link.active {
+  color: #fff;
+  font-weight: 600;
+  background-color: var(--site-active);
+}
+
+.footer-link.disabled {
+  cursor: default;
+}
+
+.footer-link-icon {
+  width: 24px;
+  display: inline-flex;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--site-line);
+  margin-top: 2.5rem;
+  padding: 1.5rem 0 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer-disclaimer {
+  font-size: 0.9rem;
+}

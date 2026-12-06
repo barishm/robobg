@@ -29,7 +29,7 @@ const YoutubeVideos = () => {
               <iframe
                 width="400"
                 height="225"
-                style={{ borderRadius: "10px" }}
+                style={{ borderRadius: "var(--site-radius)" }}
                 src={`https://www.youtube.com/embed/${item.videoId}`}
               ></iframe>
             </div>

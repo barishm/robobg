@@ -227,7 +227,7 @@ const QnA = (props) => {
                 style={{
                   border: "none",
                   color: "black",
-                  borderRadius: "15px",
+                  borderRadius: "var(--site-radius)",
                 }}
                 type="button"
               >

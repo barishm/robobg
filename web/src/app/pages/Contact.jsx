@@ -94,7 +94,7 @@ const Contact = () => {
           <form onSubmit={handleSubmit}>
             <div
               className={screenSize > REMOVE_BORDER_AT ? 'card' : ''}
-              style={{ borderRadius: '1rem' }}
+              style={{ borderRadius: 'var(--site-radius)' }}
             >
               <div className="card-body p-1 p-md-5 text-center">
                 <div className='mb-5'>

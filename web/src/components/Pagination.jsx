@@ -27,7 +27,7 @@ const GREY_THEME = {
 
 // Separate rounded buttons instead of Bootstrap's joined group.
 const LINK_STYLE = {
-  borderRadius: "4px",
+  borderRadius: "var(--site-radius)",
   marginLeft: 0,
   minWidth: "36px",
   textAlign: "center",

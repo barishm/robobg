@@ -83,7 +83,7 @@ const sendRequest = async (e) => {
   };
   return (
     <div className="container mt-5 mb-5">
-          <div className={screenSize > REMOVE_BORDER_AT ? "card" : ""} style={{ borderRadius: "1rem",maxWidth:"500px",marginLeft:"auto",marginRight:"auto" }}>
+          <div className={screenSize > REMOVE_BORDER_AT ? "card" : ""} style={{ borderRadius: "var(--site-radius)",maxWidth:"500px",marginLeft:"auto",marginRight:"auto" }}>
             <div className="card-body p-5 text-center">
                 <form>
                   <h2 className="fw-bold mb-4">{lang === "en" ? "Sign up" : "Регистрирай се"}</h2>

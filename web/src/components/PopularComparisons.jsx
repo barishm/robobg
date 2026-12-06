@@ -80,7 +80,7 @@ const PopularComparisons = () => {
                   border: "none",
                   cursor: "pointer",
                   backgroundColor: "rgb(238, 239, 241)",
-                  borderRadius: "8px",
+                  borderRadius: "var(--site-radius)",
                   transition: "background-color 0.2s ease",
                 }}
                 onClick={() => handleComparisonClick(item.robot1?.id, item.robot2?.id, item.robot3?.id)}

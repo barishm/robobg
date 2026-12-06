@@ -58,7 +58,7 @@ const ForgotPassword = () => {
       <div
         className={screenSize > REMOVE_BORDER_AT ? "card" : ""}
         style={{
-          borderRadius: "1rem",
+          borderRadius: "var(--site-radius)",
           maxWidth: "500px",
           marginLeft: "auto",
           marginRight: "auto",

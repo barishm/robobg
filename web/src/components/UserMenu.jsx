@@ -11,7 +11,7 @@ const avatarStyle = (size) => ({
   objectFit: 'cover',
 });
 
-const UserMenu = ({ className, username, profilePicture, onChangePicture, onRemovePicture, onSignOut }) => {
+const UserMenu = ({ className = '', toggleAvatarSize = TOGGLE_AVATAR_SIZE, username, profilePicture, onChangePicture, onRemovePicture, onSignOut }) => {
   const { t } = useTranslation();
   const fileInputRef = useRef(null);
 
@@ -37,10 +37,15 @@ const UserMenu = ({ className, username, profilePicture, onChangePicture, onRemo
           <img
             src={profilePicture}
             alt={username}
-            style={{ ...avatarStyle(TOGGLE_AVATAR_SIZE), border: '2px solid #fff' }}
+            style={{ ...avatarStyle(toggleAvatarSize), border: '2px solid #fff' }}
           />
         ) : (
-          <i className="fa-solid fa-user"></i>
+          <span
+            className="d-flex align-items-center justify-content-center"
+            style={{ ...avatarStyle(toggleAvatarSize), border: '2px solid #fff' }}
+          >
+            <i className="fa-solid fa-user"></i>
+          </span>
         )}
       </button>
       <ul className="dropdown-menu dropdown-menu-end" style={{ minWidth: 240 }}>
