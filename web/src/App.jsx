@@ -36,6 +36,9 @@ import {
   EditOfferPage,
 } from 'src/app/pages/AdminFormPages'
 
+// Floating chat button, hidden for now. Set to true to show it again.
+const SHOW_CHAT_WIDGET = false;
+
 function App() {
   const [dashboardsActiveComponent, setDashboardsActiveComponent] = useState("Robots");
   useAuth();
@@ -76,7 +79,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
-        <ChatWidget />
+        {SHOW_CHAT_WIDGET && <ChatWidget />}
         <CookieConsent />
       </PhotoProvider>
     </div>
