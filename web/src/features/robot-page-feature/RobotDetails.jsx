@@ -1,5 +1,7 @@
 import ReleaseDateDisplay from "src/components/ReleaseDateDisplay";
 import { useTranslation } from "react-i18next";
+import Table from "src/components/ui/Table/Table";
+import styles from "./RobotDetails.module.css";
 
 const RobotDetails = (props) => {
   const { t } = useTranslation()
@@ -7,13 +9,8 @@ const RobotDetails = (props) => {
 
   const renderBooleanStringTableRow = (label, value) => (
     <tr>
-      <th style={{ width: '50%' }}>{t(label)}</th>
-      <td
-        style={{
-          width: '50%',
-          color: value === "Y" ? 'green' : value === "N" ? 'red' : 'gray',
-        }}
-      >
+      <th className={styles.label}>{t(label)}</th>
+      <td className={value === "Y" ? styles.yes : value === "N" ? styles.no : styles.unknown}>
         {value === "Y" ? t("yes") : value === "N" ? t("no") : 'N/A'}
       </td>
     </tr>
@@ -21,7 +18,7 @@ const RobotDetails = (props) => {
 
   const renderStringTableRow = (label, value, addition) => (
     <tr>
-      <th style={{ width: "50%" }}>{t(label)}</th>
+      <th className={styles.label}>{t(label)}</th>
       <td>
         {value === null ? (
           "N/A"
@@ -33,16 +30,16 @@ const RobotDetails = (props) => {
   );
 
   return (
-    <div className="mt-4">
+    <div className={styles.details}>
       {robot && (
         <>
-          <h5 className="fw-bolder" style={{ marginBottom: "10px" }}>
+          <h5 className={styles.heading}>
             {t("specsAndFeatures")}
           </h5>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                <th colSpan="2" className={styles.sectionHeading}>
                   🧭 {t("navigation")}
                 </th>
               </tr>
@@ -57,11 +54,11 @@ const RobotDetails = (props) => {
               {renderStringTableRow("cleaningArea", robot.cleaningFeatures.cleaningArea, "m&sup2;")}
               {renderBooleanStringTableRow("cliffSensor", robot.sensor.cliffSensor)}
             </tbody>
-          </table>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          </Table>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                <th colSpan="2" className={styles.sectionHeading}>
                   🧹 {t("cleaningFeatures")}
                 </th>
               </tr>
@@ -78,11 +75,11 @@ const RobotDetails = (props) => {
               {/* {renderBooleanStringTableRow("Dirt Sensor", robot.sensor.dirtSensor)} */}
               {/* {renderBooleanStringTableRow("Full Dustbin Sensor",robot.sensor.fullDustbinSensor)} */}
             </tbody>
-          </table>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          </Table>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                <th colSpan="2" className={styles.sectionHeading}>
                   🧽 {t("moppingFeatures")}
                 </th>
               </tr>
@@ -101,11 +98,11 @@ const RobotDetails = (props) => {
               {renderBooleanStringTableRow("automaticDetergentDosing", robot.moppingFeatures.automaticDetergentDosing)}
               {renderBooleanStringTableRow("rollerMop", robot.moppingFeatures.rollerMop)}
             </tbody>
-          </table>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          </Table>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                <th colSpan="2" className={styles.sectionHeading}>
                   🔋 {t("battery")}
                 </th>
               </tr>
@@ -118,14 +115,11 @@ const RobotDetails = (props) => {
               {/* {renderBooleanStringTableRow("Autocally Docks and Recharges",robot.autoDockAndRecharge)} */}
               {/* {renderStringTableRow("Rated Power (Watts)",robot.battery.ratedPower, 'W')} */}
             </tbody>
-          </table>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          </Table>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th
-                  colSpan="2"
-                  style={{ backgroundColor: "rgb(240, 240, 240)" }}
-                >
+                <th colSpan="2" className={styles.sectionHeading}>
                   ⚙ {t("control")}
                 </th>
               </tr>
@@ -141,11 +135,11 @@ const RobotDetails = (props) => {
               {renderBooleanStringTableRow("voicePrompts", robot.voicePrompts)}
               {renderStringTableRow("noiseLevel", robot.noiseLevel, "")}
             </tbody>
-          </table>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          </Table>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                <th colSpan="2" className={styles.sectionHeading}>
                   📱 {t("appFeatures")}
                 </th>
               </tr>
@@ -159,11 +153,11 @@ const RobotDetails = (props) => {
               {renderBooleanStringTableRow("selectedRoomCleaning", robot.appFeatures.selectedRoomCleaning)}
               {renderBooleanStringTableRow("noMopZones", robot.appFeatures.noMopZones)}
             </tbody>
-          </table>
-          <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+          </Table>
+          <Table bordered fixed>
             <thead>
               <tr>
-                <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                <th colSpan="2" className={styles.sectionHeading}>
                   {t("otherSpecifications")}
                 </th>
               </tr>
@@ -181,12 +175,12 @@ const RobotDetails = (props) => {
                 </td>
               </tr>
             </tbody>
-          </table>
+          </Table>
           {robot.dockSpecifications && (
-            <table className="table table-bordered" style={{ tableLayout: "fixed", width: "100%" }}>
+            <Table bordered fixed>
               <thead>
                 <tr>
-                  <th colSpan="2" style={{ backgroundColor: "rgb(240, 240, 240)" }}>
+                  <th colSpan="2" className={styles.sectionHeading}>
                     {t("dockSpecifications")}
                   </th>
                 </tr>
@@ -196,7 +190,7 @@ const RobotDetails = (props) => {
                 {renderStringTableRow("width", robot.dockSpecifications?.width, "cm")}
                 {renderStringTableRow("height", robot.dockSpecifications?.height, "cm")}
               </tbody>
-            </table>
+            </Table>
           )}
         </>
       )}

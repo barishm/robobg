@@ -1,0 +1,64 @@
+.radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.input {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.25em;
+  appearance: none;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-circle);
+  cursor: pointer;
+}
+
+.input:checked {
+  border: 0.3em solid var(--color-primary);
+}
+
+.input:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.label {
+  cursor: pointer;
+}
+
+/* ----- Toggle-button appearance ----- */
+.buttonWrap {
+  display: inline-block;
+}
+
+.hiddenInput {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+}
+
+.buttonLabel {
+  display: inline-block;
+  padding: var(--space-1-5) var(--space-3);
+  color: var(--color-text);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.buttonLabel:hover {
+  background-color: var(--color-gray-100);
+}
+
+.hiddenInput:checked + .buttonLabel {
+  background-color: var(--color-gray-200);
+  border-color: var(--color-gray-200);
+}
+
+.hiddenInput:focus-visible + .buttonLabel {
+  box-shadow: var(--focus-ring);
+}

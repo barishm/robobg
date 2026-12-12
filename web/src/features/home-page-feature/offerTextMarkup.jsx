@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { NO_IMAGE } from 'src/constants';
 import { categoryColor } from './categoryColors';
 import { parseFormatting, stripFormatting } from './formatMarkup';
+import styles from './offerTextMarkup.module.css';
 
 export { stripFormatting };
 
@@ -135,13 +136,14 @@ export const offerDisplayTitle = (offer) => {
 // [b]bold[/b], [i]italic[/i], [u]underline[/u], [s]strikethrough[/s],
 // [big]bigger[/big] and [small]smaller[/small]. Size tags are relative, so
 // nesting them (e.g. [big][big]..[/big][/big]) keeps growing/shrinking.
-const FORMAT_STYLES = {
-  b: { fontWeight: 700 },
-  i: { fontStyle: 'italic' },
-  u: { textDecoration: 'underline' },
-  s: { textDecoration: 'line-through' },
-  big: { fontSize: '1.25em' },
-  small: { fontSize: '0.85em' },
+// Each tag has a class of the same name in offerTextMarkup.module.css.
+const FORMAT_CLASSES = {
+  b: styles.b,
+  i: styles.i,
+  u: styles.u,
+  s: styles.s,
+  big: styles.big,
+  small: styles.small,
 };
 
 const renderFormatted = (text, robots, consumables, keyPrefix) => {
@@ -151,7 +153,7 @@ const renderFormatted = (text, robots, consumables, keyPrefix) => {
         return renderInline(node, robots, consumables, `${prefix}${index}-`);
       }
       return [
-        <span key={`${prefix}${node.tag}-${index}`} style={FORMAT_STYLES[node.tag]}>
+        <span key={`${prefix}${node.tag}-${index}`} className={FORMAT_CLASSES[node.tag]}>
           {renderNodes(node.children, `${prefix}${index}.`)}
         </span>,
       ];
@@ -175,7 +177,7 @@ export const renderOfferText = (rawText, robots, consumables) => {
       nodes.push(...renderFormatted(text.slice(cursor, match.index), robots, consumables, `c${cursor}-`));
     }
     nodes.push(
-      <span key={`title-${match.index}`} className="d-block fw-bold fs-5">
+      <span key={`title-${match.index}`} className={styles.title}>
         {renderInline(stripFormatting(match[1]), robots, consumables, `t${match.index}-`)}
       </span>
     );
@@ -237,22 +239,22 @@ const renderInline = (text, robots, consumables, keyPrefix) => {
     if (match.type === 'mdlink') {
       const href = match.url.startsWith('http') ? match.url : `https://${match.url}`;
       nodes.push(
-        <a key={`${keyPrefix}mdlink-${index}`} href={href} target="_blank" rel="noreferrer" className="text-info">
+        <a key={`${keyPrefix}mdlink-${index}`} href={href} target="_blank" rel="noreferrer" className={styles.link}>
           {match.label}
         </a>
       );
     } else if (match.type === 'url') {
       const href = match.label.startsWith('http') ? match.label : `https://${match.label}`;
       nodes.push(
-        <a key={`${keyPrefix}url-${index}`} href={href} target="_blank" rel="noreferrer" className="text-info">
+        <a key={`${keyPrefix}url-${index}`} href={href} target="_blank" rel="noreferrer" className={styles.link}>
           {match.label}
         </a>
       );
     } else if (match.type === 'hashtag') {
       nodes.push(
         <Link key={`${keyPrefix}hashtag-${index}`} to={offersCategoryUrl(match.category)}
-          className="fw-semibold text-decoration-none"
-          style={{ color: categoryColor(match.category) }}
+          className={styles.hashtag}
+          style={{ '--hashtag-color': categoryColor(match.category) }}
         >
           {match.label}
         </Link>
@@ -260,21 +262,9 @@ const renderInline = (text, robots, consumables, keyPrefix) => {
     } else {
       const to = match.type === 'robot' ? `/robots/${match.id}` : `/consumables/${match.id}`;
       nodes.push(
-        <Link key={`${keyPrefix}${match.type}-${index}`} to={to} target="_blank" rel="noreferrer" className="text-body">
+        <Link key={`${keyPrefix}${match.type}-${index}`} to={to} target="_blank" rel="noreferrer" className={styles.entity}>
           {match.image && (
-            <img
-              src={match.image}
-              alt=""
-              className="border"
-              style={{
-                width: '24px',
-                height: '24px',
-                objectFit: 'cover',
-                borderRadius: '4px',
-                verticalAlign: 'middle',
-                marginRight: '4px',
-              }}
-            />
+            <img src={match.image} alt="" className={styles.entityImage} />
           )}
           {match.label}
         </Link>

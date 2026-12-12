@@ -1,14 +1,10 @@
-const Loading = () => {
+import Spinner from 'src/components/ui/Spinner/Spinner';
+import styles from './Loading.module.css';
 
-
-
-    return(
-        <div className="d-flex justify-content-center mt-4 mb-4">
-            <div className="spinner-border" role="status">
-              <span className="visually-hidden">Loading...</span>
-            </div>
-          </div>
-    )
-}
+const Loading = () => (
+  <div className={styles.loading}>
+    <Spinner />
+  </div>
+);
 
 export default Loading;

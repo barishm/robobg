@@ -1,0 +1,29 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.heading {
+  text-align: center;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: var(--space-1);
+}
+
+.input {
+  max-width: var(--form-max-width-sm);
+}
+
+.vs {
+  margin: var(--space-2) var(--space-2);
+  font-weight: var(--font-weight-bold);
+}

@@ -1,0 +1,19 @@
+/* Shared layout bits of the admin (CMS) forms */
+
+.row {
+  margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.robotLabel {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.robotSelect {
+  margin-bottom: var(--space-2);
+}

@@ -1,3 +1,6 @@
+import cx from 'src/utils/cx';
+import styles from './BrandLogo.module.css';
+
 // Robot-vacuum outline + "RoboBG" wordmark, used in the header and footer.
 export const RobotVacuumIcon = ({ size = 36, strokeWidth = 2.4, className = '' }) => (
   <svg
@@ -19,10 +22,11 @@ export const RobotVacuumIcon = ({ size = 36, strokeWidth = 2.4, className = '' }
   </svg>
 );
 
-const BrandLogo = ({ size = 36, className = '' }) => (
-  <span className={`brand-logo ${className}`}>
+// variant: header | footer (wordmark size)
+const BrandLogo = ({ size = 36, variant = 'header', className = '' }) => (
+  <span className={cx(styles.logo, className)}>
     <RobotVacuumIcon size={size} />
-    <span className="brand-logo-text">RoboBG</span>
+    <span className={variant === 'footer' ? styles.textFooter : styles.textHeader}>RoboBG</span>
   </span>
 );
 

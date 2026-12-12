@@ -1,0 +1,4 @@
+/* Keeps the browser's own arrow (selects looked like plain fields before) */
+.select {
+  appearance: auto;
+}

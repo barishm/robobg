@@ -3,7 +3,9 @@ import { EditorContent, Mark, mergeAttributes, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
+import Button from 'src/components/ui/Button/Button';
 import { MAX_TEXT_SIZE, MIN_TEXT_SIZE, docToMarkup, markupToDoc, textSizeEm } from './richTextMarkup.js';
+import styles from './RichTextEditor.module.css';
 
 // Bigger/smaller text: one mark with a level (+1 = one Bigger step, -1 = one
 // Smaller step), saved as nested [big]/[small] tags.
@@ -30,10 +32,10 @@ const TextSize = Mark.create({
 });
 
 const ToolbarButton = ({ label, active, onClick, children }) => (
-  <button
-    type="button"
-    className={`btn btn-sm fw-semibold ${active ? 'btn-secondary' : 'btn-light'}`}
-    style={{ minWidth: '32px' }}
+  <Button
+    variant={active ? 'secondary' : 'light'}
+    size="sm"
+    className={styles.toolButton}
     title={label}
     aria-label={label}
     aria-pressed={active}
@@ -42,8 +44,10 @@ const ToolbarButton = ({ label, active, onClick, children }) => (
     onClick={onClick}
   >
     {children}
-  </button>
+  </Button>
 );
+
+const Separator = () => <span className={styles.separator} aria-hidden="true"></span>;
 
 // What-you-see-is-what-you-get editor for the offer text: the text shows
 // bold, italic, sizes... directly while typing. value/onChange use the offer
@@ -72,7 +76,7 @@ const RichTextEditor = ({ value, onChange, rows = 4, placeholder }) => {
     content: markupToDoc(value),
     editorProps: {
       attributes: {
-        class: 'form-control border-0 rounded-top-0 shadow-none offer-rich-editor',
+        class: styles.editor,
         style: `min-height: ${rows * 1.5 + 0.75}rem`,
         'aria-label': placeholder || 'Offer text',
       },
@@ -113,36 +117,36 @@ const RichTextEditor = ({ value, onChange, rows = 4, placeholder }) => {
 
   return (
     <>
-      <div className="d-flex flex-wrap gap-1 p-1 border-bottom bg-body-tertiary rounded-top" role="toolbar" aria-label="Text formatting">
+      <div className={styles.toolbar} role="toolbar" aria-label="Text formatting">
         <ToolbarButton label="Bold (Ctrl+B)" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
-          <i className="fa-solid fa-bold"></i>
+          <i aria-hidden="true" className="fa-solid fa-bold"></i>
         </ToolbarButton>
         <ToolbarButton label="Italic (Ctrl+I)" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}>
-          <i className="fa-solid fa-italic"></i>
+          <i aria-hidden="true" className="fa-solid fa-italic"></i>
         </ToolbarButton>
         <ToolbarButton label="Underline (Ctrl+U)" active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()}>
-          <i className="fa-solid fa-underline"></i>
+          <i aria-hidden="true" className="fa-solid fa-underline"></i>
         </ToolbarButton>
         <ToolbarButton label="Strikethrough (Ctrl+Shift+S)" active={editor.isActive('strike')} onClick={() => editor.chain().focus().toggleStrike().run()}>
-          <i className="fa-solid fa-strikethrough"></i>
+          <i aria-hidden="true" className="fa-solid fa-strikethrough"></i>
         </ToolbarButton>
-        <span className="vr mx-1"></span>
+        <Separator />
         <ToolbarButton label="Bigger text" active={sizeLevel > 0} onClick={() => changeSize(1)}>
           A+
         </ToolbarButton>
         <ToolbarButton label="Smaller text" active={sizeLevel < 0} onClick={() => changeSize(-1)}>
           A−
         </ToolbarButton>
-        <span className="vr mx-1"></span>
+        <Separator />
         <ToolbarButton label="Clear formatting" active={false} onClick={clearFormatting}>
-          <i className="fa-solid fa-text-slash"></i>
+          <i aria-hidden="true" className="fa-solid fa-text-slash"></i>
         </ToolbarButton>
-        <span className="vr mx-1"></span>
+        <Separator />
         <ToolbarButton label="Undo (Ctrl+Z)" active={false} onClick={() => editor.chain().focus().undo().run()}>
-          <i className="fa-solid fa-rotate-left"></i>
+          <i aria-hidden="true" className="fa-solid fa-rotate-left"></i>
         </ToolbarButton>
         <ToolbarButton label="Redo (Ctrl+Y)" active={false} onClick={() => editor.chain().focus().redo().run()}>
-          <i className="fa-solid fa-rotate-right"></i>
+          <i aria-hidden="true" className="fa-solid fa-rotate-right"></i>
         </ToolbarButton>
       </div>
       <EditorContent editor={editor} />

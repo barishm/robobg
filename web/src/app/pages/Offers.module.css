@@ -1,0 +1,25 @@
+.headerExtra {
+  text-align: center;
+}
+
+.filtersButton {
+  margin: var(--space-2) 0 var(--space-6);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 992px) {
+  .filtersButton {
+    display: none;
+  }
+
+  .chips {
+    margin-top: var(--space-4);
+  }
+}

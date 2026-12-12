@@ -1,19 +1,23 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useResetPasswordMutation } from "src/app/services/authApiSlice";
-import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { validatePassword } from "src/utils/utils";
 import { toast } from "react-toastify";
-import { REMOVE_BORDER_AT } from "src/constants";
+import AuthCard from "src/components/AuthCard";
+import Alert from "src/components/ui/Alert/Alert";
+import Button from "src/components/ui/Button/Button";
+import Field from "src/components/ui/Field/Field";
+import Input from "src/components/ui/Input/Input";
+import styles from "./AuthPages.module.css";
 
 const PasswordReset = () => {
-  const lang = useSelector((state) => state.language.lang);
+  const { t } = useTranslation();
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState({ text: "", isError: false });
   const navigate = useNavigate();
   const location = useLocation();
-  const [screenSize, setScreenSize] = useState(window.innerWidth);
   const [errorMessage, setErrorMessage] = useState("");
 
   const [resetPassword, { isSuccess, isError, error, isLoading }] =
@@ -23,23 +27,11 @@ const PasswordReset = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      toast.success(
-        lang === "en"
-          ? "Password changed successfully"
-          : "Паролата е променена успешно"
-      );
+      toast.success(t("auth.passwordChangedToast"));
     } else if (isError) {
-      toast.error(lang === "en" ? "Error" : "Грешка");
+      toast.error(t("common.error"));
     }
   }, [isSuccess, isError, error]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setScreenSize(window.innerWidth);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
 
 const handleSubmit = async (e) => {
@@ -47,10 +39,7 @@ const handleSubmit = async (e) => {
 
   if (!validatePassword(newPassword)) {
     setMessage({
-      text:
-        lang === "en"
-          ? "Password must be between 6 and 20 characters."
-          : "Паролата трябва да е между 6 и 20 символа.",
+      text: t("auth.passwordLength"),
       isError: true,
     });
     return;
@@ -58,10 +47,7 @@ const handleSubmit = async (e) => {
 
   if (newPassword !== confirmPassword) {
     setMessage({
-      text:
-        lang === "en"
-          ? "Passwords do not match."
-          : "Паролите не съвпадат.",
+      text: t("auth.passwordsDontMatch"),
       isError: true,
     });
     return;
@@ -75,10 +61,7 @@ const handleSubmit = async (e) => {
     }).unwrap();
 
     setMessage({
-      text:
-        lang === "en"
-          ? "Password changed successfully!"
-          : "Паролата е сменена успешно!",
+      text: t("auth.passwordChanged"),
       isError: false,
     });
 
@@ -88,92 +71,51 @@ const handleSubmit = async (e) => {
     setTimeout(() => navigate("/login"), 5000);
   } catch (err) {
     setMessage({
-      text:
-        lang === "en"
-          ? "Failed to reset password. Please try again."
-          : "Неуспешна смяна на парола. Моля, опитайте отново.",
+      text: t("auth.resetFailed"),
       isError: true,
     });
   }
 };
 
   return (
-    <div
-      className={screenSize > REMOVE_BORDER_AT ? "container mt-5 mb-5 " : "container mt-2"}
-    >
-      <div
-        className={screenSize > REMOVE_BORDER_AT ? "card" : ""}
-        style={{
-          borderRadius: "var(--site-radius)",
-          maxWidth: "500px",
-          marginLeft: "auto",
-          marginRight: "auto",
-        }}
-      >
-        <div className="card-body p-5 text-center">
-          <form onSubmit={handleSubmit}>
-            <h4 className="fw-bold mb-3">
-              {lang === "en" ? "Enter new password" : "Въведете нова парола"}
-            </h4>
-            {errorMessage && (
-              <div className="alert alert-danger" role="alert">
-                {errorMessage}
-              </div>
-            )}
+    <AuthCard>
+      <form onSubmit={handleSubmit}>
+        <h4>{t("auth.enterNewPassword")}</h4>
+        {errorMessage && <Alert variant="danger">{errorMessage}</Alert>}
 
-            <div className="form-outline form-white mb-4">
-              <input
-                type="password"
-                autoComplete="new-password"
-                name="newPassword"
-                value={newPassword}
-                required
-                onChange={(e) => {
-                  setNewPassword(e.target.value);
-                }}
-                className="form-control form-control-md"
-                style={
-                  screenSize > REMOVE_BORDER_AT
-                    ? {}
-                    : { backgroundColor: "rgb(245,245,245)" }
-                }
-              />
-              <label className="form-label">
-                {lang === "en" ? "New password" : "Нова парола"}
-              </label>
-            </div>
+        <Field label={t("auth.newPassword")} labelPosition="after" spacing="roomy">
+          <Input
+            type="password"
+            autoComplete="new-password"
+            name="newPassword"
+            value={newPassword}
+            required
+            filled
+            onChange={(e) => {
+              setNewPassword(e.target.value);
+            }}
+          />
+        </Field>
 
-            <div className="form-outline form-white mb-3">
-              <input
-                type="password"
-                autoComplete="new-password"
-                value={confirmPassword}
-                required
-                onChange={(e) => {
-                  setConfirmPassword(e.target.value);
-                }}
-                name="password"
-                className="form-control form-control-md"
-                style={
-                  screenSize > REMOVE_BORDER_AT
-                    ? {}
-                    : { backgroundColor: "rgb(245,245,245)" }
-                }
-              />
-              <label className="form-label">
-                {lang === "en"
-                  ? "Confirm new password"
-                  : "Потвърди нова парола"}
-              </label>
-            </div>
+        <Field label={t("auth.confirmNewPassword")} labelPosition="after">
+          <Input
+            type="password"
+            autoComplete="new-password"
+            value={confirmPassword}
+            required
+            filled
+            onChange={(e) => {
+              setConfirmPassword(e.target.value);
+            }}
+            name="password"
+          />
+        </Field>
 
-            <button className="btn btn-primary btn-md mt-1" type="submit" disabled={isLoading || isSuccess}>
-              {lang === "en" ? "Change password" : "Промяна на паролата"}
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
+        <Button type="submit" className={styles.submit} disabled={isLoading || isSuccess}>
+          {t("auth.changePassword")}
+        </Button>
+      </form>
+    </AuthCard>
   );
 };
 export default PasswordReset;

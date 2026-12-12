@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { useGetAllRobotsQuery, useLazyGetRobotByIdQuery } from 'src/app/services/robotApiSlice';
+import Button from 'src/components/ui/Button/Button';
+import DataListInput from 'src/components/ui/DataListInput/DataListInput';
+import styles from './AddRobotDropdown.module.css';
 
 const AddRobotDropdown = ({ robots, onAddRobot }) => {
   const [model, setModel] = useState('');
-  const lang = useSelector((state) => state.language.lang);
+  const { t } = useTranslation();
   const { data: allModels = [] } = useGetAllRobotsQuery();
   const [triggerAdd] = useLazyGetRobotByIdQuery();
 
@@ -35,42 +38,29 @@ const AddRobotDropdown = ({ robots, onAddRobot }) => {
     setModel('');
   };
 
+  const placeholder = t('compare.chooseRobot');
+
   return (
-    <div
-      style={{ maxWidth: '500px' }}
-      className="d-flex gap-2 mx-auto mt-5 mb-3 px-3"
-    >
-      <input
-        className="form-select"
-        style={{ height: 44 }}
+    <div className={styles.row}>
+      <DataListInput
+        chevron
+        className={styles.input}
         value={model}
         name="Model"
-        list="datalistOptions"
+        listId="datalistOptions"
         id="Model"
-        placeholder={
-          lang === 'en'
-            ? 'Choose robot from the list'
-            : 'Изберете робот от списъка'
-        }
-        onChange={(e) => setModel(e.target.value)}
-      />
-      <button
-        type="button"
-        className="btn btn-primary d-inline-flex align-items-center gap-2 fw-semibold px-3 text-nowrap"
-        style={{ height: 44 }}
-        onClick={handleAdd}
-      >
-        <i className="fa-solid fa-plus" aria-hidden="true"></i>
-        {lang === 'en' ? 'Add' : 'Добави'}
-      </button>
-      <datalist id="datalistOptions">
-        {allModels
+        aria-label={placeholder}
+        placeholder={placeholder}
+        options={allModels
           .slice()
           .sort((a, b) => a.model.localeCompare(b.model))
-          .map((item) => (
-            <option key={item.id} value={item.model} />
-          ))}
-      </datalist>
+          .map((item) => ({ key: item.id, value: item.model }))}
+        onChange={(e) => setModel(e.target.value)}
+      />
+      <Button className={styles.addButton} onClick={handleAdd}>
+        <i className="fa-solid fa-plus" aria-hidden="true"></i>
+        {t('compare.add')}
+      </Button>
     </div>
   );
 };

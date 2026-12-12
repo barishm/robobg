@@ -1,0 +1,25 @@
+.table {
+  width: 100%;
+  margin-bottom: var(--space-4);
+  vertical-align: top;
+  border-color: var(--color-border);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.table thead {
+  vertical-align: bottom;
+}
+
+.bordered th,
+.bordered td {
+  border: var(--border-width) solid var(--color-border);
+}
+
+.fixed {
+  table-layout: fixed;
+}

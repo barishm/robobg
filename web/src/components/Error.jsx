@@ -1,12 +1,5 @@
+import Alert from 'src/components/ui/Alert/Alert';
 
+const Error = () => <Alert variant="danger">Something went wrong!</Alert>;
 
-const Error = () => {
-
-
-    return(
-    <div className="alert alert-danger" role="alert">
-        Something went wrong!
-    </div>
-  )
-}
 export default Error;

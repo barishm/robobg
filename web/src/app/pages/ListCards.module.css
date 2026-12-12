@@ -1,0 +1,29 @@
+/* Footer contents of the product cards on the list pages */
+
+.qnaCount {
+  margin-top: var(--space-1);
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.oldPrice {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.promoPrice {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.price {
+  margin: 0;
+  color: var(--color-danger);
+}

@@ -1,5 +1,7 @@
 import ManageUsers from "src/features/cms-feature/components/ManageUsers";
 import LatestQuestions from "src/features/cms-feature/components/LatestQuestions";
+import Container from "src/components/ui/Container/Container";
+
 const Dashboard = ({ dashboardsActiveComponent }) => {
 
   const renderActiveComponent = () => {
@@ -13,12 +15,6 @@ const Dashboard = ({ dashboardsActiveComponent }) => {
     }
   };
 
-  return (
-    <div className="container-fluid">
-      <div className="row">
-        <div className="col">{renderActiveComponent()}</div>
-      </div>
-    </div>
-  );
+  return <Container fluid>{renderActiveComponent()}</Container>;
 };
 export default Dashboard;

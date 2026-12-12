@@ -1,50 +1,25 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-import { useUpdateOfferMutation, useDeleteOfferMutation } from 'src/app/services/offerApiSlice';
-import { dataUrlToBlob, normalizeUrl } from './offerUtils';
+import { useDeleteOfferMutation } from 'src/app/services/offerApiSlice';
 
-// Edit/delete state and handlers, shared by the offers list and the offer page.
+// Edit/delete actions of an offer's menu, shared by the offers list and the
+// offer page. Edit opens the edit page. Delete first asks for confirmation:
+// offerIdToDelete is the offer waiting for it.
 const useOfferActions = ({ onDeleted } = {}) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { accessToken } = useSelector((state) => state.auth);
-  const [updateOffer] = useUpdateOfferMutation();
-  const [deleteOffer] = useDeleteOfferMutation();
-
-  const [offerToEdit, setOfferToEdit] = useState(null);
-  const [editKey, setEditKey] = useState(0);
+  const [deleteOffer, { isLoading: isDeleting }] = useDeleteOfferMutation();
   const [offerIdToDelete, setOfferIdToDelete] = useState(null);
-
-  const requestEdit = (offer) => {
-    setOfferToEdit(offer);
-    setEditKey((key) => key + 1);
-  };
-
-  const handleUpdate = async (offer, composedText, linkDraft) => {
-    const url = linkDraft.url.trim();
-    const formData = new FormData();
-    if (composedText) formData.append('text', composedText);
-    if (url) formData.append('linkUrl', normalizeUrl(url));
-    if (linkDraft.title.trim()) formData.append('linkTitle', linkDraft.title.trim());
-    // A data URL is a newly picked image; an empty one means the old image was removed
-    if (linkDraft.image.startsWith('data:')) {
-      formData.append('linkImage', await dataUrlToBlob(linkDraft.image), 'link.jpg');
-    } else if (!linkDraft.image) {
-      formData.append('removeLinkImage', 'true');
-    }
-
-    try {
-      await updateOffer({ id: offer.id, accessToken, formData }).unwrap();
-    } catch {
-      toast.error(t('somethingWentWrong'));
-    }
-  };
 
   const handleDelete = async () => {
     if (offerIdToDelete == null) return;
     try {
       await deleteOffer({ id: offerIdToDelete, accessToken }).unwrap();
+      setOfferIdToDelete(null);
       onDeleted?.(offerIdToDelete);
     } catch {
       toast.error(t('somethingWentWrong'));
@@ -52,12 +27,12 @@ const useOfferActions = ({ onDeleted } = {}) => {
   };
 
   return {
-    offerToEdit,
-    editKey,
-    requestEdit,
-    handleUpdate,
+    requestEdit: (offer) => navigate(`/offers/${offer.id}/edit`),
+    offerIdToDelete,
     requestDelete: setOfferIdToDelete,
+    cancelDelete: () => setOfferIdToDelete(null),
     handleDelete,
+    isDeleting,
   };
 };
 

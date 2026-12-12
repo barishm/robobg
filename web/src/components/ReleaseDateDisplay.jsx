@@ -1,16 +1,16 @@
 import React from 'react';
-import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import styles from "./ReleaseDateDisplay.module.css";
 
 const ReleaseDateDisplay = ({ releaseDate }) => {
-  const lang = useSelector((state) => state.language.lang);
-  const locale = lang === "bg" ? "bg-BG" : "en-US";
+  const { i18n } = useTranslation();
 
   if (!releaseDate) {
-    return <span style={{color:"grey"}}>N/A</span>; // If releaseDate is null, display "N/A"
+    return <span className={styles.missing}>N/A</span>; // If releaseDate is null, display "N/A"
   }
 
   const date = new Date(releaseDate);
-  let  formattedDate = date.toLocaleDateString(locale, {
+  let  formattedDate = date.toLocaleDateString(i18n.language, {
     month: 'long',
     year: 'numeric'
   });

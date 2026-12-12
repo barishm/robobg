@@ -1,7 +1,8 @@
-import './App.css'
+import styles from './App.module.css'
 import Header from 'src/components/Header'
 import Footer from 'src/components/Footer'
 import CookieConsent from 'src/components/CookieConsent'
+import ChatWidget from 'src/components/ChatWidget'
 import Home from 'src/app/pages/Home'
 import Compare from 'src/app/pages/Compare'
 import Robots from 'src/app/pages/Robots'
@@ -24,7 +25,16 @@ import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from 'react-toastify';
 import PasswordReset from 'src/app/pages/PasswordReset'
 import ForgotPassword from 'src/app/pages/ForgotPassword'
-import ChatbotComponent from 'src/features/chatbot-feature/components/ChatbotComponent'
+import {
+  CreateRobotPage,
+  EditRobotPage,
+  RobotImagePage,
+  CreateConsumablePage,
+  EditConsumablePage,
+  ConsumableImagesPage,
+  CreateComparisonPage,
+  EditOfferPage,
+} from 'src/app/pages/AdminFormPages'
 
 function App() {
   const [dashboardsActiveComponent, setDashboardsActiveComponent] = useState("Robots");
@@ -32,11 +42,11 @@ function App() {
 
 
   return (
-    <div className="App">
+    <div className={styles.app}>
       <ToastContainer />
       <PhotoProvider>
         <Header setDashboardsActiveComponent={setDashboardsActiveComponent} />
-        <main>
+        <main className={styles.main}>
           <Routes>
             <Route path='/password-reset' element={<PasswordReset />} />
             <Route path='/forgot-password' element={<ForgotPassword />} />
@@ -54,11 +64,19 @@ function App() {
             <Route path='/register' element={<Register />} />
             <Route element={<ProtectedRoutes />}>
               <Route path='/dashboard' element={<Dashboard dashboardsActiveComponent={dashboardsActiveComponent} />} />
+              <Route path='/robots/new' element={<CreateRobotPage />} />
+              <Route path='/robots/:id/edit' element={<EditRobotPage />} />
+              <Route path='/robots/:id/image' element={<RobotImagePage />} />
+              <Route path='/consumables/new' element={<CreateConsumablePage />} />
+              <Route path='/consumables/:id/edit' element={<EditConsumablePage />} />
+              <Route path='/consumables/:id/images' element={<ConsumableImagesPage />} />
+              <Route path='/comparisons/new' element={<CreateComparisonPage />} />
+              <Route path='/offers/:id/edit' element={<EditOfferPage />} />
             </Route>
           </Routes>
         </main>
-        {/* <ChatbotComponent /> */}
         <Footer />
+        <ChatWidget />
         <CookieConsent />
       </PhotoProvider>
     </div>

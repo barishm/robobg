@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from 'react';
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
@@ -6,8 +6,18 @@ import {
   useUpdateConsumableMutation
 } from 'src/app/services/consumableApiSlice';
 import { useGetAllRobotsQuery } from 'src/app/services/robotApiSlice';
+import FormPage from "src/components/ui/FormPage/FormPage";
+import Button from "src/components/ui/Button/Button";
+import Field from "src/components/ui/Field/Field";
+import Input from "src/components/ui/Input/Input";
+import Select from "src/components/ui/Select/Select";
+import styles from "./CmsForms.module.css";
 
-const ConsumableForm = ({ consumable = null, modalId }) => {
+const ConsumableForm = ({ consumable = null, onDone }) => {
+  // Latest onDone, so the success effects below don't re-run when the
+  // parent passes a new function
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
   const isEditMode = !!consumable;
   const { accessToken } = useSelector((state) => state.auth);
 
@@ -16,7 +26,7 @@ const ConsumableForm = ({ consumable = null, modalId }) => {
   const [updateConsumable, updateStatus] = useUpdateConsumableMutation();
 
   // Status Helpers
-  const { isSuccess, isError, error } = isEditMode ? updateStatus : createStatus;
+  const { isLoading, isSuccess, isError, error } = isEditMode ? updateStatus : createStatus;
 
   // Query
   const { data: robots = [] } = useGetAllRobotsQuery();
@@ -27,7 +37,6 @@ const ConsumableForm = ({ consumable = null, modalId }) => {
   const [price, setPrice] = useState("");
   const [promoPrice, setPromoPrice] = useState("");
   const [robotIds, setRobotIds] = useState([]);
-  const closeButtonRef = useRef(null);
 
   // Sync state when consumable prop changes (for Edit mode)
   useEffect(() => {
@@ -46,7 +55,7 @@ const ConsumableForm = ({ consumable = null, modalId }) => {
   useEffect(() => {
     if (isSuccess) {
       toast.success(`Consumable ${isEditMode ? "updated" : "created"} successfully!`);
-      closeButtonRef.current?.click();
+      onDoneRef.current?.();
     } else if (isError) {
       toast.error(`Error: ${error?.data?.message || "Operation failed"}`);
     }
@@ -99,102 +108,56 @@ const handleSubmit = async (e) => {
   const addRobotField = () => setRobotIds([...robotIds, ""]);
   const removeRobotField = () => setRobotIds(robotIds.length > 0 ? robotIds.slice(0, -1) : []);
 
+  const robotOptions = [...robots]
+    .sort((a, b) => a.model.localeCompare(b.model))
+    .map((robot) => ({ value: String(robot.id), label: robot.model }));
+
   return (
-    <div className="modal fade" id={modalId} tabIndex="-1" aria-hidden="true">
-      <div className="modal-dialog">
-        <div className="modal-content">
-          <form onSubmit={handleSubmit}>
-            <div className="modal-header">
-              <h1 className="modal-title fs-5">
-                {isEditMode ? "Edit Consumable" : "Create Consumable"}
-              </h1>
-              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
+    <form onSubmit={handleSubmit}>
+      <Field label="Title">
+        <Input size="sm" type="text" value={title} onChange={(e) => setTitle(e.target.value)} required />
+      </Field>
+      <Field label="Description">
+        <Input size="sm" type="text" value={description} onChange={(e) => setDescription(e.target.value)} />
+      </Field>
+      <Field label="Price">
+        <Input size="sm" type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+      </Field>
+      <Field label="Promo price">
+        <Input size="sm" type="number" value={promoPrice} onChange={(e) => setPromoPrice(e.target.value)} />
+      </Field>
 
-            <div className="modal-body">
-              <div className="form-inputs">
-                <div className="mb-3">
-                  <label className="form-label">Title</label>
-                  <input
-                    className="form-control form-control-sm"
-                    type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Description</label>
-                  <input
-                    className="form-control form-control-sm"
-                    type="text"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                  />
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Price</label>
-                  <input
-                    className="form-control form-control-sm"
-                    type="number"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                  />
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Promo price</label>
-                  <input
-                    className="form-control form-control-sm"
-                    type="number"
-                    value={promoPrice}
-                    onChange={(e) => setPromoPrice(e.target.value)}
-                  />
-                </div>
-
-                <div className="mb-3">
-                  {robotIds.map((currentId, index) => (<>
-                    <label className="form-label d-flex justify-content-between"
-                      key={index}>
-                      Robot #{index + 1}
-                    </label>
-
-                    <select
-                      key={index}
-                      className="form-control form-control-sm mb-2"
-                      value={currentId}
-                      onChange={(e) => handleRobotChange(index, e.target.value)}
-                    >
-                      <option value="" disabled>Select a Robot</option>
-                      {[...robots].sort((a, b) => a.model.localeCompare(b.model)).map((robot) => (
-                        <option key={robot.id} value={String(robot.id)}>
-                          {robot.model}
-                        </option>
-                      ))}
-                    </select>
-                  </>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="modal-footer">
-              <button type="button" className="btn btn-danger me-1" onClick={removeRobotField}><b>-</b></button>
-              <button type="button" className="btn btn-success" onClick={addRobotField}><b>+</b></button>
-              <button type="submit" className="btn btn-primary">
-                {isEditMode ? "Edit" : "Create"}
-              </button>
-              <button
-                type="button"
-                ref={closeButtonRef}
-                data-bs-dismiss="modal"
-                style={{ display: "none" }}
-                aria-hidden="true"
-              ></button>
-            </div>
-          </form>
-        </div>
+      <div className={styles.row}>
+        {robotIds.map((currentId, index) => (
+          <Fragment key={index}>
+            <label className={styles.robotLabel} htmlFor={`consumableRobot${index}`}>
+              Robot #{index + 1}
+            </label>
+            <Select
+              id={`consumableRobot${index}`}
+              size="sm"
+              className={styles.robotSelect}
+              value={currentId}
+              onChange={(e) => handleRobotChange(index, e.target.value)}
+              placeholder="Select a Robot"
+              options={robotOptions}
+            />
+          </Fragment>
+        ))}
       </div>
-    </div>
+
+      <FormPage.Actions>
+        <Button variant="danger" onClick={removeRobotField} aria-label="Remove robot">
+          <b>-</b>
+        </Button>
+        <Button variant="success" onClick={addRobotField} aria-label="Add robot">
+          <b>+</b>
+        </Button>
+        <Button type="submit" variant="primary" disabled={isLoading}>
+          {isEditMode ? "Edit" : "Create"}
+        </Button>
+      </FormPage.Actions>
+    </form>
   );
 };
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import styles from './TimeAgo.module.css';
 
 const TimeAgo = ({ createTime }) => {
   const [timeAgo, setTimeAgo] = useState('');
@@ -41,7 +42,7 @@ const TimeAgo = ({ createTime }) => {
     return () => clearInterval(intervalId);
   }, [createTime]);
 
-  return <span style={{ fontSize: '14px' }}>&nbsp;{timeAgo}</span>;
+  return <span className={styles.timeAgo}>&nbsp;{timeAgo}</span>;
 };
 
 export default TimeAgo;

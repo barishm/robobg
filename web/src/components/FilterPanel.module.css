@@ -1,0 +1,35 @@
+.card {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .card {
+    display: flex;
+  }
+}
+
+.title {
+  margin: 0;
+}
+
+.body {
+  padding: var(--space-6);
+}
+
+.apply {
+  margin-top: var(--space-4);
+}
+
+.list,
+.listTall {
+  padding: var(--space-2);
+  overflow-y: auto;
+}
+
+.list {
+  max-height: var(--size-filter-list-md);
+}
+
+.listTall {
+  max-height: var(--size-filter-list-lg);
+}

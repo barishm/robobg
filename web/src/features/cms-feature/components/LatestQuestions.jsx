@@ -4,6 +4,8 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import TimeAgo from "src/components/TimeAgo";
 import Error from "src/components/Error";
+import Card from "src/components/ui/Card/Card";
+import styles from "./LatestQuestions.module.css";
 
 const LatestQuestions = () => {
   const { accessToken } = useSelector((state) => state.auth);
@@ -24,10 +26,16 @@ const LatestQuestions = () => {
       ) : (
         <div>
           {data.map((question) => (
-            <div key={question.id} className="card mx-1 my-3 p-3">
+            <Card key={question.id} className={styles.question}>
               <p>
                 {`${question.author.username} asked question about `}
-                <a className="link-underline" onClick={() => details(question.robot.id)} href="#">
+                <a
+                  onClick={(e) => {
+                    e.preventDefault();
+                    details(question.robot.id);
+                  }}
+                  href={`/robots/${question.robot.id}`}
+                >
                   {question.robot.model}
                 </a>
                 <TimeAgo createTime={question.createTime} />
@@ -39,7 +47,7 @@ const LatestQuestions = () => {
                       .join(", ")}`
                   : "No one has answered this question yet."}
               </p>
-            </div>
+            </Card>
           ))}
         </div>
       )}

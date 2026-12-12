@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import RobotDetails from "src/features/robot-page-feature/RobotDetails";
@@ -16,16 +16,20 @@ import { PhotoView } from 'react-photo-view';
 import { NO_IMAGE } from 'src/constants';
 import 'react-photo-view/dist/react-photo-view.css';
 import { useTranslation } from "react-i18next";
-import { REMOVE_BORDER_AT } from "src/constants";
-import DeletePopup from "src/features/cms-feature/components/DeletePopup";
-import RobotForm from "src/features/cms-feature/components/RobotForm";
-import UploadRobotImage from "src/features/cms-feature/components/UploadRobotImage";
+import DeleteConfirm from "src/features/cms-feature/components/DeleteConfirm";
 import ActionsMenu from "src/components/ActionsMenu";
+import PriceLinksDropdown from "src/components/PriceLinksDropdown";
+import Breadcrumb from "src/components/ui/Breadcrumb/Breadcrumb";
+import Button from "src/components/ui/Button/Button";
+import Collapse from "src/components/ui/Collapse/Collapse";
+import Container from "src/components/ui/Container/Container";
+import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import Tabs from "src/components/ui/Tabs/Tabs";
+import styles from "./ProductPage.module.css";
 
 const Robot = () => {
   const { t } = useTranslation()
   const [Tab, setTab] = useState("Specs");
-  const lang = useSelector((state) => state.language.lang);
 
 
   const { id } = useParams();
@@ -47,18 +51,8 @@ const Robot = () => {
       compareMultipleRobots([data.id, foundItem.id], navigate);
     }
   };
-  const changeTab = (tabName) => {
-    setTab(tabName);
-  };
-
-  const [screenSize, setScreenSize] = useState(window.innerWidth);
-  useEffect(() => {
-    const handleResize = () => {
-      setScreenSize(window.innerWidth);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   return (
     <div>
@@ -68,201 +62,90 @@ const Robot = () => {
         <Loading />
       ) : data ? (
         <>
-          <DeletePopup
-            id={data.id}
-            deleteMutationHook={useDeleteRobotMutation}
-            message={"ARE YOU SURE YOU WANT TO DELETE THIS ROBOT?"}
-            modalId={"DeleteRobotModal"}
-          />
+          <Container className={styles.page}>
+            <div className={styles.column}>
+              <Breadcrumb
+                items={[
+                  { label: t("vacuumRobots"), to: "/robots" },
+                  { label: data.model },
+                ]}
+              />
 
-          <RobotForm action="U" id={data.id} />
-          <UploadRobotImage RobotId={data.id} />
+              {confirmingDelete && (
+                <DeleteConfirm
+                  id={data.id}
+                  deleteMutationHook={useDeleteRobotMutation}
+                  message="Are you sure you want to delete this robot?"
+                  onCancel={() => setConfirmingDelete(false)}
+                  onDeleted={() => navigate("/robots")}
+                />
+              )}
 
-          <div
-            className="container my-4"
-          >
-            {/* CENTER EVERYTHING */}
-            <div className="row justify-content-center">
-              <div
-                className="col-12"
-                style={{ maxWidth: "900px" }}
-              >
-                {/* 🔥 BREADCRUMBS */}
-                <ol className="breadcrumb">
-                  <li className="breadcrumb-item">
-                    <a
-                      onClick={() => navigate("/robots")}
-                      className="text-primary"
-                      style={{ cursor: "pointer" }}
-                    >
-                      {t("vacuumRobots")}
-                    </a>
-                  </li>
-                  <li className="breadcrumb-item active">
-                    {data.model}
-                  </li>
-                </ol>
+              <div className={styles.panel}>
+                {(role === "ADMIN" || role === "MODERATOR") && (
+                  <ActionsMenu
+                    placement="corner"
+                    items={[
+                      { label: t("changeImage"), icon: "fa-image", onClick: () => navigate(`/robots/${data.id}/image`) },
+                      { label: t("Edit"), icon: "fa-pen", onClick: () => navigate(`/robots/${data.id}/edit`) },
+                      { label: t("Delete"), icon: "fa-trash", danger: true, onClick: () => setConfirmingDelete(true) },
+                    ]}
+                  />
+                )}
 
-                {/* CARD */}
-                <div
-                  className={
-                    screenSize > REMOVE_BORDER_AT
-                      ? "container mt-4 card pt-5 px-5 pb-3"
-                      : "container-fluid px-2"
-                  }
-                  style={{ position: "relative" }}
-                >
-                  {/* ADMIN BUTTONS */}
-                  {(role === "ADMIN" || role === "MODERATOR") && (
-                    <ActionsMenu
-                      style={{ position: "absolute", top: "10px", right: "10px", zIndex: 10 }}
-                      items={[
-                        { label: t("changeImage"), icon: "fa-image", modalTarget: "#uploadImage" },
-                        { label: t("Edit"), icon: "fa-pen", modalTarget: "#update" },
-                        { label: t("Delete"), icon: "fa-trash", modalTarget: "#DeleteRobotModal", danger: true },
-                      ]}
-                    />
-                  )}
-
-                  {/* CONTENT */}
-                  <div className="row">
-                    <div className="col-8 col-md-4 mb-4">
-                      <PhotoView src={data.image}>
-                        <img
-                          className="mt-4 ms-4 rounded-3"
-                          style={{ maxWidth: "200px", height: "auto" }}
-                          src={data.image || NO_IMAGE}
-                        />
-                      </PhotoView>
-                    </div>
-
-                    <div className="col-12 col-md-8 mt-2 p-4">
-                      <h3 className="fw-border mb-3">{data.model}</h3>
-                      <h6 className="ms-1 mb-2 mt-3">
-                        Brand: {data.brand}
-                      </h6>
-
-                      {/* ACTIONS */}
-                      <button
-                        type="button"
-                        className="btn btn-primary"
-                        style={{ marginTop: "20px", marginBottom: "10px" }}
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseExample"
-                      >
-                        {t("Compare")}
-                      </button>
-
-                      <button
-                        type="button"
-                        className="btn btn-warning dropdown-toggle ms-4"
-                        style={{ marginTop: "20px", marginBottom: "10px" }}
-                        data-bs-toggle="dropdown"
-                      >
-                        {lang === "en"
-                          ? "Check price"
-                          : "Проверка на цена"}
-                      </button>
-
-                      <ul className="dropdown-menu">
-                        {data.purchaseLinks && data.purchaseLinks.length > 0 ? (
-                          data.purchaseLinks.map((purchaseLink) => (
-                            <li key={purchaseLink.id}>
-                              <a
-                                className="dropdown-item"
-                                target="_blank"
-                                href={purchaseLink.link}
-                                rel="noreferrer"
-                              >
-                                {purchaseLink.name}
-                              </a>
-                            </li>
-                          ))
-                        ) : (
-                          <li>
-                            <span className="dropdown-item disabled text-muted" aria-disabled="true">
-                              {t("noOffersAvailable")}
-                            </span>
-                          </li>
-                        )}
-                      </ul>
-
-                      {/* COMPARE */}
-                      <div className="collapse" id="collapseExample">
-                        <input
-                          className="form-control"
-                          value={Model}
-                          style={{ maxWidth: "241px" }}
-                          name="Model"
-                          list="datalistOptions"
-                          onChange={compare}
-                          placeholder="Choose robot from the list"
-                        />
-
-                        {allModelsIsLoading ? (
-                          <>Loading...</>
-                        ) : (
-                          <datalist id="datalistOptions">
-                            {allModels
-                              .slice()
-                              .sort((a, b) =>
-                                a.model.localeCompare(b.model)
-                              )
-                              .map((item) => (
-                                <option
-                                  key={item.id}
-                                  value={item.model}
-                                />
-                              ))}
-                          </datalist>
-                        )}
-                      </div>
-                    </div>
+                <div className={styles.top}>
+                  <div className={styles.imageCol}>
+                    <PhotoView src={data.image}>
+                      <img className={styles.image} src={data.image || NO_IMAGE} alt={data.model} />
+                    </PhotoView>
                   </div>
 
-                  {/* TABS */}
-                  <div className="row mt-5 p-2">
-                    <ul className="nav nav-tabs">
-                      <li className="nav-item">
-                        <a
-                          className={`nav-link ${Tab === "Specs" ? "active" : ""
-                            }`}
-                          style={{ color: "black", cursor: "pointer" }}
-                          onClick={() => changeTab("Specs")}
-                        >
-                          {lang === "en"
-                            ? "Specs"
-                            : "Спецификации"}
-                        </a>
-                      </li>
+                  <div className={styles.info}>
+                    <h3 className={styles.title}>{data.model}</h3>
+                    <h6 className={styles.subtitle}>Brand: {data.brand}</h6>
 
-                      <li className="nav-item">
-                        <a
-                          className={`nav-link ${Tab === "Q&A" ? "active" : ""
-                            }`}
-                          style={{ color: "black", cursor: "pointer" }}
-                          onClick={() => changeTab("Q&A")}
-                        >
-                          {lang === "en" ? "Q&A" : "В&О"}
-                        </a>
-                      </li>
+                    <div className={styles.actions}>
+                      <Button
+                        aria-expanded={compareOpen}
+                        aria-controls="robotCompare"
+                        onClick={() => setCompareOpen((open) => !open)}
+                      >
+                        {t("Compare")}
+                      </Button>
+                      <PriceLinksDropdown links={data.purchaseLinks} size="md" />
+                    </div>
 
-                      <li className="nav-item">
-                        <a
-                          className={`nav-link ${Tab === "Consumables"
-                            ? "active"
-                            : ""
-                            }`}
-                          style={{ color: "black", cursor: "pointer" }}
-                          onClick={() => changeTab("Consumables")}
-                        >
-                          {lang === "en"
-                            ? "Consumables"
-                            : "Консумативи"}
-                        </a>
-                      </li>
-                    </ul>
+                    <Collapse open={compareOpen} id="robotCompare">
+                      <DataListInput
+                        className={styles.compareInput}
+                        value={Model}
+                        name="Model"
+                        listId="datalistOptions"
+                        aria-label="Choose robot from the list"
+                        onChange={compare}
+                        placeholder="Choose robot from the list"
+                        options={(allModels ?? [])
+                          .slice()
+                          .sort((a, b) => a.model.localeCompare(b.model))
+                          .map((item) => ({ key: item.id, value: item.model }))}
+                      />
+                      {allModelsIsLoading && <>Loading...</>}
+                    </Collapse>
+                  </div>
+                </div>
 
+                <div className={styles.tabsSection}>
+                  <Tabs
+                    value={Tab}
+                    onChange={setTab}
+                    items={[
+                      { value: "Specs", label: t("robots.specsTab") },
+                      { value: "Q&A", label: t("robots.qnaTab") },
+                      { value: "Consumables", label: t("consumables") },
+                    ]}
+                  />
+
+                  <div className={styles.tabPanel} role="tabpanel">
                     {Tab === "Specs" ? (
                       <RobotDetails robot={data} />
                     ) : Tab === "Q&A" ? (
@@ -274,7 +157,7 @@ const Robot = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </Container>
         </>
       ) : null}
     </div>

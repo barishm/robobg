@@ -1,0 +1,195 @@
+.card {
+  margin-bottom: var(--space-4);
+}
+
+.actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: var(--z-raised);
+  margin: var(--space-2);
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.authorMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.authorName {
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  font-size: var(--font-size-sm);
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.time:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+.timeStatic {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.text {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+.clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: var(--offer-lines, 7);
+  -webkit-box-orient: vertical;
+}
+
+.toggleMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: var(--space-1) 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  background: none;
+  border: var(--border-width) solid transparent;
+  cursor: pointer;
+}
+
+.toggleMore:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+/* Link preview: image, then a grey footer with the domain and title */
+.preview {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  border-top: var(--border-width) solid var(--color-border);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.preview:hover {
+  color: inherit;
+}
+
+.previewImage {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--size-link-image-max);
+  margin: 0 auto;
+}
+
+.previewFooter {
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface-muted);
+}
+
+.previewDomain {
+  overflow: hidden;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.previewTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.previewLabel {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+/* Phones: a feed like Reddit's instead of cards. No box around the offer, the
+   author and time on one line, the link preview as a rounded box inside the
+   post, and a line across the whole screen between offers. */
+@media (max-width: 767.98px) {
+  .card {
+    margin-bottom: 0;
+    padding-block: var(--space-4);
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* The shadow stretches the line to both screen edges, past the page
+     container, without making the page scroll sideways */
+  .card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--border-width);
+    background-color: var(--color-border-strong);
+    box-shadow: 0 0 0 100vmax var(--color-border-strong);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+  }
+
+  .body {
+    padding: 0;
+  }
+
+  .actions {
+    margin: var(--space-3) 0 0;
+  }
+
+  .authorRow .avatar {
+    width: var(--size-avatar-sm);
+    height: var(--size-avatar-sm);
+  }
+
+  .authorMeta {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .time,
+  .timeStatic {
+    flex-shrink: 0;
+  }
+
+  .authorName + .time::before,
+  .authorName + .timeStatic::before {
+    content: "•";
+    display: inline-block;
+    margin-inline: var(--space-1);
+  }
+
+  .preview {
+    margin-top: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .previewFooter {
+    padding-inline: var(--space-3);
+  }
+}

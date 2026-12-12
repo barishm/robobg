@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { useGetAllRobotsQuery } from "src/app/services/robotApiSlice";
 import Loading from "src/components/Loading";
+import Button from "src/components/ui/Button/Button";
+import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import styles from "./HomePageCompareForm.module.css";
 
 const HomePageCompareForm = () => {
-  const lang = useSelector((state) => state.language.lang);
+  const { t } = useTranslation();
   const {
     data: allModels,
     isLoading: allModelsLoading,
@@ -31,6 +34,12 @@ const HomePageCompareForm = () => {
     setModel2("");
   }
 
+  const placeholder = t("compare.chooseRobot");
+  const modelOptions = (allModels ?? [])
+    .slice()
+    .sort((a, b) => a.model.localeCompare(b.model))
+    .map((item) => ({ key: item.id, value: item.model }));
+
   return (
     <div>
       {allModelsLoading ? (
@@ -40,66 +49,40 @@ const HomePageCompareForm = () => {
       ) : isError ? (
         <></>
       ) : allModels ? (
-        <div className="d-flex flex-column justify-content-center align-items-center mt-2">
-          <h5 style={{ textAlign: "center", marginBottom: "0px" }}>
-            {lang === "en" ? <>Compare Robot Vacuums</> : <>Сравни роботи</>}
+        <div className={styles.form}>
+          <h5 className={styles.heading}>
+            {t("compare.title")}
           </h5>
-          <hr className="solid"></hr>
-          <div className="d-flex flex-column align-items-center p-1 mb-3 w-100">
-            <input
-              className="form-control mb-2"
-              style={{ maxWidth: "350px" }}
+          <hr></hr>
+          <div className={styles.inputs}>
+            <DataListInput
+              className={styles.input}
               value={Model1}
               name="Model1"
-              list="datalistOptions1"
+              listId="datalistOptions1"
               id="Model1"
-              placeholder={
-                lang === "en"
-                  ? "Choose robot from the list"
-                  : "Изберете робот от списъка"
-              }
+              aria-label={t("compare.firstRobot")}
+              placeholder={placeholder}
+              options={modelOptions}
               onChange={(e) => setModel1(e.target.value)}
             />
-            <datalist id="datalistOptions1">
-              {allModels
-                .slice()
-                .sort((a, b) => a.model.localeCompare(b.model))
-                .map((item) => (
-                  <option key={item.id} value={item.model} />
-                ))}
-            </datalist>
-            <span className="fw-bold mx-2 mb-2">VS.</span>
-            <input
-              className="form-control"
-              style={{ maxWidth: "350px" }}
+            <span className={styles.vs}>VS.</span>
+            <DataListInput
+              className={styles.input}
               value={Model2}
               name="Model2"
-              list="datalistOptions2"
+              listId="datalistOptions2"
               id="Model2"
-              placeholder={
-                lang === "en"
-                  ? "Choose robot from the list"
-                  : "Изберете робот от списъка"
-              }
+              aria-label={t("compare.secondRobot")}
+              placeholder={placeholder}
+              options={modelOptions}
               onChange={(e) => setModel2(e.target.value)}
             />
-            <datalist id="datalistOptions2">
-              {allModels
-                .slice()
-                .sort((a, b) => a.model.localeCompare(b.model))
-                .map((item) => (
-                  <option key={item.id} value={item.model} />
-                ))}
-            </datalist>
           </div>
           <div>
-            <button
-              type="submit"
-              onClick={handleCompare}
-              className="btn btn-primary text-center"
-            >
-              {lang === "en" ? <>Compare</> : <>Сравни</>}
-            </button>
+            <Button type="submit" onClick={handleCompare}>
+              {t("Compare")}
+            </Button>
           </div>
         </div>
       ) : (

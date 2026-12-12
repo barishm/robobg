@@ -1,0 +1,19 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.muted {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.count {
+  color: var(--color-text-subtle);
+}

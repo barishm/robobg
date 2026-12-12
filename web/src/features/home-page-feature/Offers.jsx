@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -9,9 +9,14 @@ import { useGetOffersQuery, useCreateOfferMutation } from 'src/app/services/offe
 import { useGetCurrentUserQuery } from 'src/app/services/userApiSlice';
 import Pagination from 'src/components/Pagination';
 import Loading from 'src/components/Loading';
+import Button from 'src/components/ui/Button/Button';
+import ConfirmBar from 'src/components/ui/ConfirmBar/ConfirmBar';
+import Input from 'src/components/ui/Input/Input';
+import cx from 'src/utils/cx';
+import styles from './Offers.module.css';
 import { composeOfferText } from './offerTextMarkup';
 import { OfferCard, OfferPreview } from './OfferCard';
-import { DeleteOfferModal, EditOfferModal, OfferTextEditor, LinkModal } from './OfferEditor';
+import { LinkFields, OfferTextEditor } from './OfferEditor';
 import useOfferActions from './useOfferActions';
 import { EMPTY_LINK, OFFERS_PER_PAGE, dataUrlToBlob, normalizeUrl, useRelativeTimeTick } from './offerUtils';
 
@@ -20,7 +25,6 @@ import { EMPTY_LINK, OFFERS_PER_PAGE, dataUrlToBlob, normalizeUrl, useRelativeTi
 // Offers page.
 const Offers = ({ categories = [], headerExtra = null }) => {
   const { t } = useTranslation();
-  const lang = useSelector((state) => state.language.lang);
   const { username, role, accessToken } = useSelector((state) => state.auth);
   const isAdmin = role === 'ADMIN' || role === 'MODERATOR';
 
@@ -50,12 +54,12 @@ const Offers = ({ categories = [], headerExtra = null }) => {
   const offers = offersPage?.content ?? [];
   const { data: currentUser } = useGetCurrentUserQuery(accessToken, { skip: !accessToken || !isAdmin });
   const [createOffer, { isLoading: isPosting }] = useCreateOfferMutation();
-  const { offerToEdit, editKey, requestEdit, handleUpdate, requestDelete, handleDelete } = useOfferActions();
+  const { requestEdit, offerIdToDelete, requestDelete, cancelDelete, handleDelete, isDeleting } = useOfferActions();
 
   const [title, setTitle] = useState('');
   const [text, setText] = useState('');
-  const [link, setLink] = useState(null);
   const [linkDraft, setLinkDraft] = useState(EMPTY_LINK);
+  const [linkOpen, setLinkOpen] = useState(false);
 
   useRelativeTimeTick();
 
@@ -70,22 +74,26 @@ const Offers = ({ categories = [], headerExtra = null }) => {
   }, [offersPage, isFetching, page]);
 
   const composedText = composeOfferText(title, text);
+  // The link counts once it has a URL or an image (a title alone isn't a link)
+  const link =
+    linkDraft.url.trim() || linkDraft.image
+      ? {
+          title: linkDraft.title.trim(),
+          url: normalizeUrl(linkDraft.url),
+          image: linkDraft.image || null,
+        }
+      : null;
   const canPost = Boolean(composedText || link);
+
+  const removeLink = () => {
+    setLinkDraft(EMPTY_LINK);
+    setLinkOpen(false);
+  };
 
   const resetForm = () => {
     setTitle('');
     setText('');
-    setLink(null);
-  };
-
-  const openLinkModal = () => setLinkDraft(link || EMPTY_LINK);
-
-  const saveLink = () => {
-    setLink({
-      title: linkDraft.title.trim(),
-      url: normalizeUrl(linkDraft.url),
-      image: linkDraft.image || null,
-    });
+    removeLink();
   };
 
   const handleSubmit = async (e) => {
@@ -116,105 +124,112 @@ const Offers = ({ categories = [], headerExtra = null }) => {
     author: { username, image: currentUser?.profilePicture ?? null },
     createdAt: new Date().toISOString(),
   };
-  const cardProps = { lang, robots, consumables };
+  const cardProps = { robots, consumables };
 
   return (
-    <div style={{ marginTop: '20px', marginBottom: '50px' }}>
-      <h3 className="fw-bolder" style={{ textAlign: 'center' }}>
-        {t('offers')}
-      </h3>
+    <div className={styles.feed}>
+      <h3 className={styles.heading}>{t('offers')}</h3>
       {headerExtra}
 
       {isAdmin && (
-        <form onSubmit={handleSubmit} className="mb-4 mt-4">
-          <div className="border rounded p-3 mb-3">
-            <input
+        <form onSubmit={handleSubmit} className={styles.composer}>
+          <div className={styles.composerBox}>
+            <Input
               type="text"
-              className="form-control mb-2"
+              className={styles.titleInput}
               placeholder="Title"
+              aria-label="Title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
             <OfferTextEditor
-              className="mb-3"
+              className={styles.editor}
               rows={4}
               placeholder="Write an offer..."
               value={text}
               onChange={setText}
             />
 
-            <div className="d-flex align-items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                className="btn btn-light btn-sm"
-                data-bs-toggle="modal"
-                data-bs-target="#offerLinkModal"
-                onClick={openLinkModal}
+            <div className={styles.linkRow}>
+              <Button
+                variant="light"
+                size="sm"
+                className={styles.addLink}
+                aria-expanded={linkOpen}
+                aria-controls="offerLinkSection"
+                onClick={() => setLinkOpen((open) => !open)}
               >
-                <i className="fa-solid fa-link me-1"></i>
+                <i className="fa-solid fa-link" aria-hidden="true"></i>
                 {link ? 'Edit link' : 'Add link'}
-              </button>
+              </Button>
 
               {link && (
-                <span className="d-inline-flex align-items-center gap-1 small text-muted" style={{ minWidth: 0 }}>
-                  <span className="text-truncate" style={{ maxWidth: '240px' }}>
-                    {link.title || link.url || 'Image'}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0"
-                    style={{ width: '20px', height: '20px' }}
+                <span className={styles.linkChip}>
+                  <span className={styles.linkLabel}>{link.title || link.url || 'Image'}</span>
+                  <Button
+                    variant="light"
+                    size="sm"
+                    shape="circle"
+                    className={styles.removeLink}
                     aria-label="Remove"
-                    onClick={() => setLink(null)}
+                    onClick={removeLink}
                   >
-                    <i className="fa-solid fa-xmark fa-2xs"></i>
-                  </button>
+                    <i className="fa-solid fa-xmark fa-2xs" aria-hidden="true"></i>
+                  </Button>
                 </span>
               )}
             </div>
+
+            {linkOpen && (
+              // Enter in these fields must not post the offer half-finished
+              <div
+                id="offerLinkSection"
+                className={styles.linkSection}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault();
+                }}
+              >
+                <LinkFields draft={linkDraft} setDraft={setLinkDraft} idPrefix="offerLink" autoFocus />
+              </div>
+            )}
           </div>
 
           {canPost && (
-            <div className="mb-3">
+            <div className={styles.preview}>
               <OfferPreview offer={previewOffer} label={t('preview')} {...cardProps} />
             </div>
           )}
 
-          <button type="submit" className="btn btn-primary text-center" disabled={!canPost || isPosting}>
+          <Button type="submit" disabled={!canPost || isPosting}>
             Post
-          </button>
+          </Button>
         </form>
-      )}
-
-      {isAdmin && (
-        <>
-          <LinkModal
-            draft={linkDraft}
-            setDraft={setLinkDraft}
-            onSave={saveLink}
-            previewOffer={previewOffer}
-            cardProps={cardProps}
-          />
-          <EditOfferModal formKey={editKey} offer={offerToEdit} onSave={handleUpdate} cardProps={cardProps} />
-          <DeleteOfferModal onConfirm={handleDelete} />
-        </>
       )}
 
       {isLoading ? (
         <Loading />
       ) : offers.length === 0 ? (
-        <div className="text-center text-muted mt-4">{t('noOffersYet')}</div>
+        <div className={styles.empty}>{t('noOffersYet')}</div>
       ) : (
-        <div style={{ opacity: isFetching ? 0.6 : 1, transition: 'opacity 0.15s' }}>
+        <div className={cx(styles.list, isFetching && styles.fetching)}>
           {offers.map((offer) => (
-            <OfferCard
-              key={offer.id}
-              offer={offer}
-              isAdmin={isAdmin}
-              onRequestEdit={requestEdit}
-              onRequestDelete={requestDelete}
-              {...cardProps}
-            />
+            <Fragment key={offer.id}>
+              {offerIdToDelete === offer.id && (
+                <ConfirmBar
+                  message="Are you sure you want to delete this offer?"
+                  busy={isDeleting}
+                  onConfirm={handleDelete}
+                  onCancel={cancelDelete}
+                />
+              )}
+              <OfferCard
+                offer={offer}
+                isAdmin={isAdmin}
+                onRequestEdit={requestEdit}
+                onRequestDelete={requestDelete}
+                {...cardProps}
+              />
+            </Fragment>
           ))}
         </div>
       )}

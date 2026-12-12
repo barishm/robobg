@@ -1,0 +1,57 @@
+/* Sidebar pieces of the list pages that only show from the lg breakpoint */
+
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .desktopOnly {
+    display: block;
+  }
+}
+
+.compareCard {
+  text-align: center;
+}
+
+.compareCard .compareBody {
+  padding-bottom: var(--space-5);
+}
+
+/* Title row with the Filters / Create buttons under it */
+.pageTitle {
+  margin-bottom: 0;
+  margin-top: var(--space-2);
+  font-weight: var(--font-weight-bolder);
+  text-align: center;
+}
+
+.titleActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* On the buttons, so the row takes no space when they're all hidden */
+.titleActions > * {
+  margin-top: var(--space-4);
+}
+
+.mobileOnly {
+  display: inline-flex;
+}
+
+/* The Filters button keeps its old right margin (also when it's alone) */
+.titleActions .mobileOnly {
+  margin-right: var(--space-4);
+}
+
+.titleActions .mobileOnly.tight {
+  margin-right: var(--space-2);
+}
+
+@media (min-width: 992px) {
+  .mobileOnly {
+    display: none;
+  }
+}

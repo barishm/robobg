@@ -3,12 +3,38 @@
    of the first robot cell, so there is no separate label column. */
 
 .container {
-  max-width: 1000px;
-  margin: 0 auto 50px;
-  padding: 0 12px;
-  --cmp-navy: var(--site-navy, #14223a);
-  --cmp-line: #e2e6ed;
-  --cmp-stripe: #f4f6f9;
+  /* Table colors come from the global tokens; the sizes below are specific
+     to this table's layout and kept together here. */
+  --cmp-navy: var(--site-navy);
+  --cmp-line: var(--color-border-soft);
+  --cmp-stripe: var(--color-surface-alt);
+  --cmp-max-width: 1000px;
+  --cmp-image-cell-height: 160px;
+  --cmp-image-max-height: 130px;
+  --cmp-image-cell-height-sm: 130px;
+  --cmp-image-max-height-sm: 100px;
+  --cmp-spacer-height: 14px;
+  --cmp-badge-min-width: 46px;
+  --cmp-column-min-width: 170px;    /* the table scrolls sideways below this */
+  --cmp-model-font-size: 1.1rem;
+  --cmp-section-font-size: 1.05rem;
+  --cmp-label-font-size: 0.92rem;
+  --cmp-badge-font-size: 0.9rem;
+  --cmp-spec-label-space: 2.6rem;   /* room above a value for its spec label */
+  --cmp-head-padding: 0.8rem 0.75rem;
+  --cmp-section-padding: 0.65rem 1rem;
+  --cmp-section-gap: 0.65rem;
+  --cmp-spec-padding-bottom: 0.9rem;
+  --cmp-label-padding: 0.2rem 0.7rem 0.2rem 0.6rem;
+  --cmp-label-gap: 0.6rem;
+  --cmp-badge-padding: 0.15rem 0.7rem;
+  --cmp-icon-width: 1.15rem;
+  --cmp-small-font-size: 0.85rem;
+  --cmp-model-font-size-sm: 0.95rem;
+
+  max-width: var(--cmp-max-width);
+  margin: 0 auto var(--space-section);
+  padding: 0 var(--space-3);
 }
 
 .scroller {
@@ -17,10 +43,12 @@
 
 .table {
   width: 100%;
+  /* --cmp-count (number of robots) is set on the element */
+  min-width: calc(var(--cmp-count, 1) * var(--cmp-column-min-width));
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  color: #1f2937;
+  color: var(--color-text-table);
 }
 
 .labelCell {
@@ -36,11 +64,11 @@
 /* Model names */
 .headRow th:not(.labelCell) {
   background-color: var(--cmp-navy);
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.1rem;
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--cmp-model-font-size);
   text-align: center;
-  padding: 0.8rem 0.75rem;
+  padding: var(--cmp-head-padding);
   overflow-wrap: anywhere;
 }
 
@@ -51,84 +79,84 @@
 
 .modelLink:hover,
 .modelLink:focus-visible {
-  color: #fff;
+  color: var(--color-white);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: var(--space-0-5);
 }
 
 .headRow th:not(.labelCell) + th {
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: var(--border-width) solid var(--site-line-strong);
 }
 
 .headRow .labelCell + th {
-  border-top-left-radius: var(--site-radius);
+  border-top-left-radius: var(--radius);
 }
 
 .headRow th:last-child {
-  border-top-right-radius: var(--site-radius);
+  border-top-right-radius: var(--radius);
 }
 
 /* Images */
 .imageRow td {
   position: relative;
-  height: 160px;
+  height: var(--cmp-image-cell-height);
   text-align: center;
   vertical-align: middle;
-  padding: 1rem 2.25rem;
-  background: #fff;
-  border-left: 1px solid var(--cmp-line);
-  border-bottom: 1px solid var(--cmp-line);
+  padding: var(--space-4) var(--space-9);
+  background: var(--color-surface);
+  border-left: var(--border-width) solid var(--cmp-line);
+  border-bottom: var(--border-width) solid var(--cmp-line);
 }
 
 .imageRow td:last-child {
-  border-right: 1px solid var(--cmp-line);
+  border-right: var(--border-width) solid var(--cmp-line);
 }
 
 .imageRow img {
   max-width: 100%;
-  max-height: 130px;
+  max-height: var(--cmp-image-max-height);
   object-fit: contain;
 }
 
 .removeBtn {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background-color: #dc3545;
-  color: #fff;
-  font-size: 0.85rem;
+  top: var(--space-2-5);
+  right: var(--space-2-5);
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-circle);
+  border: var(--border-width-thick) solid var(--color-white);
+  background-color: var(--color-negative);
+  color: var(--color-white);
+  font-size: var(--cmp-small-font-size);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-badge);
   padding: 0;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .removeBtn:hover {
-  background-color: #b02a37;
+  background-color: var(--color-negative-hover);
   transform: scale(1.08);
 }
 
 /* Section bars */
 .spacerRow td {
-  height: 14px;
+  height: var(--cmp-spacer-height);
   padding: 0;
   border: 0;
 }
 
 .sectionRow th:not(.labelCell) {
   background-color: var(--cmp-navy);
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.05rem;
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--cmp-section-font-size);
   text-align: left;
-  padding: 0.65rem 1rem;
-  border-radius: var(--site-radius) var(--site-radius) 0 0;
+  padding: var(--cmp-section-padding);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 /* The first bar sits directly under the image card: square top corners so the
@@ -139,15 +167,15 @@
 
 .sectionTitle {
   position: sticky;
-  left: 1rem;
+  left: var(--space-4);
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--cmp-section-gap);
   white-space: nowrap;
 }
 
 .sectionTitle i {
-  width: 1.25rem;
+  width: var(--space-5);
   text-align: center;
 }
 
@@ -155,15 +183,15 @@
 .specRow td {
   text-align: center;
   vertical-align: bottom;
-  padding: 2.6rem 0.75rem 0.9rem;
-  font-size: 1rem;
-  background-color: #fff;
-  border-left: 1px solid var(--cmp-line);
+  padding: var(--cmp-spec-label-space) var(--space-3) var(--cmp-spec-padding-bottom);
+  font-size: var(--font-size-base);
+  background-color: var(--color-surface);
+  border-left: var(--border-width) solid var(--cmp-line);
   overflow-wrap: anywhere;
 }
 
 .specRow td:last-child {
-  border-right: 1px solid var(--cmp-line);
+  border-right: var(--border-width) solid var(--cmp-line);
 }
 
 .striped td {
@@ -171,15 +199,15 @@
 }
 
 .lastRow td {
-  border-bottom: 1px solid var(--cmp-line);
+  border-bottom: var(--border-width) solid var(--cmp-line);
 }
 
 .lastRow .labelCell + td {
-  border-bottom-left-radius: var(--site-radius);
+  border-bottom-left-radius: var(--radius);
 }
 
 .lastRow td:last-child {
-  border-bottom-right-radius: var(--site-radius);
+  border-bottom-right-radius: var(--radius);
 }
 
 .specLabel {
@@ -187,21 +215,21 @@
   /* Tucked into the cell's top-left corner (1px clears the cell's left border);
      only the inner bottom-right corner is rounded. */
   top: 0;
-  left: 1px;
-  padding: 0.2rem 0.7rem 0.2rem 0.6rem;
-  border-radius: 0 0 var(--site-radius) 0;
+  left: var(--border-width);
+  padding: var(--cmp-label-padding);
+  border-radius: 0 0 var(--radius) 0;
   /* Same fill as the row it sits on, outlined on its two open sides
      (top and left are the cell's own edges). */
-  background-color: #fff;
-  border-right: 1px solid var(--cmp-line);
-  border-bottom: 1px solid var(--cmp-line);
+  background-color: var(--color-surface);
+  border-right: var(--border-width) solid var(--cmp-line);
+  border-bottom: var(--border-width) solid var(--cmp-line);
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.92rem;
-  font-weight: 500;
+  gap: var(--cmp-label-gap);
+  font-size: var(--cmp-label-font-size);
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
-  max-width: calc(100vw - 3rem);
+  max-width: calc(100vw - var(--space-12));
   cursor: default;
 }
 
@@ -215,54 +243,54 @@
 }
 
 .specIcon {
-  width: 1.15rem;
+  width: var(--cmp-icon-width);
   text-align: center;
-  color: #334155;
+  color: var(--color-text-icon);
   flex-shrink: 0;
 }
 
 .badge {
   display: inline-block;
-  min-width: 46px;
-  padding: 0.15rem 0.7rem;
-  border-radius: var(--site-radius);
-  font-weight: 700;
-  font-size: 0.9rem;
+  min-width: var(--cmp-badge-min-width);
+  padding: var(--cmp-badge-padding);
+  border-radius: var(--radius);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--cmp-badge-font-size);
 }
 
 .yes {
-  background-color: #e3f6e8;
-  color: #198754;
+  background-color: var(--color-positive-subtle);
+  color: var(--color-positive);
 }
 
 .no {
-  background-color: #fde8ea;
-  color: #dc3545;
+  background-color: var(--color-negative-subtle);
+  color: var(--color-negative);
 }
 
 .empty {
-  color: #6b7280;
+  color: var(--color-text-gray);
 }
 
 @media (max-width: 575.98px) {
   .headRow th:not(.labelCell) {
-    font-size: 0.95rem;
+    font-size: var(--cmp-model-font-size-sm);
   }
 
   .specLabel {
-    font-size: 0.85rem;
+    font-size: var(--cmp-small-font-size);
   }
 
   .specRow td {
-    font-size: 0.92rem;
+    font-size: var(--cmp-label-font-size);
   }
 
   .imageRow td {
-    height: 130px;
-    padding: 0.75rem 1.75rem;
+    height: var(--cmp-image-cell-height-sm);
+    padding: var(--space-3) var(--space-7);
   }
 
   .imageRow img {
-    max-height: 100px;
+    max-height: var(--cmp-image-max-height-sm);
   }
 }

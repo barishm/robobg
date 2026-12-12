@@ -1,30 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { useGetAllRobotsQuery } from 'src/app/services/robotApiSlice';
 import { useGetAllConsumablesQuery } from 'src/app/services/consumableApiSlice';
 import { NO_IMAGE } from 'src/constants';
+import cx from 'src/utils/cx';
+import styles from './HeaderSearch.module.css';
 
 const MAX_PER_GROUP = 5;
-
-const TEXT = {
-  bg: {
-    placeholder: 'Търси робот, модел, консуматив...',
-    robots: 'Роботи',
-    consumables: 'Консумативи',
-    noResults: 'Няма намерени резултати',
-    loading: 'Зареждане...',
-    clear: 'Изчисти',
-  },
-  en: {
-    placeholder: 'Search robot, model, consumable...',
-    robots: 'Robots',
-    consumables: 'Consumables',
-    noResults: 'No results found',
-    loading: 'Loading...',
-    clear: 'Clear',
-  },
-};
 
 const normalize = (s) => (s ?? '').toString().toLowerCase().trim();
 
@@ -34,8 +17,7 @@ const matches = (haystack, terms) => terms.every((term) => haystack.includes(ter
 
 const HeaderSearch = ({ className = '', onNavigate }) => {
   const navigate = useNavigate();
-  const lang = useSelector((state) => state.language.lang);
-  const text = TEXT[lang] ?? TEXT.bg;
+  const { t } = useTranslation();
 
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -138,8 +120,8 @@ const HeaderSearch = ({ className = '', onNavigate }) => {
 
   const renderGroup = (label, items, offset) =>
     items.length > 0 && (
-      <div className="header-search-group" role="group" aria-label={label}>
-        <div className="header-search-group-label">{label}</div>
+      <div className={styles.group} role="group" aria-label={label}>
+        <div className={styles.groupLabel}>{label}</div>
         {items.map((r, i) => {
           const index = offset + i;
           return (
@@ -149,14 +131,14 @@ const HeaderSearch = ({ className = '', onNavigate }) => {
               id={`header-search-option-${index}`}
               role="option"
               aria-selected={index === activeIndex}
-              className={`header-search-item ${index === activeIndex ? 'active' : ''}`}
+              className={cx(styles.item, index === activeIndex && styles.active)}
               onMouseEnter={() => setActiveIndex(index)}
               onClick={() => goTo(r)}
             >
               <img src={r.image || NO_IMAGE} alt="" loading="lazy" />
-              <span className="header-search-item-text">
-                <span className="header-search-item-title">{r.title}</span>
-                {r.subtitle && <span className="header-search-item-subtitle">{r.subtitle}</span>}
+              <span className={styles.itemText}>
+                <span className={styles.itemTitle}>{r.title}</span>
+                {r.subtitle && <span className={styles.itemSubtitle}>{r.subtitle}</span>}
               </span>
             </button>
           );
@@ -165,14 +147,14 @@ const HeaderSearch = ({ className = '', onNavigate }) => {
     );
 
   return (
-    <div className={`header-search ${className}`} ref={wrapperRef}>
-      <i className="fa-solid fa-magnifying-glass header-search-icon" aria-hidden="true"></i>
+    <div className={cx(styles.search, className)} ref={wrapperRef}>
+      <i className={cx('fa-solid fa-magnifying-glass', styles.icon)} aria-hidden="true"></i>
       <input
         ref={inputRef}
         type="search"
-        className="header-search-input"
-        placeholder={text.placeholder}
-        aria-label={text.placeholder}
+        className={styles.input}
+        placeholder={t('search.placeholder')}
+        aria-label={t('search.placeholder')}
         role="combobox"
         aria-expanded={showDropdown}
         aria-autocomplete="list"
@@ -189,15 +171,15 @@ const HeaderSearch = ({ className = '', onNavigate }) => {
         onKeyDown={handleKeyDown}
       />
       {showDropdown && (
-        <div className="header-search-dropdown" role="listbox">
+        <div className={styles.dropdown} role="listbox">
           {loading && !results.flat.length ? (
-            <div className="header-search-empty">{text.loading}</div>
+            <div className={styles.empty}>{t('search.loading')}</div>
           ) : results.flat.length === 0 ? (
-            <div className="header-search-empty">{text.noResults}</div>
+            <div className={styles.empty}>{t('search.noResults')}</div>
           ) : (
             <>
-              {renderGroup(text.robots, results.robots, 0)}
-              {renderGroup(text.consumables, results.consumables, results.robots.length)}
+              {renderGroup(t('search.robots'), results.robots, 0)}
+              {renderGroup(t('consumables'), results.consumables, results.robots.length)}
             </>
           )}
         </div>

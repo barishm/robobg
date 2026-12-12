@@ -1,0 +1,179 @@
+.button {
+  --btn-color: var(--color-text);
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-hover-color: var(--btn-color);
+  --btn-hover-bg: var(--btn-bg);
+  --btn-hover-border: var(--btn-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* No gap by default: icon/text spacing comes from the markup, like the old
+     inline buttons. Set --btn-gap on the button to space its children. */
+  gap: var(--btn-gap, 0);
+  padding: var(--space-1-5) var(--space-3);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+  color: var(--btn-color);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
+  background: var(--btn-bg);
+  border: var(--border-width) solid var(--btn-border);
+  border-radius: var(--radius);
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.button:hover {
+  color: var(--btn-hover-color);
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+}
+
+.button:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: var(--opacity-disabled);
+}
+
+/* ----- Variants ----- */
+.primary {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-primary);
+  --btn-border: var(--color-primary);
+  --btn-hover-bg: var(--color-primary-hover);
+  --btn-hover-border: var(--color-primary-hover);
+}
+
+.secondary {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-secondary);
+  --btn-border: var(--color-secondary);
+  --btn-hover-bg: var(--color-secondary-hover);
+  --btn-hover-border: var(--color-secondary-hover);
+}
+
+.success {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-success);
+  --btn-border: var(--color-success);
+  --btn-hover-bg: var(--color-success-hover);
+  --btn-hover-border: var(--color-success-hover);
+}
+
+.danger {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-danger);
+  --btn-border: var(--color-danger);
+  --btn-hover-bg: var(--color-danger-hover);
+  --btn-hover-border: var(--color-danger-hover);
+}
+
+.warning {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-warning);
+  --btn-border: var(--color-warning);
+  --btn-hover-bg: var(--color-warning-hover);
+  --btn-hover-border: var(--color-warning-hover);
+}
+
+.light {
+  --btn-color: var(--color-black);
+  --btn-bg: var(--color-gray-200);
+  --btn-border: var(--color-gray-200);
+  --btn-hover-bg: var(--color-gray-250);
+  --btn-hover-border: var(--color-gray-250);
+}
+
+.dark {
+  --btn-color: var(--color-white);
+  --btn-bg: var(--color-gray-700);
+  --btn-border: var(--color-gray-700);
+  --btn-hover-bg: var(--color-gray-750);
+  --btn-hover-border: var(--color-gray-750);
+}
+
+.outlinePrimary {
+  --btn-color: var(--color-primary);
+  --btn-border: var(--color-primary);
+  --btn-hover-color: var(--color-white);
+  --btn-hover-bg: var(--color-primary);
+}
+
+.outlineDanger {
+  --btn-color: var(--color-danger);
+  --btn-border: var(--color-danger);
+  --btn-hover-color: var(--color-white);
+  --btn-hover-bg: var(--color-danger);
+}
+
+.outlineDark {
+  --btn-color: var(--color-gray-700);
+  --btn-border: var(--color-gray-700);
+  --btn-hover-color: var(--color-white);
+  --btn-hover-bg: var(--color-gray-700);
+}
+
+/* Borderless text-colored button that greys on hover */
+.ghost {
+  --btn-color: var(--color-black);
+  --btn-hover-bg: var(--color-gray-200);
+}
+
+/* Looks like a link (underlined) */
+.link,
+.text {
+  --btn-color: var(--color-link);
+  --btn-hover-color: var(--color-link-hover);
+  padding-left: 0;
+  padding-right: 0;
+  border: 0;
+}
+
+.link {
+  text-decoration: underline;
+}
+
+/* Link-colored text without the underline */
+.text {
+  text-decoration: none;
+}
+
+/* ----- Sizes & shapes ----- */
+.sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.link.sm,
+.text.sm {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
+
+/* Set --btn-size on the button to change the circle's diameter */
+.circle {
+  width: var(--btn-size, var(--size-icon-lg));
+  height: var(--btn-size, var(--size-icon-lg));
+  padding: 0;
+  border-radius: var(--radius-circle);
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}

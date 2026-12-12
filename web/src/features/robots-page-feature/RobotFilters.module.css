@@ -1,0 +1,8 @@
+.groupLabel {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.count {
+  color: var(--color-text-subtle);
+}

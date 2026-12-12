@@ -1,0 +1,19 @@
+.row {
+  display: flex;
+  gap: var(--space-2);
+  max-width: var(--form-max-width);
+  margin: var(--space-12) auto var(--space-4);
+  padding-inline: var(--space-4);
+}
+
+.input {
+  height: var(--size-control-lg);
+}
+
+.addButton {
+  height: var(--size-control-lg);
+  padding-inline: var(--space-4);
+  --btn-gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}

@@ -1,35 +1,30 @@
 import { useGetLatestVideosQuery } from "src/app/services/youtubeApiSlice";
-import { useSelector } from "react-redux";
-import Error from "src/components/Error";  
+import { useTranslation } from "react-i18next";
+import Error from "src/components/Error";
+import styles from "./YoutubeVideos.module.css";
 
 const YoutubeVideos = () => {
   const { data, isLoading, isError } = useGetLatestVideosQuery();
-  const lang = useSelector((state) => state.language.lang);
+  const { t } = useTranslation();
 
   return (
-    <div style={{ marginBottom: "50px" }}>
-      <h3
-        className="fw-bolder"
-        style={{ marginTop: "40px", textAlign: "center" }}
-      >
-        {lang === "en" ? (
-          <>Latest Youtube Videos</>
-        ) : (
-          <>Наскоро качени видеоклипове</>
-        )}
+    <div className={styles.section}>
+      <h3 className={styles.heading}>
+        {t("videos.latest")}
       </h3>
       {isLoading ? (
         <>Loading...</>
       ) :isError ? (
         <Error/>
       ) : data ? (
-        <div className="row">
+        <div className={styles.grid}>
           {data.map((item) => (
-            <div className="col-12 col-md-6 mt-4 d-flex justify-content-center" key={item.videoId}>
+            <div className={styles.item} key={item.videoId}>
               <iframe
+                className={styles.video}
                 width="400"
                 height="225"
-                style={{ borderRadius: "var(--site-radius)" }}
+                title={item.title || "YouTube video"}
                 src={`https://www.youtube.com/embed/${item.videoId}`}
               ></iframe>
             </div>

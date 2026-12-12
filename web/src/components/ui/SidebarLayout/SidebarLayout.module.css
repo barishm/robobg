@@ -1,0 +1,24 @@
+.section {
+  margin-top: var(--space-6);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.main,
+.sidebar {
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    margin-top: var(--space-12);
+    padding: var(--space-5);
+  }
+}

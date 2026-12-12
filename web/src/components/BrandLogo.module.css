@@ -1,0 +1,16 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-brand-gap);
+  color: var(--site-on-navy);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.textHeader {
+  font-size: var(--site-brand-font-size);
+}
+
+.textFooter {
+  font-size: var(--site-footer-brand-font-size);
+}

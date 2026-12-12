@@ -1,0 +1,28 @@
+.editorFrame {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.editorLoading {
+  padding: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.imageRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.titleInput {
+  margin-bottom: var(--space-2);
+}
+
+.editorSpaced {
+  margin-bottom: var(--space-6);
+}
+
+.linkHeading {
+  margin-bottom: var(--space-4);
+}

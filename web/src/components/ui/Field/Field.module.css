@@ -1,0 +1,42 @@
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.roomy {
+  margin-bottom: var(--space-6);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+/* Under the control; inline-block so it centers in centered forms and its
+   margin adds to the field's instead of collapsing into it */
+.labelAfter {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.labelInline {
+  margin: 0;
+}
+
+.error {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+.hint {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

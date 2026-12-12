@@ -1,9 +1,14 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import OffersFeed from 'src/features/home-page-feature/Offers';
 import OfferCategoryFilters from 'src/features/offers-page-feature/OfferCategoryFilters';
 import { categoryColor } from 'src/features/home-page-feature/categoryColors';
+import SidebarLayout from 'src/components/ui/SidebarLayout/SidebarLayout';
+import Button from 'src/components/ui/Button/Button';
+import Badge from 'src/components/ui/Badge/Badge';
+import CloseButton from 'src/components/ui/CloseButton/CloseButton';
+import styles from './Offers.module.css';
 
 // All offers, filterable by category (hashtag). The selected categories live
 // in the URL (/offers?category=Dog&category=Cat), so clicking a hashtag in an
@@ -11,6 +16,7 @@ import { categoryColor } from 'src/features/home-page-feature/categoryColors';
 const Offers = () => {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const categoryParams = searchParams.getAll('category').join('\n');
   const categories = useMemo(() => (categoryParams ? categoryParams.split('\n') : []), [categoryParams]);
 
@@ -26,33 +32,22 @@ const Offers = () => {
   };
 
   const headerExtra = (
-    <div className="text-center">
-      <button
-        className="btn btn-primary mt-2 mb-4 d-lg-none"
-        type="button"
-        data-bs-toggle="offcanvas"
-        data-bs-target="#offerFilters"
-        aria-controls="offerFilters"
-      >
+    <div className={styles.headerExtra}>
+      <Button className={styles.filtersButton} onClick={() => setFiltersOpen(true)} aria-controls="offerFilters">
         <i className="fa-solid fa-filter fa-sm"></i>&nbsp; {t('filters')}
-      </button>
+      </Button>
       {categories.length > 0 && (
-        <div className="d-flex flex-wrap justify-content-center gap-2 mt-0 mt-lg-3 mb-4">
+        <div className={styles.chips}>
           {categories.map((category) => (
-            <span
-              key={category}
-              className="badge rounded-pill d-inline-flex align-items-center text-white"
-              style={{ backgroundColor: categoryColor(category) }}
-            >
+            <Badge key={category} pill color={categoryColor(category)}>
               #{category}
-              <button
-                type="button"
-                className="btn-close btn-close-white ms-2"
-                style={{ fontSize: '0.55rem' }}
+              <CloseButton
+                tone="light"
+                size="sm"
                 aria-label={`Remove #${category}`}
                 onClick={() => setCategories(categories.filter((value) => value !== category))}
-              ></button>
-            </span>
+              />
+            </Badge>
           ))}
         </div>
       )}
@@ -60,17 +55,20 @@ const Offers = () => {
   );
 
   return (
-    <section className="mt-4">
-      <div className="container d-flex">
-        <div className="col-12 col-md-12 col-lg-9">
-          <OffersFeed categories={categories} headerExtra={headerExtra} />
-        </div>
-        <div className="col-12 col-md-12 col-lg-3" style={{ marginTop: '48px', padding: '20px' }}>
-          <OfferCategoryFilters selected={categories} onChange={setCategories} />
-        </div>
-      </div>
-    </section>
+    <SidebarLayout
+      sidebar={
+        <OfferCategoryFilters
+          selected={categories}
+          onChange={setCategories}
+          drawerOpen={filtersOpen}
+          onDrawerClose={() => setFiltersOpen(false)}
+        />
+      }
+    >
+      <OffersFeed categories={categories} headerExtra={headerExtra} />
+    </SidebarLayout>
   );
 };
 
 export default Offers;
+

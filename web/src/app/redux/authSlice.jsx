@@ -6,6 +6,8 @@ const authSlice = createSlice({
         username: null, 
         accessToken: null,
         role: null,
+        // False until the saved login has been checked on page load
+        checked: false,
     },
     reducers: {
         setCredentials: (state,action) => {
@@ -13,11 +15,13 @@ const authSlice = createSlice({
             state.username = user;
             state.accessToken = accessToken;
             state.role = role;
+            state.checked = true;
         },
         logOut: (state) => {
             state.username = null
             state.accessToken = null
             state.role = null;
+            state.checked = true;
             localStorage.clear();
         }
     }

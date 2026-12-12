@@ -47,32 +47,20 @@ export const readLinkImage = (file) =>
 
 export const dataUrlToBlob = async (dataUrl) => (await fetch(dataUrl)).blob();
 
-const bgUnit = (count, singular, plural) => `преди ${count} ${count === 1 ? singular : plural}`;
-const enUnit = (count, unit) => `${count} ${unit}${count === 1 ? '' : 's'} ago`;
-
-export const formatRelativeTime = (iso, lang) => {
+// "5 minutes ago" in the current language; a plain date after 30 days
+export const formatRelativeTime = (iso, { t, language }) => {
   const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
 
-  if (diffSec < 5) {
-    return lang === 'en' ? 'just now' : 'току-що';
-  }
-  if (diffSec < 60) {
-    return lang === 'en' ? enUnit(diffSec, 'second') : bgUnit(diffSec, 'секунда', 'секунди');
-  }
+  if (diffSec < 5) return t('time.justNow');
+  if (diffSec < 60) return t('time.secondsAgo', { count: diffSec });
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) {
-    return lang === 'en' ? enUnit(diffMin, 'minute') : bgUnit(diffMin, 'минута', 'минути');
-  }
+  if (diffMin < 60) return t('time.minutesAgo', { count: diffMin });
   const diffHour = Math.floor(diffMin / 60);
-  if (diffHour < 24) {
-    return lang === 'en' ? enUnit(diffHour, 'hour') : bgUnit(diffHour, 'час', 'часа');
-  }
+  if (diffHour < 24) return t('time.hoursAgo', { count: diffHour });
   const diffDay = Math.floor(diffHour / 24);
-  if (diffDay < 30) {
-    return lang === 'en' ? enUnit(diffDay, 'day') : bgUnit(diffDay, 'ден', 'дни');
-  }
+  if (diffDay < 30) return t('time.daysAgo', { count: diffDay });
 
-  return new Date(iso).toLocaleString(lang === 'en' ? 'en-US' : 'bg-BG', {
+  return new Date(iso).toLocaleString(language, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

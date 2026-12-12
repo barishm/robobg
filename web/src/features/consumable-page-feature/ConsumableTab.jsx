@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { NO_IMAGE } from 'src/constants';
 import { useTranslation } from "react-i18next";
+import ThumbList from "src/components/ThumbList";
+import styles from "./ConsumableTab.module.css";
 
 const ConsumableTab = ({ robot }) => {
 
@@ -8,38 +9,16 @@ const ConsumableTab = ({ robot }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="mt-3">
+    <div className={styles.tab}>
       {robot?.consumables && robot.consumables.length > 0 ? (
-        <ul className="list-unstyled">
-          {robot.consumables.map((consumable, index) => (
-            <li
-              key={consumable.id}
-              onClick={() => navigate(`/consumables/${consumable.id}`)}
-              className="d-flex align-items-center py-2"
-              style={{
-                cursor: "pointer",
-                borderBottom:
-                  index !== robot.consumables.length - 1 ? "1px solid #dee2e6" : "none",
-              }}
-            >
-              <img
-                src={consumable.images[0] || NO_IMAGE}
-                alt={consumable.title}
-                className="rounded"
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  objectFit: "cover",
-                  marginRight: "12px",
-                }}
-              />
-
-              <span style={{ color: "black" }}>
-                {consumable.title}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <ThumbList
+          items={robot.consumables.map((consumable) => ({
+            id: consumable.id,
+            image: consumable.images[0],
+            label: consumable.title,
+            onClick: () => navigate(`/consumables/${consumable.id}`),
+          }))}
+        />
       ) : (
         <h5>{t("noConsumablesAvailable")}</h5>
       )}

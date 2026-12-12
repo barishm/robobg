@@ -1,0 +1,98 @@
+.feed {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-section);
+}
+
+.heading {
+  font-weight: var(--font-weight-bolder);
+  text-align: center;
+}
+
+.composer {
+  margin-block: var(--space-6);
+}
+
+.composerBox {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.titleInput {
+  margin-bottom: var(--space-2);
+}
+
+.editor {
+  margin-bottom: var(--space-4);
+}
+
+.addLink {
+  --btn-gap: var(--space-1);
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.linkSection {
+  margin-top: var(--space-4);
+}
+
+.linkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.linkLabel {
+  max-width: var(--size-label-max);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.removeLink {
+  --btn-size: var(--size-icon-xs);
+}
+
+.preview {
+  margin-bottom: var(--space-4);
+}
+
+.empty {
+  margin-top: var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.list {
+  transition: opacity var(--transition-fast);
+}
+
+.fetching {
+  opacity: var(--opacity-fetching);
+}
+
+/* Phones: line above the first offer, see OfferCard.module.css */
+@media (max-width: 767.98px) {
+  .list {
+    margin-top: var(--space-4);
+  }
+
+  .list::before {
+    content: "";
+    display: block;
+    height: var(--border-width);
+    background-color: var(--color-border-strong);
+    box-shadow: 0 0 0 100vmax var(--color-border-strong);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+  }
+}

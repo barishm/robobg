@@ -1,91 +1,79 @@
 import { NavLink } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import BrandLogo, { RobotVacuumIcon } from 'src/components/BrandLogo';
+import Container from 'src/components/ui/Container/Container';
+import cx from 'src/utils/cx';
+import styles from './Footer.module.css';
 
-const TEXT = {
-  bg: {
-    tagline: 'Ревюта, сравнения и оферти за роботи прахосмукачки и смарт почистване на дома.',
-    navigation: 'Навигация',
-    useful: 'Полезно',
-    about: 'За RoboBG',
-    rights: 'Всички права запазени.',
-    disclaimer: 'RoboBG може да получава комисиона от партньорски линкове (напр. Amazon, AliExpress и др.).',
-    soon: 'Очаквайте скоро',
-  },
-  en: {
-    tagline: 'Reviews, comparisons and offers for robot vacuums and smart home cleaning.',
-    navigation: 'Navigation',
-    useful: 'Useful',
-    about: 'About RoboBG',
-    rights: 'All rights reserved.',
-    disclaimer: 'RoboBG may earn a commission from affiliate links (e.g. Amazon, AliExpress, etc.).',
-    soon: 'Coming soon',
-  },
-};
-
-// Items without `to` are pages that don't exist yet: shown, but not clickable.
+// Labels are translation keys. Items without `to` are pages that don't exist yet: shown, but not clickable.
 const COLUMNS = [
   {
     key: 'navigation',
     links: [
-      { to: '/', end: true, icon: 'fa-solid fa-house', bg: 'Начало', en: 'Home' },
-      { to: '/offers', icon: 'fa-solid fa-tag', bg: 'Оферти', en: 'Offers' },
-      { to: '/robots', icon: 'robot', bg: 'Всички роботи', en: 'All Robots' },
-      { to: '/consumables', icon: 'fa-solid fa-layer-group', bg: 'Консумативи', en: 'Consumables' },
-      { to: '/compare', icon: 'fa-solid fa-scale-balanced', bg: 'Сравни роботи', en: 'Compare Robots' },
+      { to: '/', end: true, icon: 'fa-solid fa-house', label: 'nav.home' },
+      { to: '/offers', icon: 'fa-solid fa-tag', label: 'nav.offers' },
+      { to: '/robots', icon: 'robot', label: 'nav.robots' },
+      { to: '/consumables', icon: 'fa-solid fa-layer-group', label: 'nav.consumables' },
+      { to: '/compare', icon: 'fa-solid fa-scale-balanced', label: 'footer.compareRobots' },
     ],
   },
   {
     key: 'useful',
     links: [
-      { icon: 'fa-solid fa-circle-info', bg: 'Ревюта и тестове', en: 'Reviews & Tests' },
-      { icon: 'fa-regular fa-circle-question', bg: 'Ръководства', en: 'Guides' },
-      { icon: 'fa-regular fa-lightbulb', bg: 'Съвети и хитрини', en: 'Tips & Tricks' },
-      { icon: 'fa-regular fa-file-lines', bg: 'Новини', en: 'News' },
-      { icon: 'fa-regular fa-star', bg: 'Топ класации', en: 'Top Rankings' },
+      { icon: 'fa-solid fa-circle-info', label: 'footer.reviews' },
+      { icon: 'fa-regular fa-circle-question', label: 'footer.guides' },
+      { icon: 'fa-regular fa-lightbulb', label: 'footer.tips' },
+      { icon: 'fa-regular fa-file-lines', label: 'footer.news' },
+      { icon: 'fa-regular fa-star', label: 'footer.rankings' },
     ],
   },
   {
     key: 'about',
     links: [
-      { icon: 'fa-solid fa-users', bg: 'За нас', en: 'About us' },
-      { to: '/contact', icon: 'fa-regular fa-envelope', bg: 'Контакти', en: 'Contact' },
-      { icon: 'fa-solid fa-shield-halved', bg: 'Политика за поверителност', en: 'Privacy Policy' },
-      { icon: 'fa-regular fa-file-lines', bg: 'Условия за ползване', en: 'Terms of Use' },
-      { icon: 'fa-regular fa-handshake', bg: 'Партньорска програма', en: 'Affiliate Program' },
+      { icon: 'fa-solid fa-users', label: 'footer.aboutUs' },
+      { to: '/contact', icon: 'fa-regular fa-envelope', label: 'footer.contact' },
+      { icon: 'fa-solid fa-shield-halved', label: 'footer.privacy' },
+      { icon: 'fa-regular fa-file-lines', label: 'footer.terms' },
+      { icon: 'fa-regular fa-handshake', label: 'footer.affiliate' },
     ],
   },
 ];
 
 const SOCIALS = [
-  { name: 'YouTube', href: 'https://www.youtube.com/@RoboBG', icon: 'fa-brands fa-youtube', className: 'youtube' },
-  { name: 'Facebook', href: 'https://www.facebook.com/groups/795791053941687', icon: 'fa-brands fa-facebook-f', className: 'facebook' },
-  { name: 'Instagram', href: 'https://www.instagram.com/robobg/', icon: 'fa-brands fa-instagram', className: 'instagram' },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@robobg', icon: 'fa-brands fa-tiktok', className: 'tiktok' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@RoboBG', icon: 'fa-brands fa-youtube', className: styles.youtube },
+  { name: 'Facebook', href: 'https://www.facebook.com/groups/795791053941687', icon: 'fa-brands fa-facebook-f', className: styles.facebook },
+  { name: 'Instagram', href: 'https://www.instagram.com/robobg/', icon: 'fa-brands fa-instagram', className: styles.instagram },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@robobg', icon: 'fa-brands fa-tiktok', className: styles.tiktok },
 ];
 
 const LinkIcon = ({ icon }) => (
-  <span className="footer-link-icon" aria-hidden="true">
+  <span className={styles.linkIcon} aria-hidden="true">
     {icon === 'robot' ? <RobotVacuumIcon size={22} strokeWidth={3} /> : <i className={icon}></i>}
   </span>
 );
 
+// The router keeps the scroll position, so without this the new page would open
+// at the bottom. Ctrl/Cmd/Shift+click opens a new tab or window: this page stays put.
+const scrollToTop = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  window.scrollTo(0, 0);
+};
+
 const Footer = () => {
-  const lang = useSelector((state) => state.language.lang);
-  const text = TEXT[lang] ?? TEXT.bg;
+  const { t } = useTranslation();
 
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="row gy-4 footer-top">
-          <div className="col-12 col-lg-4">
-            <BrandLogo size={56} className="footer-brand" />
-            <p className="footer-tagline">{text.tagline}</p>
-            <div className="footer-socials">
+    <footer className={styles.footer}>
+      <Container>
+        <div className={styles.top}>
+          <div className={styles.about}>
+            <BrandLogo size={56} variant="footer" />
+            <p className={styles.tagline}>{t('footer.tagline')}</p>
+            <div className={styles.socials}>
               {SOCIALS.map((s) => (
                 <a
                   key={s.name}
-                  className={`footer-social ${s.className}`}
+                  className={cx(styles.social, s.className)}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -98,24 +86,25 @@ const Footer = () => {
           </div>
 
           {COLUMNS.map((col) => (
-            <div className="col-12 col-sm-6 col-md-4 col-lg" key={col.key}>
-              <h5 className="footer-heading">{text[col.key]}</h5>
-              <ul className="footer-links">
+            <div key={col.key}>
+              <h5 className={styles.heading}>{t(`footer.${col.key}`)}</h5>
+              <ul className={styles.links}>
                 {col.links.map((link) => (
-                  <li key={link.en}>
+                  <li key={link.label}>
                     {link.to ? (
                       <NavLink
                         to={link.to}
                         end={link.end}
-                        className={({ isActive }) => `footer-link ${isActive ? 'active' : ''}`}
+                        onClick={scrollToTop}
+                        className={({ isActive }) => cx(styles.link, isActive && styles.active)}
                       >
                         <LinkIcon icon={link.icon} />
-                        {link[lang] ?? link.bg}
+                        {t(link.label)}
                       </NavLink>
                     ) : (
-                      <span className="footer-link disabled" title={text.soon}>
+                      <span className={cx(styles.link, styles.disabled)} title={t('footer.soon')}>
                         <LinkIcon icon={link.icon} />
-                        {link[lang] ?? link.bg}
+                        {t(link.label)}
                       </span>
                     )}
                   </li>
@@ -125,13 +114,13 @@ const Footer = () => {
           ))}
         </div>
 
-        <div className="footer-bottom">
+        <div className={styles.bottom}>
           <span>
-            © {new Date().getFullYear()} RoboBG. {text.rights}
+            © {new Date().getFullYear()} RoboBG. {t('footer.rights')}
           </span>
-          <span className="footer-disclaimer">{text.disclaimer}</span>
+          <span className={styles.disclaimer}>{t('footer.disclaimer')}</span>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 };

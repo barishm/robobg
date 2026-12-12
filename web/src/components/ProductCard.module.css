@@ -1,0 +1,86 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Cards in a row stretch to the tallest one */
+.fullHeight {
+  height: 100%;
+}
+
+.grid > * {
+  align-self: start;
+}
+
+.grid > .fullHeight {
+  align-self: stretch;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: var(--z-raised);
+  margin: var(--space-2);
+}
+
+.imageButton {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.body {
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-weight: var(--font-weight-bolder);
+}
+
+.titleButton {
+  /* Full width so long words break inside the card instead of widening it */
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+}
+
+.titleButton:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+}

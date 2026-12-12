@@ -1,0 +1,39 @@
+.page {
+  margin-top: var(--space-2);
+}
+
+.roomy {
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-12);
+}
+
+.card {
+  max-width: var(--form-max-width);
+  margin: 0 auto;
+  border-radius: var(--radius);
+}
+
+.body {
+  padding: var(--space-12);
+  text-align: center;
+}
+
+.body :where(h2, h4, h5) {
+  margin-bottom: var(--space-4);
+}
+
+.body :where(h2, h4) {
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 992px) {
+  .page {
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+
+  .card {
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border-translucent);
+  }
+}

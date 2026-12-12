@@ -1,0 +1,142 @@
+.page {
+  margin-block: var(--space-6);
+}
+
+/* Phones: plain sections with a line between them. Card from md, with the chat
+   apps on the left and the form on the right from lg. */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--contact-width);
+  margin-inline: auto;
+}
+
+.chat {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: var(--border-width) solid var(--color-border-strong);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+  line-height: var(--line-height-relaxed);
+}
+
+.apps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  text-decoration: none;
+  background-color: var(--color-primary);
+  border-radius: var(--radius);
+  transition: background-color var(--transition-fast);
+}
+
+.app:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary-hover);
+}
+
+.app:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.appIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  font-size: var(--font-size-xl);
+  border-radius: var(--radius);
+}
+
+.whatsapp { background-color: var(--color-whatsapp); }
+.messenger { background-color: var(--color-messenger); }
+.viber { background-color: var(--color-viber); }
+
+.appName {
+  flex: 1 1 auto;
+}
+
+.appArrow {
+  font-size: var(--font-size-sm);
+}
+
+.formTitle {
+  margin-bottom: var(--space-5);
+  font-size: var(--font-size-h4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.submit {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 576px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  .submit {
+    width: auto;
+    padding-inline: var(--space-8);
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border-translucent);
+    border-radius: var(--radius);
+  }
+
+  .chat,
+  .form {
+    padding: var(--space-10);
+  }
+
+  .chat {
+    margin-bottom: 0;
+    background-color: var(--color-surface-sunken);
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .page {
+    margin-block: var(--space-10);
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

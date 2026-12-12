@@ -1,9 +1,15 @@
-import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useGetAllConsumablesQuery } from "src/app/services/consumableApiSlice";
+import FilterPanel from "src/components/FilterPanel";
+import Field from "src/components/ui/Field/Field";
+import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import Badge from "src/components/ui/Badge/Badge";
+import CloseButton from "src/components/ui/CloseButton/CloseButton";
+import styles from "./ConsumableFilters.module.css";
 
-const ConsumableFilters = ({ onFilterChange, selectedModels = [] }) => {
-  const lang = useSelector((state) => state.language.lang);
+const ConsumableFilters = ({ onFilterChange, selectedModels = [], drawerOpen, onDrawerClose }) => {
+  const { t } = useTranslation();
   const [selectedModelInput, setSelectedModelInput] = useState("");
   const { data = [], isLoading, isError } = useGetAllConsumablesQuery();
 
@@ -37,112 +43,55 @@ const ConsumableFilters = ({ onFilterChange, selectedModels = [] }) => {
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error loading consumables</div>;
 
-  const filterLabel = lang === "en" ? "Filters" : "Филтри";
-  const selectLabel = lang === "en" ? "Select Model" : "Изберете модел";
-  const placeholder = lang === "en" ? "Type to search..." : "Търсете...";
+  const filterLabel = t("filters");
+  const selectLabel = t("consumable.selectModel");
+  const placeholder = t("consumable.searchModels");
 
-  const renderInputSection = (
-    <div className="form-group mb-3">
-      <label htmlFor="modelSelectInput" className="form-label">
-        {selectLabel}
-      </label>
-      <input
-        className="form-control"
-        list="datalistOptions"
-        id="modelSelectInput"
-        placeholder={placeholder}
-        value={selectedModelInput}
-        onChange={(e) => {
-          const value = e.target.value;
-          setSelectedModelInput(value);
-          if (
-            uniqueModels.includes(value) &&
-            !selectedModels.includes(value) &&
-            selectedModels.length < 5
-          ) {
-            onFilterChange([...selectedModels, value]);
-            setSelectedModelInput("");
-          }
-        }}
-      />
-      <datalist id="datalistOptions">
-        {[...uniqueModels]
-          .sort((a, b) => a.localeCompare(b))
-          .map((model, index) => (
-            <option key={index} value={model}>
-              {model}
-            </option>
-          ))}
-      </datalist>
+  const sortedModels = [...uniqueModels].sort((a, b) => a.localeCompare(b));
 
-      {selectedModels.length > 0 && (
-        <div className="mt-3 d-flex flex-wrap gap-2">
-          {selectedModels.map((model) => (
-            <span
-              key={model}
-              className="badge bg-secondary d-flex align-items-center"
-              style={{ fontSize: "0.9rem" }}
-            >
-              {model}
-              <button
-                type="button"
-                className="btn-close btn-close-white ms-2"
-                aria-label="Remove"
-                style={{ fontSize: "0.6rem" }}
-                onClick={() => removeModel(model)}
-              />
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
+  const renderInputSection = (idSuffix) => (
+    <Field label={selectLabel} htmlFor={`modelSelectInput${idSuffix}`}>
+      <div>
+        <DataListInput
+          id={`modelSelectInput${idSuffix}`}
+          options={sortedModels}
+          placeholder={placeholder}
+          value={selectedModelInput}
+          onChange={(e) => {
+            const value = e.target.value;
+            setSelectedModelInput(value);
+            if (
+              uniqueModels.includes(value) &&
+              !selectedModels.includes(value) &&
+              selectedModels.length < 5
+            ) {
+              onFilterChange([...selectedModels, value]);
+              setSelectedModelInput("");
+            }
+          }}
+        />
+        {selectedModels.length > 0 && (
+          <div className={styles.chips}>
+            {selectedModels.map((model) => (
+              <Badge key={model} variant="secondary" className={styles.chip}>
+                {model}
+                <CloseButton tone="light" size="sm" aria-label="Remove" onClick={() => removeModel(model)} />
+              </Badge>
+            ))}
+          </div>
+        )}
+      </div>
+    </Field>
   );
 
   return (
-    <>
-      {/* Mobile Offcanvas */}
-      <div
-        className="offcanvas offcanvas-start"
-        tabIndex="-1"
-        id="offcanvasExample"
-        aria-labelledby="offcanvasExampleLabel"
-      >
-        <div className="offcanvas-header">
-          <h5 className="offcanvas-title" id="offcanvasExampleLabel">
-            {filterLabel}
-          </h5>
-          <button
-            type="button"
-            className="btn-close"
-            data-bs-dismiss="offcanvas"
-            aria-label="Close"
-          />
-        </div>
-        <div className="offcanvas-body">
-          {renderInputSection}
-          <button
-            type="button"
-            className="btn btn-primary mt-3"
-            data-bs-dismiss="offcanvas"
-            aria-label="Close"
-          >
-            {lang === "en" ? "Apply" : "Приложи"}
-          </button>
-        </div>
-      </div>
-
-      {/* Desktop Card */}
-      <div className="card d-none d-lg-block">
-        <div className="card-header p-3">
-          <h5 style={{ marginBottom: "0px" }}>
-            <i className="fa-solid fa-filter fa-sm"></i> {filterLabel}
-          </h5>
-        </div>
-        <div className="card-body p-4 h-400" style={{ height: "auto" }}>
-          {renderInputSection}
-        </div>
-      </div>
-    </>
+    <FilterPanel
+      title={filterLabel}
+      applyLabel={t("apply")}
+      drawerOpen={drawerOpen}
+      onDrawerClose={onDrawerClose}
+      renderFilters={renderInputSection}
+    />
   );
 };
 

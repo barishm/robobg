@@ -1,0 +1,161 @@
+/* Shared layout of the robot and consumable pages */
+
+.page {
+  margin-block: var(--space-6);
+}
+
+/* 900px column including its gutters, like the old centered grid column */
+.column {
+  max-width: calc(var(--content-narrow) - 2 * var(--container-gutter));
+  margin-inline: auto;
+}
+
+/* Bordered card on desktop, plain below lg */
+.panel {
+  position: relative;
+  padding-inline: var(--space-2);
+}
+
+@media (min-width: 992px) {
+  .panel {
+    margin-top: var(--space-6);
+    padding: var(--space-12) var(--space-12) var(--space-4);
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border-translucent);
+    border-radius: var(--radius);
+  }
+}
+
+/* Image beside the title and actions from md. The negative margin and the
+   image column's padding keep the old grid gutters. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: calc(-1 * var(--container-gutter));
+}
+
+@media (min-width: 768px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.imageCol {
+  width: calc(100% * 2 / 3);
+  margin-bottom: var(--space-6);
+  padding-inline: var(--container-gutter);
+}
+
+@media (min-width: 768px) {
+  .imageCol {
+    width: auto;
+  }
+}
+
+.image {
+  max-width: var(--size-product-image);
+  height: auto;
+  margin-top: var(--space-6);
+  margin-left: var(--space-6);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.info {
+  margin-top: var(--space-2);
+  padding: var(--space-6);
+}
+
+.title {
+  margin-bottom: var(--space-4);
+}
+
+.subtitle {
+  margin: var(--space-4) 0 var(--space-2) var(--space-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  /* The old inline buttons' margin didn't collapse with the heading's */
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-2-5);
+}
+
+.compareInput {
+  max-width: var(--size-compare-select);
+}
+
+.tabsSection {
+  margin-top: var(--space-12);
+  margin-inline: calc(-1 * var(--container-gutter));
+  padding: var(--space-2);
+}
+
+/* Content under the tabs lines up with the info column */
+.tabPanel {
+  padding-inline: var(--container-gutter);
+}
+
+/* ----- Consumable page ----- */
+
+.carousel {
+  width: 100%;
+}
+
+/* Square slide with the image covering it */
+.slideImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.titleRow h3 {
+  margin: 0;
+}
+
+.description {
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-light);
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
+}
+
+.oldPrice {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.promoPrice {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.price {
+  margin-bottom: var(--space-4);
+  color: var(--color-danger);
+}
+
+.orderButton {
+  margin-block: var(--space-2-5);
+}
+
+.compatList {
+  margin-top: var(--space-4);
+}

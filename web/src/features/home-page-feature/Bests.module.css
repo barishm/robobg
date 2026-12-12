@@ -1,0 +1,10 @@
+.heading {
+  margin-top: var(--space-2-5);
+  margin-bottom: var(--space-6);
+  font-weight: var(--font-weight-bolder);
+  text-align: center;
+}
+
+.qnaCount {
+  margin-top: var(--space-1);
+}

@@ -1,0 +1,42 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-1-5) var(--space-3);
+  list-style: none;
+}
+
+.item a {
+  color: var(--color-primary);
+}
+
+.item + .item {
+  padding-left: var(--space-2);
+}
+
+.item + .item::before {
+  float: left;
+  padding-right: var(--space-2);
+  color: var(--color-text-muted);
+  content: "/";
+}
+
+.current {
+  color: var(--color-text-muted);
+}
+
+.truncate {
+  flex-wrap: nowrap;
+}
+
+.truncate .current {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate .item:not(.current) {
+  flex-shrink: 0;
+}

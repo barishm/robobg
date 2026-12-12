@@ -9,6 +9,28 @@ import {
 } from "src/app/services/qnaApiSlice";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Button from "src/components/ui/Button/Button";
+import Dropdown from "src/components/ui/Dropdown/Dropdown";
+import TextArea from "src/components/ui/TextArea/TextArea";
+import styles from "./QnA.module.css";
+
+// Three-dots menu with a single Delete item. The item carries the id in its
+// value attribute, which the delete handlers read.
+const DeleteMenu = ({ id, onDelete, className }) => (
+  <Dropdown
+    align="end"
+    className={className}
+    renderToggle={(toggleProps) => (
+      <button {...toggleProps} className={styles.menuToggle} aria-label="Actions">
+        <i className="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+      </button>
+    )}
+  >
+    <Dropdown.Item value={id} onClick={onDelete}>
+      Delete
+    </Dropdown.Item>
+  </Dropdown>
+);
 
 const QnA = (props) => {
   const id = props.Id;
@@ -21,7 +43,6 @@ const QnA = (props) => {
   const [deleteQuestionn] = useDeleteQuestionMutation();
   const [deleteAnswerr] = useDeleteAnswerMutation();
   const { username, role, accessToken } = useSelector((state) => state.auth);
-  const [hoveredAnswerId, setHoveredAnswerId] = useState(null);
   const [invalidQuestion, setInvalidQuestion] = useState(false);
   const [invalidAnswer, setInvalidAnswer] = useState(false);
   const navigate = useNavigate();
@@ -107,113 +128,53 @@ const QnA = (props) => {
   }
 
   return (
-    <div className="comments-list mt-4">
-      <h5 className="fw-bolder" style={{ marginBottom: "20px" }}>
-        Questions & answers
-      </h5>
-      <textarea
-        className={`form-control ${invalidQuestion ? "is-invalid" : ""}`}
-        aria-label="With textarea"
+    <div className={styles.qna}>
+      <h5 className={styles.heading}>Questions & answers</h5>
+      <TextArea
+        invalid={invalidQuestion}
+        aria-label="Your question"
+        aria-describedby={invalidQuestion ? "questionError" : undefined}
         value={questionText}
         placeholder="Enter Your question here"
         onChange={(event) => setQuestionText(event.target.value)}
         onFocus={isUserLoggedIn}
-      ></textarea>
-      <div className="invalid-feedback">
-        Question must contain 5-300 characters.
-      </div>
-      <button
-        type="button"
-        className="btn btn-primary btn-sm mt-2 mb-4"
-        onClick={handleQuestion}
-      >
+      />
+      {invalidQuestion && (
+        <div id="questionError" className={styles.error}>
+          Question must contain 5-300 characters.
+        </div>
+      )}
+      <Button size="sm" className={styles.askButton} onClick={handleQuestion}>
         Ask Question
-      </button>
+      </Button>
       {allQuestionsLoading ? (
         <>Loading...</>
       ) : (
         <>
           {allQuestions.map((comment) => (
-            <div
-              className="comment mb-3 mt-3"
-              style={{ position: "relative" }}
-              key={comment.id}
-            >
-              <h6 className="me-5">
-                <span className="me-2" style={{ color: "grey" }}>
-                  Q:
-                </span>
-                <span className="text-break">{comment.text}</span>
+            <div className={styles.question} key={comment.id}>
+              <h6 className={styles.text}>
+                <span className={styles.marker}>Q:</span>
+                <span className={styles.body}>{comment.text}</span>
               </h6>
               {username &&
                 (role === "ADMIN" || username === comment.author.username) && (
-                  <div className="dropdown" style={{position:"absolute",top:"0",right:"0",padding:"5px"}}>
-                    <i
-                      className="fa-solid fa-ellipsis-vertical"
-                      data-bs-toggle="dropdown"
-                      aria-expanded="false"
-                      style={{ color: "#000000", cursor: "pointer" }}
-                    ></i>
-                    <ul className="dropdown-menu">
-                      <li>
-                        <a
-                          value={comment.id}
-                          onClick={deleteQuestion}
-                          className="dropdown-item"
-                          href="#"
-                        >
-                          Delete
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
+                  <DeleteMenu id={comment.id} onDelete={deleteQuestion} className={styles.menu} />
                 )}
               {comment.answers.length > 0 && (
                 <div>
                   {comment.answers.map((answer) => (
-                    <div
-                      className="p-3"
-                      style={{ position: "relative" }}
-                      key={answer.id}
-                      onMouseEnter={() => setHoveredAnswerId(answer.id)}
-                      onMouseLeave={() => setHoveredAnswerId(null)}
-                    >
-                      <h6 className="me-5">
-                        <span className="me-2" style={{ color: "grey" }}>
-                          A:
-                        </span>
-                        <span className="text-break">{answer.text}</span>
+                    <div className={styles.answer} key={answer.id}>
+                      <h6 className={styles.text}>
+                        <span className={styles.marker}>A:</span>
+                        <span className={styles.body}>{answer.text}</span>
                       </h6>
                       {username &&
                         (role === "ADMIN" ||
                           username === comment.author.username) && (
-                          <div className="dropdown me-1" style={{position:"absolute",top:"0",right:"0",padding:"5px"}}>
-                            {hoveredAnswerId === answer.id && (
-                              <i
-                                className="fa-solid fa-ellipsis-vertical"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                                style={{
-                                  color: "#000000",
-                                  cursor: "pointer",
-                                }}
-                              ></i>
-                            )}
-                            <ul className="dropdown-menu">
-                              <li>
-                                <a
-                                  value={answer.id}
-                                  onClick={deleteAnswer}
-                                  className="dropdown-item"
-                                  href="#"
-                                >
-                                  Delete
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
+                          <DeleteMenu id={answer.id} onDelete={deleteAnswer} className={styles.menu} />
                         )}
-                      <p style={{ marginBottom: "5px" }}>
+                      <p className={styles.byline}>
                         By <strong>{answer.author.username}</strong> ·
                         <TimeAgo createTime={answer.createTime} />
                       </p>
@@ -221,41 +182,39 @@ const QnA = (props) => {
                   ))}
                 </div>
               )}
-              <button
+              <Button
+                variant="ghost"
+                className={styles.replyButton}
+                aria-expanded={Boolean(showAnswerInputs[comment.id])}
                 onClick={() => toggleAnswerInput(comment.id)}
-                className="btn btn-outline-light mb-2"
-                style={{
-                  border: "none",
-                  color: "black",
-                  borderRadius: "var(--site-radius)",
-                }}
-                type="button"
               >
                 Reply
-              </button>
+              </Button>
               {showAnswerInputs[comment.id] && (
                 <div>
-                  <textarea
-                    className={`form-control ${
-                      invalidAnswer ? "is-invalid" : ""
-                    }`}
-                    aria-label="With textarea"
+                  <TextArea
+                    invalid={invalidAnswer}
+                    aria-label="Your answer"
+                    aria-describedby={invalidAnswer ? `answerError-${comment.id}` : undefined}
                     value={answerTexts[comment.id] || ""}
                     onChange={(event) =>
                       handleAnswerTextChange(comment.id, event.target.value)
                     }
                     onFocus={isUserLoggedIn}
-                  ></textarea>
-                  <div className="invalid-feedback">
-                    Asnwer must contain 5-300 characters.
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-outline-dark btn-sm mt-2"
+                  />
+                  {invalidAnswer && (
+                    <div id={`answerError-${comment.id}`} className={styles.error}>
+                      Asnwer must contain 5-300 characters.
+                    </div>
+                  )}
+                  <Button
+                    variant="outline-dark"
+                    size="sm"
+                    className={styles.answerButton}
                     onClick={() => handleAnswer(comment.id)}
                   >
                     Answer
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>

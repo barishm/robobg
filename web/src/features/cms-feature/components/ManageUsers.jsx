@@ -5,9 +5,15 @@ import {
 } from "src/app/services/userApiSlice";
 import Loading from "src/components/Loading";
 import { useSelector } from "react-redux";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useFormik } from "formik";
 import { toast } from "react-toastify";
+import Card from "src/components/ui/Card/Card";
+import Button from "src/components/ui/Button/Button";
+import Radio from "src/components/ui/Radio/Radio";
+import Table from "src/components/ui/Table/Table";
+import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import styles from "./ManageUsers.module.css";
 
 const ManageUsers = () => {
   const { accessToken } = useSelector((state) => state.auth);
@@ -18,6 +24,7 @@ const ManageUsers = () => {
     isError: moderatorsIsError,
   } = useGetAllModeratorsQuery(accessToken);
   const [selectedUser, setSelectedUser] = useState(null);
+  const userInputRef = useRef(null);
   const [updateRole, { isSuccess, isError: isUpdateError, error }] = useUpdateUserMutation();
 
   // Toast notifications for update user role
@@ -42,7 +49,7 @@ const ManageUsers = () => {
       let str = Userbody.role.slice(5);
       Userbody.role = str;
       updateRole({ Userbody, accessToken });
-      document.getElementById("exampleDataList").value = "";
+      if (userInputRef.current) userInputRef.current.value = "";
       setSelectedUser(null);
       formik.resetForm();
     },
@@ -58,68 +65,44 @@ const ManageUsers = () => {
   if (isLoading) return <Loading />;
 
   return (
-    <div
-      className="card p-3"
-      style={{ maxWidth: "600px", marginLeft: "auto", marginRight: "auto" }}
-    >
-      <div>
-        <input
-          className="form-control"
-          list="datalistOptions"
-          id="exampleDataList"
-          placeholder="Select user from list"
-          style={{ maxWidth: "250px" }}
-          onChange={handleInputChange}
-        />
-        <datalist id="datalistOptions">
-          {data && (
-            <>
-              {data.map((item) => (
-                <option key={item.id} value={item.username} />
-              ))}
-            </>
-          )}
-        </datalist>
-      </div>
+    <Card className={styles.panel}>
+      <DataListInput
+        ref={userInputRef}
+        className={styles.userInput}
+        options={(data ?? []).map((item) => ({ key: item.id, value: item.username }))}
+        placeholder="Select user from list"
+        aria-label="Select user from list"
+        onChange={handleInputChange}
+      />
       {selectedUser && (
         <>
-          <h3 className="mt-3">{selectedUser.username}</h3>
-          <form className="mt-3" onSubmit={formik.handleSubmit}>
-            <input
-              type="radio"
-              className="btn-check"
-              name="options-base"
-              id="option7"
-              autocomplete="off"
-              onChange={() => formik.setFieldValue("role", "ROLE_MODERATOR")}
-              checked={formik.values.role === "ROLE_MODERATOR"}
-            ></input>
-            <label className="btn me-2" for="option7">
-              Moderator
-            </label>
-
-            <input
-              type="radio"
-              className="btn-check"
-              name="options-base"
-              id="option6"
-              autocomplete="off"
-              onChange={() => formik.setFieldValue("role", "ROLE_USER")}
-              checked={formik.values.role === "ROLE_USER"}
-            ></input>
-            <label className="btn me-2" for="option6">
-              User
-            </label>
-            <br></br>
-            <button type="submit" className="btn btn-dark mt-3">
+          <h3 className={styles.username}>{selectedUser.username}</h3>
+          <form className={styles.roleForm} onSubmit={formik.handleSubmit}>
+            <div className={styles.roles}>
+              <Radio
+                appearance="button"
+                name="options-base"
+                label="Moderator"
+                onChange={() => formik.setFieldValue("role", "ROLE_MODERATOR")}
+                checked={formik.values.role === "ROLE_MODERATOR"}
+              />
+              <Radio
+                appearance="button"
+                name="options-base"
+                label="User"
+                onChange={() => formik.setFieldValue("role", "ROLE_USER")}
+                checked={formik.values.role === "ROLE_USER"}
+              />
+            </div>
+            <Button type="submit" variant="dark" className={styles.submit}>
               Set new role
-            </button>
+            </Button>
           </form>
         </>
       )}
-      <hr className="hr" />
-      <h4 className="mt-4">All Moderators</h4>
-      <table className="table mb-4">
+      <hr />
+      <h4 className={styles.moderatorsTitle}>All Moderators</h4>
+      <Table className={styles.table}>
         <thead>
           <tr>
             <th scope="col">#</th>
@@ -136,8 +119,8 @@ const ManageUsers = () => {
               </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+      </Table>
+    </Card>
   );
 };
 

@@ -1,0 +1,8 @@
+.textarea {
+  min-height: calc(1.5em + 0.75rem + 2px);
+}
+
+/* Roomy message box (contact form) */
+.tall {
+  height: var(--size-textarea-tall);
+}

@@ -1,0 +1,28 @@
+.details {
+  margin-top: var(--space-6);
+}
+
+.heading {
+  margin-bottom: var(--space-2-5);
+  font-weight: var(--font-weight-bolder);
+}
+
+.sectionHeading {
+  background-color: var(--color-surface-heading);
+}
+
+.label {
+  width: 50%;
+}
+
+.yes {
+  color: var(--color-yes);
+}
+
+.no {
+  color: var(--color-no);
+}
+
+.unknown {
+  color: var(--color-text-subtle);
+}

@@ -1,0 +1,5 @@
+.loading {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-6) 0;
+}

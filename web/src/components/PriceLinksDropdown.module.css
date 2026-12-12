@@ -1,0 +1,24 @@
+.compactLabel {
+  display: inline;
+}
+
+.wideLabel {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .compactLabel {
+    display: none;
+  }
+
+  .wideLabel {
+    display: inline;
+  }
+}
+
+.caret {
+  margin-left: 0.255em;  /* same as the old dropdown-toggle caret */
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-left: 0.3em solid transparent;
+}

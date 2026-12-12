@@ -1,0 +1,121 @@
+/* Shared look of text-like form controls (Input, TextArea, Select,
+   DataListInput). Each component composes these classes. */
+
+.control {
+  display: block;
+  width: 100%;
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  background-clip: padding-box;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  appearance: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.control:focus {
+  border-color: var(--color-primary-focus-border);
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.control:disabled {
+  background-color: var(--color-gray-200);
+  opacity: 1;
+}
+
+.sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+/* Grey filled background on small screens (where the auth forms drop
+   their card border), so the fields still stand out */
+@media (max-width: 991.98px) {
+  .filled {
+    background-color: var(--color-gray-150);
+  }
+}
+
+.invalid {
+  border-color: var(--color-danger);
+}
+
+.invalid:focus {
+  border-color: var(--color-danger);
+  box-shadow: var(--focus-ring-danger-soft);
+}
+
+/* File inputs: the "Choose file" button sits flush inside the control */
+.control[type="file"] {
+  overflow: hidden;
+}
+
+.control[type="file"]::file-selector-button {
+  margin: calc(-1 * var(--space-1-5)) var(--space-3) calc(-1 * var(--space-1-5)) calc(-1 * var(--space-3));
+  padding: var(--space-1-5) var(--space-3);
+  color: var(--color-text);
+  background-color: var(--color-gray-200);
+  border: 0;
+  border-right: var(--border-width) solid var(--color-border);
+  pointer-events: none;
+}
+
+.sm[type="file"]::file-selector-button {
+  margin: calc(-1 * var(--space-1)) var(--space-2) calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
+  padding: var(--space-1) var(--space-2);
+}
+
+.control[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* Input with a unit after it, e.g. [ 3000 ][ Pa ] */
+.group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.group > .control {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.group > .control:focus {
+  z-index: 1;
+}
+
+.addon {
+  display: flex;
+  align-items: center;
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  white-space: nowrap;
+  background-color: var(--color-surface-muted);
+  border: var(--border-width) solid var(--color-border);
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Down arrow on the right, for inputs that act like a select
+   (DataListInput with `chevron`) */
+.chevron {
+  padding-right: var(--space-9);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: var(--size-select-arrow);
+}

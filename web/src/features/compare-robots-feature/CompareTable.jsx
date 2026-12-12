@@ -66,7 +66,7 @@ const CompareTable = ({ robots, onDeleteRobot }) => {
   return (
     <div className={styles.container}>
       <div className={styles.scroller}>
-        <table className={styles.table} style={{ minWidth: robots.length * 170 }}>
+        <table className={styles.table} style={{ '--cmp-count': robots.length }}>
           <thead>
             <tr className={styles.headRow}>
               <th className={styles.labelCell}></th>

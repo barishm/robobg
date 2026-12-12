@@ -93,7 +93,7 @@ public class EmailService {
         return "<!DOCTYPE html>" +
                 "<html style='font-family: Arial, sans-serif;'>" +
                 "<body style='max-width: 600px; margin: 0 auto; padding: 20px;'>" +
-                "<h2 style='color: #2c3e50;'>Password Reset Request</h2>" +
+                "<h2 style='color: #14223a;'>Password Reset Request</h2>" +
                 "<p>We received a request to reset your password. Click the button below to proceed:</p>" +
                 "<a href='" + resetLink + "' style='" +
                 "display: inline-block; padding: 10px 20px; " +

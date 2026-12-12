@@ -1,0 +1,85 @@
+.qna {
+  margin-top: var(--space-6);
+}
+
+.heading {
+  margin-bottom: var(--space-5);
+  font-weight: var(--font-weight-bolder);
+}
+
+.error {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+.askButton {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.question {
+  position: relative;
+  margin-block: var(--space-4);
+}
+
+.answer {
+  position: relative;
+  padding: var(--space-4);
+}
+
+/* Room on the right for the menu */
+.text {
+  margin-right: var(--space-12);
+}
+
+.marker {
+  margin-right: var(--space-2);
+  color: var(--color-text-subtle);
+}
+
+.body {
+  overflow-wrap: anywhere;
+}
+
+.menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--space-1);
+}
+
+/* An answer's menu shows while the answer is hovered or focused */
+.answer .menu {
+  visibility: hidden;
+}
+
+.answer:hover .menu,
+.answer:focus-within .menu {
+  visibility: visible;
+}
+
+.menuToggle {
+  padding: 0 var(--space-1);
+  color: var(--color-black);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menuToggle:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.byline {
+  margin-bottom: var(--space-1);
+}
+
+.replyButton {
+  margin-bottom: var(--space-2);
+}
+
+.answerButton {
+  margin-top: var(--space-2);
+}

@@ -84,3 +84,12 @@ export const isEmailInvalid = (email) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return !emailRegex.test(email);
 };
+// Whole-number discount of a promo price, e.g. (200, 150) -> 25. 0 when
+// there's no valid original price.
+export const discountPercent = (price, promoPrice) => {
+  if (!promoPrice || !price) return 0;
+  const original = parseFloat(price);
+  const promo = parseFloat(promoPrice);
+  if (!(original > 0)) return 0;
+  return Math.round(((original - promo) / original) * 100);
+};
