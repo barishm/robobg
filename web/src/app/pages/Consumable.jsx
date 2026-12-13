@@ -24,9 +24,8 @@ import { discountPercent } from "src/utils/utils";
 import { useTranslation } from "react-i18next";
 import styles from "./ProductPage.module.css";
 
-// Professional and formal Bulgarian message, filled in for the visitor
-const orderMessage = (title) =>
-  `Здравейте, желая да поръчам следния продукт: [${title}]. Моля за информация относно наличност и доставка.`;
+// Message the chat apps open with, always in Bulgarian
+const orderMessage = (title) => `Здравейте! Искам да направя запитване за „${title}“.`;
 
 const Consumable = () => {
   const { t } = useTranslation()
