@@ -1,0 +1,65 @@
+.section {
+  margin: var(--space-10) var(--space-4) var(--space-section);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+.title {
+  margin-bottom: var(--space-4);
+}
+
+.addButton {
+  margin-bottom: var(--space-2);
+}
+
+.tile {
+  position: relative;
+  max-width: var(--size-tile-max);
+  min-height: var(--size-tile-min-height);
+  margin: var(--space-4) auto;
+  padding: var(--space-6);
+  background-color: var(--color-surface-sunken);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.tile:hover {
+  background-color: var(--color-surface-sunken-hover);
+}
+
+.tile:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.tileTitle {
+  margin: 0;
+}
+
+.vs {
+  color: var(--color-text-subtle);
+}
+
+.deleteButton {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2-5);
+  z-index: var(--z-raised);
+  padding: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  color: var(--color-text-soft);
+  background: none;
+  border: 0;
+}
+
+.deleteButton:hover {
+  color: var(--color-text-control);
+}

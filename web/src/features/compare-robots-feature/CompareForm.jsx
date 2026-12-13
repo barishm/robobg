@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useGetAllRobotsQuery } from "src/app/services/robotApiSlice";
 import { compareMultipleRobots } from "src/utils/utils";
 import { useTranslation } from "react-i18next";
-import Loading from "src/components/Loading";
+import Loading from "src/components/Loading/Loading";
 import { useNavigate } from "react-router-dom";
-import Button from "src/components/ui/Button/Button";
-import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import Button from "src/components/Button/Button";
+import DataListInput from "src/components/DataListInput/DataListInput";
 import styles from "./CompareForm.module.css";
 
 const CompareForm = () => {

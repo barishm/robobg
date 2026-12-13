@@ -1,6 +1,6 @@
 import {Outlet,Navigate} from "react-router"
 import { useSelector } from 'react-redux';
-import Loading from 'src/components/Loading';
+import Loading from 'src/components/Loading/Loading';
 
 
 const ProtectedRoutes = () => {

@@ -1,0 +1,90 @@
+/* row-reverse: the toggle comes first for the keyboard but sits on the right,
+   and the apps open to its left */
+.widget {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-chat);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--space-3);
+  /* The empty space left by the closed apps doesn't block clicks */
+  pointer-events: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-chat-button);
+  height: var(--size-chat-button);
+  padding: 0;
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  /* White edge, so the navy button also stands out over the navy footer */
+  border: var(--border-width-thick) solid var(--color-border-inverse);
+  border-radius: var(--radius-circle);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: filter var(--transition-fast), background-color var(--transition-fast);
+}
+
+.button:hover {
+  color: var(--color-text-inverse);
+  filter: brightness(0.92);
+}
+
+.button:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+.toggle {
+  background-color: var(--color-primary);
+}
+
+.toggle:hover {
+  background-color: var(--color-primary-hover);
+  filter: none;
+}
+
+.closeIcon,
+.open .chatIcon {
+  display: none;
+}
+
+.open .closeIcon {
+  display: inline;
+}
+
+.apps {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(var(--space-12)) scale(0.8);
+  transform-origin: right center;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+
+.open .apps {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.whatsapp { background-color: var(--color-whatsapp); }
+.viber { background-color: var(--color-viber); }
+.messenger { background-color: var(--color-messenger); }
+
+@media (prefers-reduced-motion: reduce) {
+  .apps {
+    transition: none;
+  }
+}

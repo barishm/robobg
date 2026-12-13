@@ -9,7 +9,7 @@ import {
   useGetAllRobotsQuery,
   useDeleteRobotMutation
 } from "src/app/services/robotApiSlice";
-import Loading from "src/components/Loading";
+import Loading from "src/components/Loading/Loading";
 import { useSelector } from "react-redux";
 import { compareMultipleRobots } from "src/utils/utils";
 import { PhotoView } from 'react-photo-view';
@@ -17,14 +17,14 @@ import { NO_IMAGE } from 'src/constants';
 import 'react-photo-view/dist/react-photo-view.css';
 import { useTranslation } from "react-i18next";
 import DeleteConfirm from "src/features/cms-feature/components/DeleteConfirm";
-import ActionsMenu from "src/components/ActionsMenu";
-import PriceLinksDropdown from "src/components/PriceLinksDropdown";
-import Breadcrumb from "src/components/ui/Breadcrumb/Breadcrumb";
-import Button from "src/components/ui/Button/Button";
-import Collapse from "src/components/ui/Collapse/Collapse";
-import Container from "src/components/ui/Container/Container";
-import DataListInput from "src/components/ui/DataListInput/DataListInput";
-import Tabs from "src/components/ui/Tabs/Tabs";
+import ActionsMenu from "src/components/ActionsMenu/ActionsMenu";
+import PriceLinksDropdown from "src/components/PriceLinksDropdown/PriceLinksDropdown";
+import Breadcrumb from "src/components/Breadcrumb/Breadcrumb";
+import Button from "src/components/Button/Button";
+import Collapse from "src/components/Collapse/Collapse";
+import Container from "src/components/Container/Container";
+import DataListInput from "src/components/DataListInput/DataListInput";
+import Tabs from "src/components/Tabs/Tabs";
 import styles from "./ProductPage.module.css";
 
 const Robot = () => {

@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import OffersFeed from 'src/features/home-page-feature/Offers';
 import OfferCategoryFilters from 'src/features/offers-page-feature/OfferCategoryFilters';
 import { categoryColor } from 'src/features/home-page-feature/categoryColors';
-import SidebarLayout from 'src/components/ui/SidebarLayout/SidebarLayout';
-import Button from 'src/components/ui/Button/Button';
-import Badge from 'src/components/ui/Badge/Badge';
-import CloseButton from 'src/components/ui/CloseButton/CloseButton';
+import SidebarLayout from 'src/components/SidebarLayout/SidebarLayout';
+import Button from 'src/components/Button/Button';
+import Badge from 'src/components/Badge/Badge';
+import CloseButton from 'src/components/CloseButton/CloseButton';
 import styles from './Offers.module.css';
 
 // All offers, filterable by category (hashtag). The selected categories live

@@ -1,7 +1,7 @@
 import CompareTable from "src/features/compare-robots-feature/CompareTable";
 import CompareForm from "src/features/compare-robots-feature/CompareForm";
 import AddRobotDropdown from "src/features/compare-robots-feature/AddRobotDropdown";
-import PopularComparisons from "src/components/PopularComparisons";
+import PopularComparisons from "src/components/PopularComparisons/PopularComparisons";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLazyGetRobotByIdQuery } from "src/app/services/robotApiSlice";

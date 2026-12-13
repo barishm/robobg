@@ -1,0 +1,30 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  padding: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-control);
+  background-color: var(--color-surface-muted);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-circle);
+  transition: background-color var(--transition-fast);
+}
+
+.toggle:hover {
+  background-color: var(--color-surface-muted-hover-strong);
+}
+
+.toggle:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.corner {
+  position: absolute;
+  top: var(--space-2-5);
+  right: var(--space-2-5);
+  z-index: var(--z-raised);
+}

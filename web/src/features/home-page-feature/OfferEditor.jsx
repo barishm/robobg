@@ -2,10 +2,10 @@ import { lazy, Suspense, useState } from 'react';
 import { composeOfferText, splitOfferText } from './offerTextMarkup';
 import { OfferPreview } from './OfferCard';
 import { readLinkImage } from './offerUtils';
-import FormPage from 'src/components/ui/FormPage/FormPage';
-import Button from 'src/components/ui/Button/Button';
-import Field from 'src/components/ui/Field/Field';
-import Input from 'src/components/ui/Input/Input';
+import FormPage from 'src/components/FormPage/FormPage';
+import Button from 'src/components/Button/Button';
+import Field from 'src/components/Field/Field';
+import Input from 'src/components/Input/Input';
 import cx from 'src/utils/cx';
 import styles from './OfferEditor.module.css';
 

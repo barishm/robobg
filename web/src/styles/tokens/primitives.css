@@ -1,0 +1,228 @@
+/* Layer 1: primitive tokens. Raw values with no UI meaning.
+
+   Component CSS may use the scales (--space-*, --font-*, --radius-*,
+   --border-width*, --size-icon-*, --z-*) directly, but not the palette:
+   colors go through a semantic or component token so a theme can change them.
+
+   Palette steps run light to dark. Only steps in use exist, except for the
+   brand navy, which has the full scale. Add others when they are needed.
+   "-alpha-N" is the color at N% opacity ("17-5" is 17.5%). */
+
+:root {
+  /* ----- Palette: brand ----- */
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d9e3f4;            /* 100-600 are derived from the brand color */
+  --color-navy-200: #b4c6e5;
+  --color-navy-300: #8aa4d1;
+  --color-navy-400: #5f80b8;
+  --color-navy-500: #456aa5;
+  --color-navy-600: #33568f;
+  --color-navy-700: #24447a;
+  --color-navy-800: #1d2f4d;
+  --color-navy-900: #14223a;            /* the brand color */
+  --color-navy-900-alpha-25: rgba(20, 34, 58, 0.25);
+  --color-navy-950: #0a1428;
+  --color-navy-950-alpha-18: rgba(10, 20, 40, 0.18);
+  --color-navy-950-alpha-22: rgba(10, 20, 40, 0.22);
+
+  /* ----- Palette: greys -----
+     Four families with different tints. Similar steps are not
+     interchangeable: merging them would change how the site looks. */
+
+  /* Neutral: the main cool grey */
+  --color-neutral-100: #f8f9fa;
+  --color-neutral-100-alpha-95: rgba(248, 249, 250, 0.95);
+  --color-neutral-150: #f1f3f5;
+  --color-neutral-200: #e9ecef;
+  --color-neutral-300: #dee2e6;
+  --color-neutral-400: #ced4da;
+  --color-neutral-500: #adb5bd;
+  --color-neutral-600: #6c757d;
+  --color-neutral-600-alpha-25: rgba(108, 117, 125, 0.25);
+  --color-neutral-800: #343a40;
+  --color-neutral-900: #212529;
+  --color-neutral-900-alpha-3: rgba(33, 37, 41, 0.03);
+  --color-neutral-900-alpha-75: rgba(33, 37, 41, 0.75);
+
+  /* Silver: green-tinted grey of the "Flatly" buttons and controls */
+  --color-silver-50: #ecf0f1;
+  --color-silver-100: #eaeded;
+  --color-silver-200: #c9cccd;
+  --color-silver-300: #b4bcc2;
+  --color-silver-400: #95a5a6;
+  --color-silver-500: #8f9c9c;
+  --color-silver-600: #7f8c8d;
+  --color-silver-700: #7b8a8b;
+
+  /* Slate: blue-tinted grey */
+  --color-slate-50: #f4f6f9;
+  --color-slate-200: #e2e6ed;
+  --color-slate-400: #8a919d;
+  --color-slate-500: #6b7280;
+  --color-slate-700: #334155;
+  --color-slate-800: #1f2937;
+  --color-slate-900: #111827;
+
+  /* Mono: (almost) untinted grey */
+  --color-mono-50: #f0f0f0;
+  --color-mono-100: #eeeff1;
+  --color-mono-200: #e6e7e9;
+  --color-mono-500: #999;
+  --color-mono-600: #808080;
+
+  --color-black: #000;
+  --color-black-alpha-7-5: rgba(0, 0, 0, 0.075);
+  --color-black-alpha-10: rgba(0, 0, 0, 0.1);
+  --color-black-alpha-15: rgba(0, 0, 0, 0.15);
+  --color-black-alpha-17-5: rgba(0, 0, 0, 0.175);
+  --color-black-alpha-20: rgba(0, 0, 0, 0.2);
+  --color-black-alpha-25: rgba(0, 0, 0, 0.25);
+  --color-black-alpha-50: rgba(0, 0, 0, 0.5);
+  --color-black-alpha-60: rgba(0, 0, 0, 0.6);
+
+  --color-white: #fff;
+  --color-white-alpha-6: rgba(255, 255, 255, 0.06);
+  --color-white-alpha-8: rgba(255, 255, 255, 0.08);
+  --color-white-alpha-12: rgba(255, 255, 255, 0.12);
+  --color-white-alpha-15: rgba(255, 255, 255, 0.15);
+  --color-white-alpha-16: rgba(255, 255, 255, 0.16);
+  --color-white-alpha-18: rgba(255, 255, 255, 0.18);
+  --color-white-alpha-35: rgba(255, 255, 255, 0.35);
+  --color-white-alpha-60: rgba(255, 255, 255, 0.6);
+  --color-white-alpha-92: rgba(255, 255, 255, 0.92);
+
+  /* ----- Palette: hues ----- */
+  --color-teal-500: #18bc9c;
+  --color-teal-600: #14a085;
+  --color-teal-700: #13967d;
+
+  --color-green-50: #e3f6e8;
+  --color-green-600: #198754;
+  --color-green-pure: #008000;
+
+  --color-red-500: #e74c3c;
+  --color-red-500-alpha-25: rgba(231, 76, 60, 0.25);
+  --color-red-600: #c44133;
+  --color-red-pure: #ff0000;
+
+  --color-crimson-50: #fde8ea;
+  --color-crimson-500: #dc3545;
+  --color-crimson-700: #b02a37;
+
+  --color-amber-500: #f39c12;
+  --color-amber-600: #cf850f;
+
+  --color-blue-400-alpha-55: rgba(96, 140, 220, 0.55);
+  --color-blue-500: #3498db;
+
+  /* ----- Other companies' brand colors -----
+     Fixed by their owners: components use these directly and themes must
+     not change them. */
+
+  /* Social (footer) */
+  --color-youtube: #e5322d;
+  --color-facebook: #1877f2;
+  --color-instagram: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  --color-tiktok: #0b0b0f;
+
+  /* Chat apps (contact page, floating chat button) */
+  --color-whatsapp: #25d366;
+  --color-messenger: #0a7cff;
+  --color-viber: #7360f2;
+
+  /* ----- Typography ----- */
+  /* Lato is loaded in index.html */
+  --font-family-base: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-size-2xs: 0.7rem;
+  --font-size-xs: 0.75rem;
+  --font-size-caption: 0.8rem;
+  --font-size-note: 0.85rem;
+  --font-size-sm: 0.875rem;
+  --font-size-fineprint: 0.9rem;
+  --font-size-sm-plus: 0.925rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.6;
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-wide: 0.06em;
+
+  /* ----- Spacing (N = N × 0.25rem) ----- */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+
+  /* ----- Sizes shared by several components ----- */
+  --size-icon-xs: 20px;
+  --size-icon-sm: 22px;
+  --size-icon-md: 28px;
+  --size-icon-lg: 32px;
+  --size-control: 38px;
+  --size-control-lg: 44px;
+
+  /* ----- Borders & radius ----- */
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 50rem;
+  --radius-circle: 50%;
+
+  /* ----- Shadows (purpose-specific ones are in semantic.css) ----- */
+  --shadow-sm: 0 0.125rem 0.25rem var(--color-black-alpha-7-5);
+  --shadow: 0 0.5rem 1rem var(--color-black-alpha-15);
+
+  /* ----- Motion ----- */
+  --duration-fast: 0.15s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.6s;
+  --easing-standard: ease;
+  --easing-in-out: ease-in-out;
+
+  /* ----- Opacity ----- */
+  --opacity-25: 0.25;
+  --opacity-40: 0.4;
+  --opacity-50: 0.5;
+  --opacity-60: 0.6;
+  --opacity-65: 0.65;
+  --opacity-90: 0.9;
+
+  /* ----- Layers (z-index scale) ----- */
+  --z-raised: 2;
+  --z-dropdown: 1000;
+  --z-chat: 1020;                     /* floating chat button, under the header menus */
+  --z-header: 1030;
+  --z-drawer: 1045;
+  --z-popover: 1050;
+  --z-cookie-banner: 1080;
+}

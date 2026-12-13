@@ -1,10 +1,10 @@
 import { useLatestQuestionsQuery } from "src/app/services/qnaApiSlice";
-import Loading from "src/components/Loading";
+import Loading from "src/components/Loading/Loading";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import TimeAgo from "src/components/TimeAgo";
-import Error from "src/components/Error";
-import Card from "src/components/ui/Card/Card";
+import TimeAgo from "src/components/TimeAgo/TimeAgo";
+import Error from "src/components/Error/Error";
+import Card from "src/components/Card/Card";
 import styles from "./LatestQuestions.module.css";
 
 const LatestQuestions = () => {

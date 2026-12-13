@@ -1,6 +1,6 @@
 import { useGetLatestVideosQuery } from "src/app/services/youtubeApiSlice";
 import { useTranslation } from "react-i18next";
-import Error from "src/components/Error";
+import Error from "src/components/Error/Error";
 import styles from "./YoutubeVideos.module.css";
 
 const YoutubeVideos = () => {

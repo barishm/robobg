@@ -3,15 +3,15 @@ import { useGetAllRobotsQuery } from 'src/app/services/robotApiSlice';
 import { useSelector } from 'react-redux';
 import { useState, useMemo } from 'react';
 
-import PopularComparisons from 'src/components/PopularComparisons';
-import Loading from 'src/components/Loading';
-import Error from 'src/components/Error';
+import PopularComparisons from 'src/components/PopularComparisons/PopularComparisons';
+import Loading from 'src/components/Loading/Loading';
+import Error from 'src/components/Error/Error';
 import RobotFilters from 'src/features/robots-page-feature/RobotFilters';
-import Pagination from 'src/components/Pagination';
-import ProductCard, { ProductGrid } from 'src/components/ProductCard';
-import PriceLinksDropdown from 'src/components/PriceLinksDropdown';
-import SidebarLayout from 'src/components/ui/SidebarLayout/SidebarLayout';
-import Button from 'src/components/ui/Button/Button';
+import Pagination from 'src/components/Pagination/Pagination';
+import ProductCard, { ProductGrid } from 'src/components/ProductCard/ProductCard';
+import PriceLinksDropdown from 'src/components/PriceLinksDropdown/PriceLinksDropdown';
+import SidebarLayout from 'src/components/SidebarLayout/SidebarLayout';
+import Button from 'src/components/Button/Button';
 
 import { DEFAULT_ENTITIES_PER_PAGE } from 'src/constants';
 import usePagination from 'src/hooks/usePagination';

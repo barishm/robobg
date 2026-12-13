@@ -6,11 +6,11 @@ import { jwtDecode } from "jwt-decode";
 import { useLoginMutation } from "src/app/services/authApiSlice";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import AuthCard from "src/components/AuthCard";
-import Alert from "src/components/ui/Alert/Alert";
-import Button from "src/components/ui/Button/Button";
-import Field from "src/components/ui/Field/Field";
-import Input from "src/components/ui/Input/Input";
+import AuthCard from "src/components/AuthCard/AuthCard";
+import Alert from "src/components/Alert/Alert";
+import Button from "src/components/Button/Button";
+import Field from "src/components/Field/Field";
+import Input from "src/components/Input/Input";
 import cx from "src/utils/cx";
 import styles from "./AuthPages.module.css";
 

@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import ActionsMenu from 'src/components/ActionsMenu';
-import Avatar from 'src/components/ui/Avatar/Avatar';
-import Card from 'src/components/ui/Card/Card';
+import ActionsMenu from 'src/components/ActionsMenu/ActionsMenu';
+import Avatar from 'src/components/Avatar/Avatar';
+import Card from 'src/components/Card/Card';
 import cx from 'src/utils/cx';
 import styles from './OfferCard.module.css';
 import { renderOfferText } from './offerTextMarkup';

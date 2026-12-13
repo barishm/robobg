@@ -1,0 +1,31 @@
+/* Global styles entry point (imported once, in main.jsx). The order matters:
+   primitives -> semantic -> components -> (themes) -> base.
+
+   Design tokens have three layers, each referencing the ones above it:
+     tokens/primitives.css  raw values           --color-navy-900, --space-4
+     tokens/semantic.css    what a value is for  --color-primary, --color-text
+     tokens/components.css  one component        --button-primary-background
+
+   Component CSS uses component tokens first, then semantic tokens, plus the
+   non-color scales from primitives.css.
+
+   Adding a theme (there is only the light one now): create themes/dark.css,
+   override semantic color tokens in it under :root[data-theme="dark"], import
+   it after the tokens and set data-theme on <html>. It has to be on <html>:
+   the component tokens are resolved there, so overrides on an inner element
+   wouldn't reach them.
+
+   Breakpoints (CSS variables can't be used inside media queries, so the
+   modules repeat these values; keep them in sync):
+     sm  576px   phones in landscape
+     md  768px   tablets
+     lg  992px   desktops (sidebar layouts and the full header start here)
+     xl  1200px
+     xxl 1400px
+   Use min-width queries with these values, and max-width queries with
+   the value minus 0.02px (e.g. max-width: 991.98px). */
+
+@import "./tokens/primitives.css";
+@import "./tokens/semantic.css";
+@import "./tokens/components.css";
+@import "./base.css";

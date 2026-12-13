@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import FilterPanel, { FilterList } from "src/components/FilterPanel";
-import Field from "src/components/ui/Field/Field";
-import Input from "src/components/ui/Input/Input";
-import Checkbox from "src/components/ui/Checkbox/Checkbox";
+import FilterPanel, { FilterList } from "src/components/FilterPanel/FilterPanel";
+import Field from "src/components/Field/Field";
+import Input from "src/components/Input/Input";
+import Checkbox from "src/components/Checkbox/Checkbox";
 import styles from "./RobotFilters.module.css";
 
 // All Robots filters: model name and brand. Shown as a card on large screens

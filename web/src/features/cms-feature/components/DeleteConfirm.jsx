@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import ConfirmBar from "src/components/ui/ConfirmBar/ConfirmBar";
+import ConfirmBar from "src/components/ConfirmBar/ConfirmBar";
 
 // Confirmation bar that deletes an item. deleteMutationHook is the RTK Query
 // hook of that item type; onDeleted runs after the delete succeeds.

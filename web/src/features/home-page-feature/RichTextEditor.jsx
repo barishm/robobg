@@ -3,7 +3,7 @@ import { EditorContent, Mark, mergeAttributes, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import Button from 'src/components/ui/Button/Button';
+import Button from 'src/components/Button/Button';
 import { MAX_TEXT_SIZE, MIN_TEXT_SIZE, docToMarkup, markupToDoc, textSizeEm } from './richTextMarkup.js';
 import styles from './RichTextEditor.module.css';
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import TimeAgo from "src/components/TimeAgo";
+import TimeAgo from "src/components/TimeAgo/TimeAgo";
 import {
   useGetQnaQuery,
   useAskQuestionMutation,
@@ -9,9 +9,9 @@ import {
 } from "src/app/services/qnaApiSlice";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import Button from "src/components/ui/Button/Button";
-import Dropdown from "src/components/ui/Dropdown/Dropdown";
-import TextArea from "src/components/ui/TextArea/TextArea";
+import Button from "src/components/Button/Button";
+import Dropdown from "src/components/Dropdown/Dropdown";
+import TextArea from "src/components/TextArea/TextArea";
 import styles from "./QnA.module.css";
 
 // Three-dots menu with a single Delete item. The item carries the id in its

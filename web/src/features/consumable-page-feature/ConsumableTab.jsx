@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import ThumbList from "src/components/ThumbList";
+import ThumbList from "src/components/ThumbList/ThumbList";
 import styles from "./ConsumableTab.module.css";
 
 const ConsumableTab = ({ robot }) => {

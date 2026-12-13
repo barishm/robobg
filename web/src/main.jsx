@@ -4,8 +4,7 @@ import App from './App.jsx'
 import { BrowserRouter } from "react-router-dom";
 import { store } from './app/redux/store';
 import { Provider } from 'react-redux'
-import './styles/tokens.css'
-import './styles/base.css'
+import './styles/main.css'
 import "src/utils/i8next.js"
 
 ReactDOM.createRoot(document.getElementById('root')).render(

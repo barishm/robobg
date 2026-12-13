@@ -1,6 +1,6 @@
-import ReleaseDateDisplay from "src/components/ReleaseDateDisplay";
+import ReleaseDateDisplay from "src/components/ReleaseDateDisplay/ReleaseDateDisplay";
 import { useTranslation } from "react-i18next";
-import Table from "src/components/ui/Table/Table";
+import Table from "src/components/Table/Table";
 import styles from "./RobotDetails.module.css";
 
 const RobotDetails = (props) => {

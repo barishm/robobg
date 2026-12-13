@@ -3,16 +3,16 @@ import {
   useUpdateUserMutation,
   useGetAllModeratorsQuery,
 } from "src/app/services/userApiSlice";
-import Loading from "src/components/Loading";
+import Loading from "src/components/Loading/Loading";
 import { useSelector } from "react-redux";
 import { useState, useEffect, useRef } from "react";
 import { useFormik } from "formik";
 import { toast } from "react-toastify";
-import Card from "src/components/ui/Card/Card";
-import Button from "src/components/ui/Button/Button";
-import Radio from "src/components/ui/Radio/Radio";
-import Table from "src/components/ui/Table/Table";
-import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import Card from "src/components/Card/Card";
+import Button from "src/components/Button/Button";
+import Radio from "src/components/Radio/Radio";
+import Table from "src/components/Table/Table";
+import DataListInput from "src/components/DataListInput/DataListInput";
 import styles from "./ManageUsers.module.css";
 
 const ManageUsers = () => {

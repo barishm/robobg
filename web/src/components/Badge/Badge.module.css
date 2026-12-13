@@ -1,0 +1,28 @@
+.badge {
+  --badge-bg: var(--color-secondary);
+  position: relative;
+  top: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+  background-color: var(--badge-bg);
+  border-radius: var(--radius);
+}
+
+.danger {
+  --badge-bg: var(--color-danger);
+}
+
+.secondary {
+  --badge-bg: var(--color-secondary);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}

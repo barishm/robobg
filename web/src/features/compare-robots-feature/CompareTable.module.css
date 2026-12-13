@@ -64,7 +64,7 @@
 /* Model names */
 .headRow th:not(.labelCell) {
   background-color: var(--cmp-navy);
-  color: var(--color-white);
+  color: var(--site-on-navy);
   font-weight: var(--font-weight-bold);
   font-size: var(--cmp-model-font-size);
   text-align: center;
@@ -79,7 +79,7 @@
 
 .modelLink:hover,
 .modelLink:focus-visible {
-  color: var(--color-white);
+  color: var(--site-on-navy);
   text-decoration: underline;
   text-underline-offset: var(--space-0-5);
 }
@@ -125,9 +125,9 @@
   width: var(--size-icon-md);
   height: var(--size-icon-md);
   border-radius: var(--radius-circle);
-  border: var(--border-width-thick) solid var(--color-white);
+  border: var(--border-width-thick) solid var(--color-border-inverse);
   background-color: var(--color-negative);
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   font-size: var(--cmp-small-font-size);
   display: inline-flex;
   align-items: center;
@@ -151,7 +151,7 @@
 
 .sectionRow th:not(.labelCell) {
   background-color: var(--cmp-navy);
-  color: var(--color-white);
+  color: var(--site-on-navy);
   font-weight: var(--font-weight-bold);
   font-size: var(--cmp-section-font-size);
   text-align: left;

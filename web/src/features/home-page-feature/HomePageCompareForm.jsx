@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useGetAllRobotsQuery } from "src/app/services/robotApiSlice";
-import Loading from "src/components/Loading";
-import Button from "src/components/ui/Button/Button";
-import DataListInput from "src/components/ui/DataListInput/DataListInput";
+import Loading from "src/components/Loading/Loading";
+import Button from "src/components/Button/Button";
+import DataListInput from "src/components/DataListInput/DataListInput";
 import styles from "./HomePageCompareForm.module.css";
 
 const HomePageCompareForm = () => {

@@ -1,0 +1,136 @@
+/* Layer 3: component tokens. Decisions that belong to one component.
+
+   Colors reference semantic tokens, never the palette. Sizes that only make
+   sense for one component keep their raw value here. Add a token only when a
+   component needs to differ from the semantic default or several files share
+   the decision; otherwise use the semantic token in the component's CSS. */
+
+:root {
+  /* ----- Button -----
+     Mapped to the --btn-* variables of each variant in Button.module.css.
+     Outline variants reuse --color-primary / --color-danger. */
+  --button-primary-background: var(--color-primary);
+  --button-primary-background-hover: var(--color-primary-hover);
+  --button-primary-text: var(--color-text-inverse);
+  --button-secondary-background: var(--color-secondary);
+  --button-secondary-background-hover: var(--color-secondary-hover);
+  --button-secondary-text: var(--color-text-inverse);
+  --button-success-background: var(--color-success);
+  --button-success-background-hover: var(--color-success-hover);
+  --button-success-text: var(--color-text-inverse);
+  --button-danger-background: var(--color-danger);
+  --button-danger-background-hover: var(--color-danger-hover);
+  --button-danger-text: var(--color-text-inverse);
+  --button-warning-background: var(--color-warning);
+  --button-warning-background-hover: var(--color-warning-hover);
+  --button-warning-text: var(--color-text-inverse);
+  --button-light-background: var(--color-fill);
+  --button-light-background-hover: var(--color-fill-hover);
+  --button-light-text: var(--color-text-control);
+  --button-dark-background: var(--color-fill-strong);
+  --button-dark-background-hover: var(--color-fill-strong-hover);
+  --button-dark-text: var(--color-text-inverse);
+  --button-ghost-background-hover: var(--color-fill);
+  --button-ghost-text: var(--color-text-control);
+
+  /* ----- Inputs (Input, TextArea, Select, DataListInput) ----- */
+  --input-background: var(--color-surface);
+  --input-background-filled: var(--color-fill-muted);
+  --input-background-disabled: var(--color-fill);
+  --input-border: var(--color-border);
+  --input-border-focus: var(--color-primary-focus-border);
+  --input-border-invalid: var(--color-danger);
+  --input-text: var(--color-text);
+  --input-placeholder: var(--color-text-muted);
+
+  /* ----- Switch ----- */
+  --switch-track: var(--color-fill-toggle-off);
+  --switch-track-checked: var(--color-fill-toggle);
+  --switch-border: var(--color-fill-toggle);
+  --switch-thumb: var(--color-surface);
+  --size-switch-width: 3rem;
+  --size-switch-height: 1.5rem;
+
+  /* ----- Tabs ----- */
+  --tab-text: var(--color-text-control);
+  --tab-border: var(--color-border-strong);
+  --tab-active-background: var(--color-surface);
+
+  /* ----- Card (also the auth, contact and product page panels) ----- */
+  --card-background: var(--color-surface);
+  --card-border: var(--color-border-translucent);
+  --card-header-background: var(--color-surface-tint);
+
+  /* ----- Dropdown menu ----- */
+  --dropdown-background: var(--color-surface);
+  --dropdown-border: var(--color-border-strong);
+  --dropdown-item-text: var(--color-text-menu);
+  --dropdown-item-active-background: var(--color-primary);
+  --dropdown-item-active-text: var(--color-text-inverse);
+  --size-dropdown-min: 10rem;
+
+  /* ----- Pagination ----- */
+  --pagination-text: var(--color-text);
+  --pagination-background: var(--color-surface-muted);
+  --pagination-background-hover: var(--color-surface-muted-hover);
+  --pagination-border: var(--color-border);
+  --pagination-active-background: var(--color-fill-selected);
+  --pagination-active-text: var(--color-text-inverse);
+  --pagination-disabled-background: var(--color-fill-muted);
+  --pagination-disabled-text: var(--color-text-disabled);
+  --size-page-link: 36px;
+
+  /* ----- Header & footer ----- */
+  --site-header-padding-y: 0.85rem;
+  --site-brand-padding-y: 0.3125rem;
+  --site-brand-gap: 0.6rem;
+  --site-brand-font-size: 1.45rem;
+  --site-footer-brand-font-size: 2.1rem;
+  --site-nav-font-size: 1.05rem;
+  --site-nav-padding: 0.55rem 0.95rem;
+  --site-nav-padding-compact: 0.5rem 0.6rem;   /* 992-1199px */
+  --site-nav-font-size-compact: 0.95rem;
+  --size-menu-toggle-height: 40px;    /* header hamburger button */
+  --size-menu-min: 240px;             /* header user/language menus */
+  --size-search-max: 220px;           /* header search on desktop */
+  --size-search-results: 340px;       /* its results list, wider than the field */
+  --size-tagline-max: 360px;          /* footer tagline */
+  --size-social: 48px;
+
+  /* ----- Other component sizes ----- */
+  --size-avatar-sm: 30px;
+  --size-avatar-md: 40px;
+  --size-avatar-lg: 56px;
+  --size-carousel-indicator-width: 30px;
+  --size-carousel-indicator-height: 3px;
+  --size-carousel-indicator-hit: 10px; /* transparent click area above/below */
+  --size-chat-button: 52px;           /* floating chat button and its apps */
+  --size-select-arrow: 16px 12px;     /* chevron icon box */
+  --size-textarea-tall: 180px;
+  --size-thumb: 50px;
+  --size-label-max: 240px;            /* truncated inline labels */
+  --drawer-width: 400px;
+
+  /* ----- Page and feature sizes ----- */
+  --size-filter-list-md: 195px;       /* filter checkbox list height in the drawer */
+  --size-filter-list-lg: 420px;       /* ... in the desktop card */
+  --size-tile-max: 450px;             /* popular comparison tile */
+  --size-tile-min-height: 50px;
+  --size-admin-panel-max: 600px;      /* CMS user management */
+  --size-admin-input-max: 250px;
+  --size-product-image: 200px;        /* robot/consumable page main image */
+  --size-compare-select: 241px;       /* "compare with" input on the robot page */
+  --size-inline-thumb: 24px;          /* robot/consumable image inside offer text */
+  --size-link-image-max: 350px;       /* offer link preview image height */
+  --size-auth-button: 100px;          /* Sign in button */
+  --contact-width: 1000px;            /* contact page card */
+  --content-narrow: 900px;            /* single-offer page column */
+  --form-max-width: 500px;
+  --form-max-width-sm: 350px;         /* robot-pair compare inputs */
+  --form-page-width: 700px;           /* full-page admin forms */
+
+  /* ----- Third-party: react-toastify -----
+     Its stylesheet sets the same variable on :root, so main.css has to be
+     imported after App in main.jsx. */
+  --toastify-toast-bd-radius: var(--radius);
+}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import Loading from "src/components/Loading";
+import Loading from "src/components/Loading/Loading";
 import { useSelector } from "react-redux";
 import { useGetConsumableByIdQuery } from "src/app/services/consumableApiSlice";
 import { PhotoView } from 'react-photo-view';
@@ -11,14 +11,14 @@ import {
   useDeleteConsumableMutation,
 } from 'src/app/services/consumableApiSlice';
 import DeleteConfirm from "src/features/cms-feature/components/DeleteConfirm";
-import ActionsMenu from "src/components/ActionsMenu";
-import Badge from "src/components/ui/Badge/Badge";
-import Breadcrumb from "src/components/ui/Breadcrumb/Breadcrumb";
-import Button from "src/components/ui/Button/Button";
-import Carousel from "src/components/ui/Carousel/Carousel";
-import Container from "src/components/ui/Container/Container";
-import Tabs from "src/components/ui/Tabs/Tabs";
-import ThumbList from "src/components/ThumbList";
+import ActionsMenu from "src/components/ActionsMenu/ActionsMenu";
+import Badge from "src/components/Badge/Badge";
+import Breadcrumb from "src/components/Breadcrumb/Breadcrumb";
+import Button from "src/components/Button/Button";
+import Carousel from "src/components/Carousel/Carousel";
+import Container from "src/components/Container/Container";
+import Tabs from "src/components/Tabs/Tabs";
+import ThumbList from "src/components/ThumbList/ThumbList";
 import { discountPercent } from "src/utils/utils";
 import { useTranslation } from "react-i18next";
 import styles from "./ProductPage.module.css";

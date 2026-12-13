@@ -61,7 +61,7 @@
 
 .menuToggle {
   padding: 0 var(--space-1);
-  color: var(--color-black);
+  color: var(--color-text-control);
   background: none;
   border: 0;
   cursor: pointer;

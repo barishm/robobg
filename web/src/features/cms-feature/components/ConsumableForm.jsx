@@ -6,11 +6,11 @@ import {
   useUpdateConsumableMutation
 } from 'src/app/services/consumableApiSlice';
 import { useGetAllRobotsQuery } from 'src/app/services/robotApiSlice';
-import FormPage from "src/components/ui/FormPage/FormPage";
-import Button from "src/components/ui/Button/Button";
-import Field from "src/components/ui/Field/Field";
-import Input from "src/components/ui/Input/Input";
-import Select from "src/components/ui/Select/Select";
+import FormPage from "src/components/FormPage/FormPage";
+import Button from "src/components/Button/Button";
+import Field from "src/components/Field/Field";
+import Input from "src/components/Input/Input";
+import Select from "src/components/Select/Select";
 import styles from "./CmsForms.module.css";
 
 const ConsumableForm = ({ consumable = null, onDone }) => {

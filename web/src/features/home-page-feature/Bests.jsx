@@ -2,10 +2,10 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGetAllRobotsQuery } from 'src/app/services/robotApiSlice';
 import { useTranslation } from 'react-i18next';
-import Loading from 'src/components/Loading';
-import Error from 'src/components/Error';
-import ProductCard, { ProductGrid } from 'src/components/ProductCard';
-import PriceLinksDropdown from 'src/components/PriceLinksDropdown';
+import Loading from 'src/components/Loading/Loading';
+import Error from 'src/components/Error/Error';
+import ProductCard, { ProductGrid } from 'src/components/ProductCard/ProductCard';
+import PriceLinksDropdown from 'src/components/PriceLinksDropdown/PriceLinksDropdown';
 import styles from './Bests.module.css';
 
 const Bests = () => {

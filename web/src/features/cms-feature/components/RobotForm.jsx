@@ -6,13 +6,13 @@ import { useSelector } from "react-redux";
 import { useEffect, useState, useRef } from 'react';
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next"
-import FormPage from "src/components/ui/FormPage/FormPage";
-import Button from "src/components/ui/Button/Button";
-import Field from "src/components/ui/Field/Field";
-import Input from "src/components/ui/Input/Input";
-import Select from "src/components/ui/Select/Select";
-import Loading from "src/components/Loading";
-import Error from "src/components/Error";
+import FormPage from "src/components/FormPage/FormPage";
+import Button from "src/components/Button/Button";
+import Field from "src/components/Field/Field";
+import Input from "src/components/Input/Input";
+import Select from "src/components/Select/Select";
+import Loading from "src/components/Loading/Loading";
+import Error from "src/components/Error/Error";
 import styles from "./CmsForms.module.css";
 
 const validationSchema = Yup.object({

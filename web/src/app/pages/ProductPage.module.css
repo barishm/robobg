@@ -20,8 +20,8 @@
   .panel {
     margin-top: var(--space-6);
     padding: var(--space-12) var(--space-12) var(--space-4);
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border-translucent);
+    background-color: var(--card-background);
+    border: var(--border-width) solid var(--card-border);
     border-radius: var(--radius);
   }
 }

@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useGetAllConsumablesQuery } from "src/app/services/consumableApiSlice";
-import FilterPanel from "src/components/FilterPanel";
-import Field from "src/components/ui/Field/Field";
-import DataListInput from "src/components/ui/DataListInput/DataListInput";
-import Badge from "src/components/ui/Badge/Badge";
-import CloseButton from "src/components/ui/CloseButton/CloseButton";
+import FilterPanel from "src/components/FilterPanel/FilterPanel";
+import Field from "src/components/Field/Field";
+import DataListInput from "src/components/DataListInput/DataListInput";
+import Badge from "src/components/Badge/Badge";
+import CloseButton from "src/components/CloseButton/CloseButton";
 import styles from "./ConsumableFilters.module.css";
 
 const ConsumableFilters = ({ onFilterChange, selectedModels = [], drawerOpen, onDrawerClose }) => {

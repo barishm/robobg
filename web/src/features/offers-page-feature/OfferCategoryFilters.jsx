@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { useGetOfferCategoriesQuery } from 'src/app/services/offerApiSlice';
 import { categoryColor } from 'src/features/home-page-feature/categoryColors';
-import FilterPanel, { FilterList } from 'src/components/FilterPanel';
-import Button from 'src/components/ui/Button/Button';
-import Checkbox from 'src/components/ui/Checkbox/Checkbox';
+import FilterPanel, { FilterList } from 'src/components/FilterPanel/FilterPanel';
+import Button from 'src/components/Button/Button';
+import Checkbox from 'src/components/Checkbox/Checkbox';
 import styles from './OfferCategoryFilters.module.css';
 
 const sameCategory = (a, b) => a.toLowerCase() === b.toLowerCase();

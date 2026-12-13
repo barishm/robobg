@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGetAllRobotsQuery, useLazyGetRobotByIdQuery } from 'src/app/services/robotApiSlice';
-import Button from 'src/components/ui/Button/Button';
-import DataListInput from 'src/components/ui/DataListInput/DataListInput';
+import Button from 'src/components/Button/Button';
+import DataListInput from 'src/components/DataListInput/DataListInput';
 import styles from './AddRobotDropdown.module.css';
 
 const AddRobotDropdown = ({ robots, onAddRobot }) => {

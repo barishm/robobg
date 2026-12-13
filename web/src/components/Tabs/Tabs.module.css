@@ -1,0 +1,30 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: var(--border-width) solid var(--tab-border);
+}
+
+.tab {
+  margin-bottom: calc(-1 * var(--border-width));
+  padding: var(--space-2) var(--space-4);
+  color: var(--tab-text);
+  background: none;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: border-color var(--transition-fast);
+}
+
+.tab:hover {
+  border-color: var(--tab-border) var(--tab-border) transparent;
+}
+
+.tab:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.active,
+.active:hover {
+  background-color: var(--tab-active-background);
+  border-color: var(--tab-border) var(--tab-border) var(--tab-active-background);
+}

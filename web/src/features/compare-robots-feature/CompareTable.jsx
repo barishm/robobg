@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Loading from 'src/components/Loading';
-import ReleaseDateDisplay from 'src/components/ReleaseDateDisplay';
+import Loading from 'src/components/Loading/Loading';
+import ReleaseDateDisplay from 'src/components/ReleaseDateDisplay/ReleaseDateDisplay';
 import { NO_IMAGE } from 'src/constants';
 import styles from './CompareTable.module.css';
 import { specsConfig } from './specsConfig';

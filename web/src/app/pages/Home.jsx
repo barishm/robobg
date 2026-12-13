@@ -1,11 +1,11 @@
 // import Bests from 'src/features/home-page-feature/Bests';
-import PopularComparisons from 'src/components/PopularComparisons';
+import PopularComparisons from 'src/components/PopularComparisons/PopularComparisons';
 // import YoutubeVideos from 'src/features/home-page-feature/YoutubeVideos';
 import HomePageCompareForm from 'src/features/home-page-feature/HomePageCompareForm';
 import Offers from 'src/features/home-page-feature/Offers';
 // import Ozone from 'src/features/ads-feature/components/Ozone';
-import SidebarLayout from 'src/components/ui/SidebarLayout/SidebarLayout';
-import Card from 'src/components/ui/Card/Card';
+import SidebarLayout from 'src/components/SidebarLayout/SidebarLayout';
+import Card from 'src/components/Card/Card';
 import styles from './SidebarWidgets.module.css';
 
 const Home = () => {

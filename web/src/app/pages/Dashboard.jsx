@@ -1,6 +1,6 @@
 import ManageUsers from "src/features/cms-feature/components/ManageUsers";
 import LatestQuestions from "src/features/cms-feature/components/LatestQuestions";
-import Container from "src/components/ui/Container/Container";
+import Container from "src/components/Container/Container";
 
 const Dashboard = ({ dashboardsActiveComponent }) => {
 

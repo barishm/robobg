@@ -1,0 +1,179 @@
+.button {
+  --btn-color: var(--color-text);
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-hover-color: var(--btn-color);
+  --btn-hover-bg: var(--btn-bg);
+  --btn-hover-border: var(--btn-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* No gap by default: icon/text spacing comes from the markup, like the old
+     inline buttons. Set --btn-gap on the button to space its children. */
+  gap: var(--btn-gap, 0);
+  padding: var(--space-1-5) var(--space-3);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+  color: var(--btn-color);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
+  background: var(--btn-bg);
+  border: var(--border-width) solid var(--btn-border);
+  border-radius: var(--radius);
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.button:hover {
+  color: var(--btn-hover-color);
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+}
+
+.button:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: var(--opacity-disabled);
+}
+
+/* ----- Variants ----- */
+.primary {
+  --btn-color: var(--button-primary-text);
+  --btn-bg: var(--button-primary-background);
+  --btn-border: var(--button-primary-background);
+  --btn-hover-bg: var(--button-primary-background-hover);
+  --btn-hover-border: var(--button-primary-background-hover);
+}
+
+.secondary {
+  --btn-color: var(--button-secondary-text);
+  --btn-bg: var(--button-secondary-background);
+  --btn-border: var(--button-secondary-background);
+  --btn-hover-bg: var(--button-secondary-background-hover);
+  --btn-hover-border: var(--button-secondary-background-hover);
+}
+
+.success {
+  --btn-color: var(--button-success-text);
+  --btn-bg: var(--button-success-background);
+  --btn-border: var(--button-success-background);
+  --btn-hover-bg: var(--button-success-background-hover);
+  --btn-hover-border: var(--button-success-background-hover);
+}
+
+.danger {
+  --btn-color: var(--button-danger-text);
+  --btn-bg: var(--button-danger-background);
+  --btn-border: var(--button-danger-background);
+  --btn-hover-bg: var(--button-danger-background-hover);
+  --btn-hover-border: var(--button-danger-background-hover);
+}
+
+.warning {
+  --btn-color: var(--button-warning-text);
+  --btn-bg: var(--button-warning-background);
+  --btn-border: var(--button-warning-background);
+  --btn-hover-bg: var(--button-warning-background-hover);
+  --btn-hover-border: var(--button-warning-background-hover);
+}
+
+.light {
+  --btn-color: var(--button-light-text);
+  --btn-bg: var(--button-light-background);
+  --btn-border: var(--button-light-background);
+  --btn-hover-bg: var(--button-light-background-hover);
+  --btn-hover-border: var(--button-light-background-hover);
+}
+
+.dark {
+  --btn-color: var(--button-dark-text);
+  --btn-bg: var(--button-dark-background);
+  --btn-border: var(--button-dark-background);
+  --btn-hover-bg: var(--button-dark-background-hover);
+  --btn-hover-border: var(--button-dark-background-hover);
+}
+
+.outlinePrimary {
+  --btn-color: var(--color-primary);
+  --btn-border: var(--color-primary);
+  --btn-hover-color: var(--color-text-inverse);
+  --btn-hover-bg: var(--color-primary);
+}
+
+.outlineDanger {
+  --btn-color: var(--color-danger);
+  --btn-border: var(--color-danger);
+  --btn-hover-color: var(--color-text-inverse);
+  --btn-hover-bg: var(--color-danger);
+}
+
+.outlineDark {
+  --btn-color: var(--button-dark-background);
+  --btn-border: var(--button-dark-background);
+  --btn-hover-color: var(--color-text-inverse);
+  --btn-hover-bg: var(--button-dark-background);
+}
+
+/* Borderless text-colored button that greys on hover */
+.ghost {
+  --btn-color: var(--button-ghost-text);
+  --btn-hover-bg: var(--button-ghost-background-hover);
+}
+
+/* Looks like a link (underlined) */
+.link,
+.text {
+  --btn-color: var(--color-link);
+  --btn-hover-color: var(--color-link-hover);
+  padding-left: 0;
+  padding-right: 0;
+  border: 0;
+}
+
+.link {
+  text-decoration: underline;
+}
+
+/* Link-colored text without the underline */
+.text {
+  text-decoration: none;
+}
+
+/* ----- Sizes & shapes ----- */
+.sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.link.sm,
+.text.sm {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
+
+/* Set --btn-size on the button to change the circle's diameter */
+.circle {
+  width: var(--btn-size, var(--size-icon-lg));
+  height: var(--btn-size, var(--size-icon-lg));
+  padding: 0;
+  border-radius: var(--radius-circle);
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}

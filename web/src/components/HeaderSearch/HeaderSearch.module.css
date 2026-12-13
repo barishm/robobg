@@ -1,0 +1,127 @@
+.search {
+  position: relative;
+  width: 100%;
+  flex: 1 1 260px;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  font-size: var(--font-size-md);
+  color: var(--color-text-strong);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: var(--size-control);
+  padding: 0 var(--space-4) 0 2.75rem;
+  font-size: var(--font-size-base);
+  color: var(--color-text-strong);
+  background-color: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius);
+  outline: none;
+  transition: box-shadow var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--color-text-gray);
+}
+
+.input:focus {
+  box-shadow: var(--focus-ring-search);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+  z-index: var(--z-popover);
+  max-height: min(70vh, 480px);
+  padding: var(--space-1-5);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-popover);
+}
+
+.group + .group {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+
+.groupLabel {
+  padding: var(--space-1-5) var(--space-2-5) var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-gray);
+  text-transform: uppercase;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-2-5);
+  color: var(--color-text-strong);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.active {
+  background-color: var(--color-highlight);
+}
+
+.item img {
+  flex-shrink: 0;
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  object-fit: contain;
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius);
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.itemTitle {
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemSubtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-gray);
+}
+
+.empty {
+  padding: var(--space-3-5);
+  color: var(--color-text-gray);
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .search {
+    max-width: var(--size-search-max);
+  }
+
+  /* Wider than the field, lined up with its right edge */
+  .dropdown {
+    left: auto;
+    width: var(--size-search-results);
+  }
+}

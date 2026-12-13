@@ -1,0 +1,17 @@
+/* Solid colored box with white text */
+.alert {
+  position: relative;
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-inverse);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.danger {
+  background-color: var(--color-danger);
+}
+
+.success {
+  background-color: var(--color-success);
+}

@@ -44,7 +44,7 @@
   padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   text-decoration: none;
   background-color: var(--color-primary);
   border-radius: var(--radius);
@@ -52,7 +52,7 @@
 }
 
 .app:hover {
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background-color: var(--color-primary-hover);
 }
 
@@ -114,8 +114,8 @@
 @media (min-width: 768px) {
   .card {
     overflow: hidden;
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border-translucent);
+    background-color: var(--card-background);
+    border: var(--border-width) solid var(--card-border);
     border-radius: var(--radius);
   }
 

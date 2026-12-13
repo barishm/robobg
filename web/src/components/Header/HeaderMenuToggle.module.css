@@ -1,0 +1,30 @@
+/* Toggle button shared by the header's LanguageMenu and UserMenu */
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1) var(--space-1-5);
+  color: var(--site-on-navy);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  transition: background-color var(--transition-fast);
+}
+
+.iconButton:hover,
+.iconButton[aria-expanded="true"] {
+  background-color: var(--site-on-navy-hover);
+}
+
+.iconButton:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem var(--site-on-navy-focus);
+}
+
+/* Small down-pointing triangle after the toggle's picture */
+.caret {
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-left: 0.3em solid transparent;
+}
