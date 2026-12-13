@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192">
+  <title>RoboBG</title>
+  <g fill="none" stroke-width="7">
+    <path d="M4.3 27.47A20 20 0 1 1 43.7 27.47" stroke="#1d2f4d"/>
+    <path d="M22.6 43.95A20 20 0 0 1 4.98 30.18" stroke="#1f9d63"/>
+    <path d="M43.02 30.18A20 20 0 0 1 25.4 43.95" stroke="#d9352f"/>
+  </g>
+  <circle cx="24" cy="24" r="7.5" fill="#1d2f4d"/>
+</svg>

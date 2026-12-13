@@ -81,7 +81,7 @@ const Header = () => {
       <nav>
         <Container className={styles.bar}>
           <Link className={styles.brand} to="/" onClick={closeMenu}>
-            <BrandLogo size={40} />
+            <BrandLogo height={38} />
           </Link>
           <span className={cx(styles.divider, styles.desktopOnly)} aria-hidden="true" />
 

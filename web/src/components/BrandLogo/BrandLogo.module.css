@@ -1,16 +1,18 @@
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--site-brand-gap);
-  color: var(--site-on-navy);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--letter-spacing-tight);
+  flex-shrink: 0;
+  fill: var(--site-on-navy);
 }
 
-.textHeader {
-  font-size: var(--site-brand-font-size);
+.ring {
+  fill: none;
+  stroke: var(--site-on-navy);
+  stroke-width: 7;
 }
 
-.textFooter {
-  font-size: var(--site-footer-brand-font-size);
+.green {
+  stroke: var(--color-logo-green);
+}
+
+.red {
+  stroke: var(--color-logo-red);
 }

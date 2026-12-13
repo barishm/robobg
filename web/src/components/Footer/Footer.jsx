@@ -67,7 +67,7 @@ const Footer = () => {
       <Container>
         <div className={styles.top}>
           <div className={styles.about}>
-            <BrandLogo size={56} variant="footer" />
+            <BrandLogo height={54} />
             <p className={styles.tagline}>{t('footer.tagline')}</p>
             <div className={styles.socials}>
               {SOCIALS.map((s) => (
