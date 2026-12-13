@@ -43,7 +43,6 @@ const ForgotPassword = () => {
 
     setTimeout(() => {
       navigate("/");
-      setSuccessMessage("");
       setErrorMessage("");
     }, 5000);
   };
