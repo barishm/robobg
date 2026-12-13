@@ -1,0 +1,23 @@
+.badge {
+  display: inline-block;
+  min-width: 46px;
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--radius);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-fineprint);
+  text-align: center;
+}
+
+.yes {
+  background-color: var(--color-positive-subtle);
+  color: var(--color-positive);
+}
+
+.no {
+  background-color: var(--color-negative-subtle);
+  color: var(--color-negative);
+}
+
+.empty {
+  color: var(--color-text-gray);
+}

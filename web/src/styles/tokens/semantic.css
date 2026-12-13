@@ -7,7 +7,7 @@
   /* ----- Brand & actions ----- */
   --color-primary: var(--color-navy-800);
   --color-primary-hover: var(--color-navy-700);
-  --color-primary-focus-ring: var(--color-navy-900-alpha-25);
+  --color-primary-focus-ring: var(--color-navy-700-alpha-40);  /* a step bluer than primary, which looks grey when faded */
   --color-primary-focus-border: var(--color-slate-400);
   --color-highlight: var(--color-navy-50);            /* keyboard-selected search result */
 
@@ -29,15 +29,12 @@
 
   /* Answers about a product, not the outcome of an action, so they are
      separate from success/danger.
-     positive/negative: Yes/No badges and remove buttons of the compare table
-     yes/no: the marks in the robot page's spec table */
+     Used by the spec Yes/No badges and the compare table's remove buttons. */
   --color-positive: var(--color-green-600);
   --color-positive-subtle: var(--color-green-50);
   --color-negative: var(--color-crimson-500);
   --color-negative-hover: var(--color-crimson-700);
   --color-negative-subtle: var(--color-crimson-50);
-  --color-yes: var(--color-green-pure);
-  --color-no: var(--color-red-pure);
 
   /* ----- Text ----- */
   --color-text: var(--color-neutral-900);
@@ -63,7 +60,6 @@
   --color-surface-alt: var(--color-slate-50);         /* striped rows */
   --color-surface-sunken: var(--color-mono-100);      /* popular comparison tiles */
   --color-surface-sunken-hover: var(--color-mono-200);
-  --color-surface-heading: var(--color-mono-50);      /* spec table section headings */
   --color-surface-tint: var(--color-neutral-900-alpha-3);
   --color-surface-translucent: var(--color-neutral-100-alpha-95);
   --color-backdrop: var(--color-black-alpha-50);

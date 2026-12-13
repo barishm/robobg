@@ -18,9 +18,9 @@
   --color-navy-500: #456aa5;
   --color-navy-600: #33568f;
   --color-navy-700: #24447a;
+  --color-navy-700-alpha-40: rgba(36, 68, 122, 0.4);
   --color-navy-800: #1d2f4d;
   --color-navy-900: #14223a;            /* the brand color */
-  --color-navy-900-alpha-25: rgba(20, 34, 58, 0.25);
   --color-navy-950: #0a1428;
   --color-navy-950-alpha-18: rgba(10, 20, 40, 0.18);
   --color-navy-950-alpha-22: rgba(10, 20, 40, 0.22);
@@ -64,7 +64,6 @@
   --color-slate-900: #111827;
 
   /* Mono: (almost) untinted grey */
-  --color-mono-50: #f0f0f0;
   --color-mono-100: #eeeff1;
   --color-mono-200: #e6e7e9;
   --color-mono-500: #999;
@@ -98,12 +97,10 @@
 
   --color-green-50: #e3f6e8;
   --color-green-600: #198754;
-  --color-green-pure: #008000;
 
   --color-red-500: #e74c3c;
   --color-red-500-alpha-25: rgba(231, 76, 60, 0.25);
   --color-red-600: #c44133;
-  --color-red-pure: #ff0000;
 
   --color-crimson-50: #fde8ea;
   --color-crimson-500: #dc3545;

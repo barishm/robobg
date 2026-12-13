@@ -2,14 +2,10 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Loading from 'src/components/Loading/Loading';
 import ReleaseDateDisplay from 'src/components/ReleaseDateDisplay/ReleaseDateDisplay';
+import SpecValue from 'src/components/SpecValue/SpecValue';
 import { NO_IMAGE } from 'src/constants';
 import styles from './CompareTable.module.css';
-import { specsConfig } from './specsConfig';
-
-const specKey = (field) => field.split('.').pop();
-
-const getFieldByPath = (obj, path) =>
-  path.split('.').reduce((value, key) => (value && typeof value === 'object' ? value[key] : null), obj) ?? null;
+import { getFieldByPath, specKey, specsConfig } from './specsConfig';
 
 // Zero-width sticky header cell: its label is drawn over the top-left of the
 // first robot's cell and stays pinned there when the table scrolls sideways.
@@ -48,15 +44,6 @@ const SectionHeader = ({ title, icon, colSpan, first }) => (
 
 const CompareTable = ({ robots, onDeleteRobot }) => {
   const { t } = useTranslation();
-
-  const renderValue = (value, unit) => {
-    if (value === null || value === undefined || value === '') {
-      return <span className={styles.empty}>–</span>;
-    }
-    if (value === 'Y') return <span className={`${styles.badge} ${styles.yes}`}>{t('yes')}</span>;
-    if (value === 'N') return <span className={`${styles.badge} ${styles.no}`}>{t('no')}</span>;
-    return unit ? `${value} ${unit}` : value;
-  };
 
   if (!robots) return <Loading />;
 
@@ -128,7 +115,7 @@ const CompareTable = ({ robots, onDeleteRobot }) => {
                         {spec.custom === 'releaseDate' ? (
                           <ReleaseDateDisplay releaseDate={robot.otherSpecifications?.releaseDate} />
                         ) : (
-                          renderValue(getFieldByPath(robot, spec.field), spec.unit)
+                          <SpecValue value={getFieldByPath(robot, spec.field)} unit={spec.unit} />
                         )}
                       </td>
                     ))}

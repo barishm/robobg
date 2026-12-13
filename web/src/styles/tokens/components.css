@@ -56,7 +56,7 @@
   --tab-border: var(--color-border-strong);
   --tab-active-background: var(--color-surface);
 
-  /* ----- Card (also the auth, contact and product page panels) ----- */
+  /* ----- Card (also the auth, contact and product page cards) ----- */
   --card-background: var(--color-surface);
   --card-border: var(--color-border-translucent);
   --card-header-background: var(--color-surface-tint);

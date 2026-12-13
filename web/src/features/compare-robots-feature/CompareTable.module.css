@@ -14,12 +14,10 @@
   --cmp-image-cell-height-sm: 130px;
   --cmp-image-max-height-sm: 100px;
   --cmp-spacer-height: 14px;
-  --cmp-badge-min-width: 46px;
   --cmp-column-min-width: 170px;    /* the table scrolls sideways below this */
   --cmp-model-font-size: 1.1rem;
   --cmp-section-font-size: 1.05rem;
   --cmp-label-font-size: 0.92rem;
-  --cmp-badge-font-size: 0.9rem;
   --cmp-spec-label-space: 2.6rem;   /* room above a value for its spec label */
   --cmp-head-padding: 0.8rem 0.75rem;
   --cmp-section-padding: 0.65rem 1rem;
@@ -27,7 +25,6 @@
   --cmp-spec-padding-bottom: 0.9rem;
   --cmp-label-padding: 0.2rem 0.7rem 0.2rem 0.6rem;
   --cmp-label-gap: 0.6rem;
-  --cmp-badge-padding: 0.15rem 0.7rem;
   --cmp-icon-width: 1.15rem;
   --cmp-small-font-size: 0.85rem;
   --cmp-model-font-size-sm: 0.95rem;
@@ -247,29 +244,6 @@
   text-align: center;
   color: var(--color-text-icon);
   flex-shrink: 0;
-}
-
-.badge {
-  display: inline-block;
-  min-width: var(--cmp-badge-min-width);
-  padding: var(--cmp-badge-padding);
-  border-radius: var(--radius);
-  font-weight: var(--font-weight-bold);
-  font-size: var(--cmp-badge-font-size);
-}
-
-.yes {
-  background-color: var(--color-positive-subtle);
-  color: var(--color-positive);
-}
-
-.no {
-  background-color: var(--color-negative-subtle);
-  color: var(--color-negative);
-}
-
-.empty {
-  color: var(--color-text-gray);
 }
 
 @media (max-width: 575.98px) {

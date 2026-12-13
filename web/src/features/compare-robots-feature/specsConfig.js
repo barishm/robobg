@@ -1,7 +1,8 @@
 // Each spec's label/description i18n keys are the last segment of its field path
 // (e.g. 'cleaningFeatures.suctionPower' -> t('suctionPower'), t('suctionPowerDesc')).
 // `icon` is a Font Awesome class shown next to the label / section title.
-export const specsConfig = [
+// `robotPageOnly` specs are left out of the compare table.
+export const robotSpecsConfig = [
   // General specifications
   { section: 'navigationMapping', icon: 'fa-regular fa-compass' },
   { field: 'mapping', icon: 'fa-solid fa-map-location-dot' },
@@ -32,6 +33,11 @@ export const specsConfig = [
   { field: 'moppingFeatures.autoMopLifting', icon: 'fa-solid fa-arrow-up-from-bracket' },
   { field: 'moppingFeatures.autoWaterTankRefilling', icon: 'fa-solid fa-faucet' },
   { field: 'moppingFeatures.autoMopWashing', icon: 'fa-solid fa-hands-bubbles' },
+  { field: 'moppingFeatures.spinningMops', icon: 'fa-solid fa-rotate', robotPageOnly: true },
+  { field: 'moppingFeatures.washingMopsWithWarmWater', icon: 'fa-solid fa-temperature-high', robotPageOnly: true },
+  { field: 'moppingFeatures.dryingTheMops', icon: 'fa-solid fa-sun', robotPageOnly: true },
+  { field: 'moppingFeatures.automaticDetergentDosing', icon: 'fa-solid fa-pump-soap', robotPageOnly: true },
+  { field: 'moppingFeatures.rollerMop', icon: 'fa-solid fa-toilet-paper', robotPageOnly: true },
 
   // Battery
   { section: 'battery', icon: 'fa-solid fa-battery-half' },
@@ -76,3 +82,10 @@ export const specsConfig = [
   { field: 'dockSpecifications.width', unit: 'cm', icon: 'fa-solid fa-arrows-left-right' },
   { field: 'dockSpecifications.height', unit: 'cm', icon: 'fa-solid fa-arrows-up-down' }
 ];
+
+export const specsConfig = robotSpecsConfig.filter((spec) => !spec.robotPageOnly);
+
+export const specKey = (field) => field.split('.').pop();
+
+export const getFieldByPath = (obj, path) =>
+  path.split('.').reduce((value, key) => (value && typeof value === 'object' ? value[key] : null), obj) ?? null;

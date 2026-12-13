@@ -35,8 +35,10 @@ export { default as PriceLinksDropdown } from './PriceLinksDropdown/PriceLinksDr
 export { default as ProductCard } from './ProductCard/ProductCard';
 export { default as Radio } from './Radio/Radio';
 export { default as ReleaseDateDisplay } from './ReleaseDateDisplay/ReleaseDateDisplay';
+export { default as SectionCard } from './SectionCard/SectionCard';
 export { default as Select } from './Select/Select';
 export { default as SidebarLayout } from './SidebarLayout/SidebarLayout';
+export { default as SpecValue } from './SpecValue/SpecValue';
 export { default as Spinner } from './Spinner/Spinner';
 export { default as Switch } from './Switch/Switch';
 export { default as Table } from './Table/Table';

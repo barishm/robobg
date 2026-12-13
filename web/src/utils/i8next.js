@@ -205,7 +205,7 @@ i18next
                 },
                 consumable: {
                     all: "All consumables",
-                    compatibility: "Compatibility",
+                    compatibility: "Compatible robots",
                     order: "Order",
                     selectModel: "Select Model",
                     searchModels: "Type to search...",
@@ -522,7 +522,7 @@ i18next
                 },
                 consumable: {
                     all: "Всички консумативи",
-                    compatibility: "Съвместимост",
+                    compatibility: "Съвместими роботи",
                     order: "Поръчай",
                     selectModel: "Изберете модел",
                     searchModels: "Търсете...",

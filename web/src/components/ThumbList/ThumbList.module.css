@@ -1,11 +1,25 @@
+/* Every item has a right and a bottom line. The ones on the list's edge are
+   pushed outside it and cut off, so lines only show between items, also next
+   to the empty cell of an odd count. */
 .list {
-  margin: 0 0 var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
   padding: 0;
+  overflow: hidden;
   list-style: none;
 }
 
-.item + .item {
-  border-top: var(--border-width) solid var(--color-border);
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.item {
+  margin: 0 calc(-1 * var(--border-width)) calc(-1 * var(--border-width)) 0;
+  border-right: var(--border-width) solid var(--color-border-soft);
+  border-bottom: var(--border-width) solid var(--color-border-soft);
 }
 
 .button {
@@ -13,23 +27,40 @@
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  padding: var(--space-2) 0;
+  height: 100%;
+  padding: var(--space-2-5) var(--space-4);
   color: var(--color-text-control);
   text-align: left;
   background: none;
   border: 0;
   cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.button:hover {
+  background-color: var(--color-surface-alt);
 }
 
 .button:focus-visible {
-  outline: 0;
-  box-shadow: var(--focus-ring);
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: calc(-1 * var(--border-width-thick));
 }
 
 .image {
   flex-shrink: 0;
   width: var(--size-thumb);
   height: var(--size-thumb);
-  object-fit: cover;
+  object-fit: contain;
   border-radius: var(--radius);
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-gray);
 }

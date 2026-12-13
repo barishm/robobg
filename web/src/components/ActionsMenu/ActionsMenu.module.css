@@ -9,11 +9,12 @@
   color: var(--color-text-control);
   background-color: var(--color-surface-muted);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-circle);
+  border-radius: var(--radius);
   transition: background-color var(--transition-fast);
 }
 
-.toggle:hover {
+.toggle:hover,
+.toggle[aria-expanded="true"] {
   background-color: var(--color-surface-muted-hover-strong);
 }
 
@@ -23,8 +24,15 @@
 }
 
 .corner {
-  position: absolute;
-  top: var(--space-2-5);
-  right: var(--space-2-5);
-  z-index: var(--z-raised);
+  position: static;
+  vertical-align: middle;
+}
+
+@media (min-width: 768px) {
+  .corner {
+    position: absolute;
+    top: var(--space-2-5);
+    right: var(--space-2-5);
+    z-index: var(--z-raised);
+  }
 }

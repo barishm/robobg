@@ -25,7 +25,16 @@ import Collapse from "src/components/Collapse/Collapse";
 import Container from "src/components/Container/Container";
 import DataListInput from "src/components/DataListInput/DataListInput";
 import Tabs from "src/components/Tabs/Tabs";
+import { getFieldByPath, robotSpecsConfig, specKey } from "src/features/compare-robots-feature/specsConfig";
 import styles from "./ProductPage.module.css";
+
+// Specs repeated next to the robot's name
+const KEY_FACTS = [
+  "cleaningFeatures.suctionPower",
+  "cleaningFeatures.cleaningArea",
+  "battery.batteryCapacity",
+  "mappingSensorType",
+].map((field) => robotSpecsConfig.find((spec) => spec.field === field));
 
 const Robot = () => {
   const { t } = useTranslation()
@@ -52,6 +61,9 @@ const Robot = () => {
     }
   };
   const [compareOpen, setCompareOpen] = useState(false);
+  const keyFacts = KEY_FACTS
+    .map(({ field, unit }) => ({ key: specKey(field), value: getFieldByPath(data, field), unit }))
+    .filter(({ value }) => value !== null && value !== "");
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   return (
@@ -81,79 +93,92 @@ const Robot = () => {
                 />
               )}
 
-              <div className={styles.panel}>
-                {(role === "ADMIN" || role === "MODERATOR") && (
-                  <ActionsMenu
-                    placement="corner"
-                    items={[
-                      { label: t("changeImage"), icon: "fa-image", onClick: () => navigate(`/robots/${data.id}/image`) },
-                      { label: t("Edit"), icon: "fa-pen", onClick: () => navigate(`/robots/${data.id}/edit`) },
-                      { label: t("Delete"), icon: "fa-trash", danger: true, onClick: () => setConfirmingDelete(true) },
-                    ]}
-                  />
-                )}
+              <div className={styles.hero}>
+                <div className={styles.media}>
+                  <PhotoView src={data.image || NO_IMAGE}>
+                    <img className={styles.image} src={data.image || NO_IMAGE} alt={data.model} />
+                  </PhotoView>
+                </div>
 
-                <div className={styles.top}>
-                  <div className={styles.imageCol}>
-                    <PhotoView src={data.image}>
-                      <img className={styles.image} src={data.image || NO_IMAGE} alt={data.model} />
-                    </PhotoView>
+                <div className={styles.info}>
+                  <div className={styles.brand}>{data.brand}</div>
+                  <div className={styles.titleRow}>
+                    <h1 className={styles.title}>{data.model}</h1>
+                    {(role === "ADMIN" || role === "MODERATOR") && (
+                      <ActionsMenu
+                        placement="corner"
+                        items={[
+                          { label: t("changeImage"), icon: "fa-image", onClick: () => navigate(`/robots/${data.id}/image`) },
+                          { label: t("Edit"), icon: "fa-pen", onClick: () => navigate(`/robots/${data.id}/edit`) },
+                          { label: t("Delete"), icon: "fa-trash", danger: true, onClick: () => setConfirmingDelete(true) },
+                        ]}
+                      />
+                    )}
                   </div>
 
-                  <div className={styles.info}>
-                    <h3 className={styles.title}>{data.model}</h3>
-                    <h6 className={styles.subtitle}>Brand: {data.brand}</h6>
+                  {keyFacts.length > 0 && (
+                    <dl className={styles.facts}>
+                      {keyFacts.map(({ key, value, unit }) => (
+                        <div key={key} className={styles.fact}>
+                          <dt>{t(key)}</dt>
+                          <dd>{unit ? `${value} ${unit}` : value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
 
-                    <div className={styles.actions}>
-                      <Button
-                        aria-expanded={compareOpen}
-                        aria-controls="robotCompare"
-                        onClick={() => setCompareOpen((open) => !open)}
-                      >
-                        {t("Compare")}
-                      </Button>
-                      <PriceLinksDropdown links={data.purchaseLinks} size="md" />
-                    </div>
-
-                    <Collapse open={compareOpen} id="robotCompare">
-                      <DataListInput
-                        className={styles.compareInput}
-                        value={Model}
-                        name="Model"
-                        listId="datalistOptions"
-                        aria-label="Choose robot from the list"
-                        onChange={compare}
-                        placeholder="Choose robot from the list"
-                        options={(allModels ?? [])
-                          .slice()
-                          .sort((a, b) => a.model.localeCompare(b.model))
-                          .map((item) => ({ key: item.id, value: item.model }))}
-                      />
-                      {allModelsIsLoading && <>Loading...</>}
-                    </Collapse>
+                  <div className={styles.actions}>
+                    <Button
+                      className={styles.iconButton}
+                      aria-expanded={compareOpen}
+                      aria-controls="robotCompare"
+                      onClick={() => setCompareOpen((open) => !open)}
+                    >
+                      <i className="fa-solid fa-right-left" aria-hidden="true"></i>
+                      {t("Compare")}
+                    </Button>
+                    <PriceLinksDropdown links={data.purchaseLinks} size="md" />
                   </div>
                 </div>
 
-                <div className={styles.tabsSection}>
-                  <Tabs
-                    value={Tab}
-                    onChange={setTab}
-                    items={[
-                      { value: "Specs", label: t("robots.specsTab") },
-                      { value: "Q&A", label: t("robots.qnaTab") },
-                      { value: "Consumables", label: t("consumables") },
-                    ]}
-                  />
-
-                  <div className={styles.tabPanel} role="tabpanel">
-                    {Tab === "Specs" ? (
-                      <RobotDetails robot={data} />
-                    ) : Tab === "Q&A" ? (
-                      <QnA Id={id} />
-                    ) : Tab === "Consumables" ? (
-                      <ConsumableTab robot={data} />
-                    ) : null}
+                <Collapse open={compareOpen} id="robotCompare" className={styles.compare}>
+                  <div className={styles.compareField}>
+                    <DataListInput
+                      value={Model}
+                      name="Model"
+                      listId="datalistOptions"
+                      aria-label="Choose robot from the list"
+                      onChange={compare}
+                      placeholder="Choose robot from the list"
+                      options={(allModels ?? [])
+                        .slice()
+                        .sort((a, b) => a.model.localeCompare(b.model))
+                        .map((item) => ({ key: item.id, value: item.model }))}
+                    />
+                    {allModelsIsLoading && <>Loading...</>}
                   </div>
+                </Collapse>
+              </div>
+
+              <div>
+                <Tabs
+                  value={Tab}
+                  onChange={setTab}
+                  items={[
+                    { value: "Specs", label: t("robots.specsTab") },
+                    { value: "Q&A", label: t("robots.qnaTab") },
+                    { value: "Consumables", label: t("consumables") },
+                  ]}
+                />
+
+                <div className={styles.tabPanel} role="tabpanel">
+                  {Tab === "Specs" ? (
+                    <RobotDetails robot={data} />
+                  ) : Tab === "Q&A" ? (
+                    <QnA Id={id} />
+                  ) : Tab === "Consumables" ? (
+                    <ConsumableTab robot={data} />
+                  ) : null}
                 </div>
               </div>
             </div>

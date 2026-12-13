@@ -10,100 +10,145 @@
   margin-inline: auto;
 }
 
-/* Bordered card on desktop, plain below lg */
-.panel {
+/* Card with the picture beside the name and actions; stacked on phones */
+.hero {
   position: relative;
-  padding-inline: var(--space-2);
-}
-
-@media (min-width: 992px) {
-  .panel {
-    margin-top: var(--space-6);
-    padding: var(--space-12) var(--space-12) var(--space-4);
-    background-color: var(--card-background);
-    border: var(--border-width) solid var(--card-border);
-    border-radius: var(--radius);
-  }
-}
-
-/* Image beside the title and actions from md. The negative margin and the
-   image column's padding keep the old grid gutters. */
-.top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-inline: calc(-1 * var(--container-gutter));
-}
-
-@media (min-width: 768px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  }
-}
-
-.imageCol {
-  width: calc(100% * 2 / 3);
   margin-bottom: var(--space-6);
-  padding-inline: var(--container-gutter);
+  padding: var(--space-4);
+  background-color: var(--card-background);
+  border: var(--border-width) solid var(--card-border);
+  border-radius: var(--radius);
 }
 
 @media (min-width: 768px) {
-  .imageCol {
-    width: auto;
+  .hero {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    column-gap: var(--space-8);
+    padding: var(--space-6);
   }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: var(--space-5);
+}
+
+/* On phones the admin menu follows the last word of the name, and its list
+   opens under this row. From md it sits in the card's corner (see ActionsMenu)
+   and the padding keeps the name clear of it. */
+.titleRow {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  display: inline;
+  margin: 0 var(--space-2) 0 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .info {
+    margin-top: 0;
+  }
+
+  .titleRow {
+    position: static;
+    padding-right: var(--space-6);
+  }
+
+  .title {
+    display: block;
+    margin: 0;
+  }
+}
+
+/* Space between a button's icon and its text */
+.iconButton {
+  --btn-gap: var(--space-2);
+}
+
+/* ----- Robot page ----- */
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .image {
-  max-width: var(--size-product-image);
-  height: auto;
-  margin-top: var(--space-6);
-  margin-left: var(--space-6);
+  max-width: 100%;
+  max-height: var(--size-product-image);
+  object-fit: contain;
   border-radius: var(--radius);
   cursor: pointer;
 }
 
-.info {
-  margin-top: var(--space-2);
-  padding: var(--space-6);
+.brand {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-gray);
 }
 
-.title {
-  margin-bottom: var(--space-4);
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
 }
 
-.subtitle {
-  margin: var(--space-4) 0 var(--space-2) var(--space-1);
+.fact {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius);
+}
+
+.fact dt {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-gray);
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-6);
-  /* The old inline buttons' margin didn't collapse with the heading's */
-  margin-top: var(--space-7);
-  margin-bottom: var(--space-2-5);
+  gap: var(--space-3);
 }
 
-.compareInput {
-  max-width: var(--size-compare-select);
+/* A row of its own under the info column, so opening it doesn't move the
+   picture. The side padding leaves room for the field's focus ring, which
+   Collapse would cut off; the negative margin keeps the field lined up. */
+.compare {
+  margin-inline: calc(-1 * var(--space-1));
 }
 
-.tabsSection {
-  margin-top: var(--space-12);
-  margin-inline: calc(-1 * var(--container-gutter));
-  padding: var(--space-2);
+.compareField {
+  max-width: calc(var(--size-compare-select) + 2 * var(--space-1));
+  padding: var(--space-3) var(--space-1) var(--space-1);
 }
 
-/* Content under the tabs lines up with the info column */
+@media (min-width: 768px) {
+  .compare {
+    grid-column: 2;
+  }
+}
+
 .tabPanel {
-  padding-inline: var(--container-gutter);
+  margin-top: var(--space-4);
 }
 
 /* ----- Consumable page ----- */
-
-.carousel {
-  width: 100%;
-}
 
 /* Square slide with the image covering it */
 .slideImage {
@@ -113,49 +158,52 @@
   object-fit: cover;
 }
 
-.titleRow {
+.description {
+  color: var(--color-text-muted);
+}
+
+/* Price and order button, at the bottom of the card */
+.buyBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-4);
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius);
+}
+
+/* Small down-pointing triangle, like the "Check price" button's */
+.caret {
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-left: 0.3em solid transparent;
+}
+
+.oldPriceRow {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
-.titleRow h3 {
-  margin: 0;
-}
-
-.description {
-  margin-bottom: var(--space-4);
-  font-weight: var(--font-weight-light);
-}
-
-.priceBlock {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: var(--space-4);
 }
 
 .oldPrice {
-  font-size: var(--font-size-base);
   color: var(--color-text-muted);
-  text-decoration: line-through;
 }
 
-.promoPrice {
-  margin: 0;
+.discount {
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
+  color: var(--color-negative-hover);
+  background-color: var(--color-negative-subtle);
+  border-radius: var(--radius);
 }
 
 .price {
-  margin-bottom: var(--space-4);
-  color: var(--color-danger);
-}
-
-.orderButton {
-  margin-block: var(--space-2-5);
-}
-
-.compatList {
-  margin-top: var(--space-4);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-primary);
 }

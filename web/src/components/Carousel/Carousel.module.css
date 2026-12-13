@@ -1,4 +1,4 @@
-.carousel {
+.stage {
   position: relative;
 }
 
@@ -89,6 +89,31 @@
 .controlIcon svg {
   width: 100%;
   height: 100%;
+}
+
+/* ----- Thumbnails ----- */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-thumb), 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.thumb {
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: var(--border-width-thick) solid transparent;
+  border-radius: var(--radius);
+}
+
+.thumbActive {
+  border-color: var(--color-primary);
+}
+
+.thumb:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {

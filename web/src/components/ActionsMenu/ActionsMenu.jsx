@@ -7,6 +7,8 @@ import styles from './ActionsMenu.module.css';
 //
 // items: [{ label, icon, onClick, danger }]
 // placement: "corner" pins the menu to the top-right of its positioned parent
+// from md up. On phones the button stays where it is in the layout, and the
+// list lines up with the parent's right edge so it always fits the screen.
 const ActionsMenu = ({ items, placement, className }) => (
   <Dropdown
     align="end"

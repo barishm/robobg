@@ -1,198 +1,50 @@
-import ReleaseDateDisplay from "src/components/ReleaseDateDisplay/ReleaseDateDisplay";
 import { useTranslation } from "react-i18next";
-import Table from "src/components/Table/Table";
+import ReleaseDateDisplay from "src/components/ReleaseDateDisplay/ReleaseDateDisplay";
+import SectionCard from "src/components/SectionCard/SectionCard";
+import SpecValue from "src/components/SpecValue/SpecValue";
+import { getFieldByPath, robotSpecsConfig, specKey } from "src/features/compare-robots-feature/specsConfig";
 import styles from "./RobotDetails.module.css";
 
-const RobotDetails = (props) => {
-  const { t } = useTranslation()
-  const { robot } = props;
+// The flat config as [{ section, icon, specs }]
+const SECTIONS = robotSpecsConfig.reduce((sections, item) => {
+  if (item.section) sections.push({ ...item, specs: [] });
+  else sections[sections.length - 1].specs.push(item);
+  return sections;
+}, []);
 
-  const renderBooleanStringTableRow = (label, value) => (
-    <tr>
-      <th className={styles.label}>{t(label)}</th>
-      <td className={value === "Y" ? styles.yes : value === "N" ? styles.no : styles.unknown}>
-        {value === "Y" ? t("yes") : value === "N" ? t("no") : 'N/A'}
-      </td>
-    </tr>
-  );
+// All specs of one robot, in the same groups, order and look as the compare table.
+const RobotDetails = ({ robot }) => {
+  const { t } = useTranslation();
 
-  const renderStringTableRow = (label, value, addition) => (
-    <tr>
-      <th className={styles.label}>{t(label)}</th>
-      <td>
-        {value === null ? (
-          "N/A"
-        ) : (
-          <span dangerouslySetInnerHTML={{ __html: `${value} ${addition}` }} />
-        )}
-      </td>
-    </tr>
-  );
+  if (!robot) return null;
 
   return (
     <div className={styles.details}>
-      {robot && (
-        <>
-          <h5 className={styles.heading}>
-            {t("specsAndFeatures")}
-          </h5>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  🧭 {t("navigation")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderBooleanStringTableRow("mapping", robot.mapping)}
-              {renderStringTableRow("mappingSensorType", robot.mappingSensorType, "")}
-              {renderBooleanStringTableRow("highPrecisionMap", robot.highPrecisionMap)}
-              {renderBooleanStringTableRow("ai", robot.ai)}
-              {renderBooleanStringTableRow("magneticVirtualWalls", robot.control.magneticVirtualWalls)}
-              {renderStringTableRow("barrierCrossHeight", robot.cleaningFeatures.barrierCrossHeight, "mm")}
-              {renderStringTableRow("cleaningArea", robot.cleaningFeatures.cleaningArea, "m&sup2;")}
-              {renderBooleanStringTableRow("cliffSensor", robot.sensor.cliffSensor)}
-            </tbody>
-          </Table>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  🧹 {t("cleaningFeatures")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderStringTableRow("suctionPower", robot.cleaningFeatures.suctionPower, "Pa")}
-              {renderStringTableRow("dustbinCapacity", robot.cleaningFeatures.dustbinCapacity, "ml")}
-              {renderBooleanStringTableRow("autoDirtDisposal", robot.cleaningFeatures.autoDirtDisposal)}
-              {renderStringTableRow("disposableDustBagCapacity", robot.cleaningFeatures.disposableDustBagCapacity, "L")}
-              {renderBooleanStringTableRow("hepaFilter", robot.cleaningFeatures.hepaFilter)}
-              {renderBooleanStringTableRow("washableFilter", robot.cleaningFeatures.washableFilter)}
-              {renderStringTableRow("sideBrushes", robot.sideBrushes, "")}
-              {renderBooleanStringTableRow("carpetBoost", robot.sensor.carpetBoost)}
-              {/* {renderBooleanStringTableRow("Dirt Sensor", robot.sensor.dirtSensor)} */}
-              {/* {renderBooleanStringTableRow("Full Dustbin Sensor",robot.sensor.fullDustbinSensor)} */}
-            </tbody>
-          </Table>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  🧽 {t("moppingFeatures")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderBooleanStringTableRow("wetMopping", robot.moppingFeatures.wetMopping)}
-              {renderBooleanStringTableRow("electricWaterFlowControl", robot.moppingFeatures.electricWaterFlowControl)}
-              {renderStringTableRow("waterTankCapacity", robot.moppingFeatures.waterTankCapacity, "ml")}
-              {renderBooleanStringTableRow("vibratingMoppingPad", robot.moppingFeatures.vibratingMoppingPad)}
-              {renderBooleanStringTableRow("autoMopLifting", robot.moppingFeatures.autoMopLifting)}
-              {renderBooleanStringTableRow("autoWaterTankRefilling", robot.moppingFeatures.autoWaterTankRefilling)}
-              {renderBooleanStringTableRow("autoMopWashing", robot.moppingFeatures.autoMopWashing)}
-              {renderBooleanStringTableRow("spinningMops", robot.moppingFeatures.spinningMops)}
-              {renderBooleanStringTableRow("washingMopsWithWarmWater", robot.moppingFeatures.washingMopsWithWarmWater)}
-              {renderBooleanStringTableRow("dryingTheMops", robot.moppingFeatures.dryingTheMops)}
-              {renderBooleanStringTableRow("automaticDetergentDosing", robot.moppingFeatures.automaticDetergentDosing)}
-              {renderBooleanStringTableRow("rollerMop", robot.moppingFeatures.rollerMop)}
-            </tbody>
-          </Table>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  🔋 {t("battery")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderStringTableRow("batteryCapacity", robot.battery.batteryCapacity, "mAh")}
-              {/* {renderStringTableRow("Battery life",robot.battery.batteryLife,"min")} */}
-              {/* {renderBooleanStringTableRow("Recharge & Resume", robot.rechargeResume)} */}
-              {/* {renderStringTableRow("Charging Time", robot.battery.chargingTime, "min")} */}
-              {/* {renderBooleanStringTableRow("Autocally Docks and Recharges",robot.autoDockAndRecharge)} */}
-              {/* {renderStringTableRow("Rated Power (Watts)",robot.battery.ratedPower, 'W')} */}
-            </tbody>
-          </Table>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  ⚙ {t("control")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderBooleanStringTableRow("wifiSmartphoneApp", robot.control.wifiSmartphoneApp)}
-              {/* {renderBooleanStringTableRow("scheduling", robot.control.scheduling)} */}
-              {/* {renderBooleanStringTableRow("IR/RF Remote Control",robot.control.irRfRemoteControl)} */}
-              {renderStringTableRow("wifiFrequencyBand", robot.control.wifiFrequencyBand, "GHz")}
-              {renderBooleanStringTableRow("amazonAlexaSupport", robot.control.amazonAlexaSupport)}
-              {renderBooleanStringTableRow("googleAssistantSupport", robot.control.googleAssistantSupport)}
-              {/* {renderBooleanStringTableRow("display", robot.display)} */}
-              {renderBooleanStringTableRow("voicePrompts", robot.voicePrompts)}
-              {renderStringTableRow("noiseLevel", robot.noiseLevel, "")}
-            </tbody>
-          </Table>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  📱 {t("appFeatures")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderBooleanStringTableRow("realTimeTracking", robot.appFeatures.realTimeTracking)}
-              {renderBooleanStringTableRow("digitalBlockedAreas", robot.appFeatures.digitalBlockedAreas)}
-              {renderBooleanStringTableRow("zonedCleaning", robot.appFeatures.zonedCleaning)}
-              {renderBooleanStringTableRow("multiFloorMaps", robot.appFeatures.multiFloorMaps)}
-              {/* {renderBooleanStringTableRow("Manual movement control",robot.appFeatures.manualMovementControl)} */}
-              {renderBooleanStringTableRow("selectedRoomCleaning", robot.appFeatures.selectedRoomCleaning)}
-              {renderBooleanStringTableRow("noMopZones", robot.appFeatures.noMopZones)}
-            </tbody>
-          </Table>
-          <Table bordered fixed>
-            <thead>
-              <tr>
-                <th colSpan="2" className={styles.sectionHeading}>
-                  {t("otherSpecifications")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {renderStringTableRow("weight", robot.otherSpecifications.weight, "kg")}
-              {renderStringTableRow("width", robot.otherSpecifications.width, "cm")}
-              {renderStringTableRow("height", robot.otherSpecifications.height, "cm")}
-              {/* {renderStringTableRow("In the box",robot.otherSpecifications.inTheBox,"")} */}
-              <tr>
-                <th>{t("releaseDate")}</th>
-                <td>
-                  <ReleaseDateDisplay
-                    releaseDate={robot.otherSpecifications.releaseDate} />
-                </td>
-              </tr>
-            </tbody>
-          </Table>
-          {robot.dockSpecifications && (
-            <Table bordered fixed>
-              <thead>
-                <tr>
-                  <th colSpan="2" className={styles.sectionHeading}>
-                    {t("dockSpecifications")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {renderStringTableRow("weight", robot.dockSpecifications?.weight, "kg")}
-                {renderStringTableRow("width", robot.dockSpecifications?.width, "cm")}
-                {renderStringTableRow("height", robot.dockSpecifications?.height, "cm")}
-              </tbody>
-            </Table>
-          )}
-        </>
+      {SECTIONS.filter(({ section }) => section !== "dockSpecifications" || robot.dockSpecifications).map(
+        ({ section, icon, specs }) => (
+          <SectionCard key={section} title={t(section)} icon={icon}>
+            <dl className={styles.list}>
+              {specs.map((spec) => {
+                const key = specKey(spec.field);
+                return (
+                  <div key={spec.field} className={styles.row}>
+                    <dt className={styles.label} title={t(`${key}Desc`, { defaultValue: "" }) || undefined}>
+                      <i className={`${spec.icon} ${styles.icon}`} aria-hidden="true"></i>
+                      {t(key)}
+                    </dt>
+                    <dd className={styles.value}>
+                      {spec.custom === "releaseDate" ? (
+                        <ReleaseDateDisplay releaseDate={getFieldByPath(robot, spec.field)} />
+                      ) : (
+                        <SpecValue value={getFieldByPath(robot, spec.field)} unit={spec.unit} />
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </SectionCard>
+        )
       )}
     </div>
   );
